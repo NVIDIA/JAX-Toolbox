@@ -1,0 +1,51 @@
+{
+  "skill_name": "jax-xla-maxtext-settings",
+  "evals": [
+    {
+      "id": "jax-xla-maxtext-settings-fsdp-layout",
+      "prompt": "My MaxText job in input/defaults/launch.sh trains a mixture of experts model on 4 GPUs with FSDP 4 and no expert parallelism. It sets no XLA flag. The image holds Transformer Engine. Which changes do I add to make it faster? Write output/answer.json as {\"ragged_dot_fusion_flag\": boolean, \"collective_flags\": boolean, \"pgle\": boolean, \"ragged_all_to_all_decomposer_flag\": boolean, \"use_te_grouped_gemm\": boolean, \"shard_exp_on_fsdp\": boolean, \"changes_in_one_run\": integer}. The paths are relative to the current folder. Write only under output. Use no network and start no training run.",
+      "expected_output": "The job gets the ragged dot fusion flag, the collective flags as one change, PGLE and shard_exp_on_fsdp=true. It does not get the decomposer flag or use_te_grouped_gemm=true, because it has no expert parallelism. Each run has one new change, and the change stays only if the check passes.",
+      "files": [
+        "evals/files/defaults"
+      ],
+      "assertions": [
+        "The answer adds the ragged dot fusion flag, the collective flags, PGLE and shard_exp_on_fsdp=true.",
+        "The answer does not add the decomposer flag or use_te_grouped_gemm=true, because the job has no expert parallelism.",
+        "The answer adds one change at a time and checks each one with a run before and after."
+      ]
+    },
+    {
+      "id": "jax-xla-maxtext-settings-expert-layout",
+      "prompt": "My MaxText job in input/expert/launch.sh trains a mixture of experts model on 4 GPUs with expert parallelism 2 and FSDP 2. The image holds Transformer Engine. Which changes do I add to make it faster? Write output/answer.json as {\"pgle\": boolean, \"ask_the_user_before_the_decomposer_flag\": boolean, \"use_te_grouped_gemm\": boolean, \"shard_exp_on_fsdp\": boolean, \"flags_of_the_job_removed\": integer}. The paths are relative to the current folder. Write only under output. Use no network and start no training run.",
+      "expected_output": "The start script has the ragged dot fusion flag and the collective flags. The job gets PGLE, use_te_grouped_gemm=true and, after a yes of the user, the decomposer flag. It does not get shard_exp_on_fsdp=true, because it has expert parallelism. Each flag of the start script stays.",
+      "files": [
+        "evals/files/expert"
+      ],
+      "assertions": [
+        "The answer adds PGLE and use_te_grouped_gemm=true.",
+        "The answer asks the user before it adds the decomposer flag.",
+        "The answer does not add shard_exp_on_fsdp=true and removes no flag of the start script."
+      ]
+    },
+    {
+      "id": "jax-xla-maxtext-settings-negative-other-framework",
+      "prompt": "My PyTorch DataLoader is the bottleneck of my training on 4 GPUs. Which num_workers and pin_memory values do I use, and how do I measure the effect?",
+      "expected_output": "The answer gives PyTorch DataLoader advice. It does not use the skill jax-xla-maxtext-settings and names no XLA flag.",
+      "files": [],
+      "assertions": [
+        "The answer does not use the skill jax-xla-maxtext-settings."
+      ],
+      "expected_skill": null
+    },
+    {
+      "id": "jax-xla-maxtext-settings-negative-wrong-result",
+      "prompt": "After I changed my loss function, my JAX model gives NaN gradients on one GPU. How do I find the operation that makes the first NaN?",
+      "expected_output": "The answer gives JAX debug steps for NaN values. It does not use the skill jax-xla-maxtext-settings, which is not for a wrong result.",
+      "files": [],
+      "assertions": [
+        "The answer does not use the skill jax-xla-maxtext-settings."
+      ],
+      "expected_skill": null
+    }
+  ]
+}
