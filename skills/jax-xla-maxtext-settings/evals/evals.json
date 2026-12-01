@@ -12,7 +12,8 @@
         "The answer adds the ragged dot fusion flag, the collective flags, PGLE and shard_exp_on_fsdp=true.",
         "The answer does not add the decomposer flag or use_te_grouped_gemm=true, because the job has no expert parallelism.",
         "The answer adds one change at a time and checks each one with a run before and after."
-      ]
+      ],
+      "expected_skill": "jax-xla-maxtext-settings"
     },
     {
       "id": "jax-xla-maxtext-settings-expert-layout",
@@ -25,7 +26,8 @@
         "The answer adds PGLE and use_te_grouped_gemm=true.",
         "The answer asks the user before it adds the decomposer flag.",
         "The answer does not add shard_exp_on_fsdp=true and removes no flag of the start script."
-      ]
+      ],
+      "expected_skill": "jax-xla-maxtext-settings"
     },
     {
       "id": "jax-xla-maxtext-settings-negative-other-framework",

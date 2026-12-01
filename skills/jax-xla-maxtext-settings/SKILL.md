@@ -5,12 +5,7 @@ description: >-
   option makes it faster. Gives the settings that need no code change, and a check that the result stays equal.
 license: CC-BY-4.0 AND Apache-2.0
 metadata:
-  tags:
-    - jax
-    - xla
-    - maxtext
-    - performance
-    - multi-gpu
+  tags: "jax xla maxtext performance multi-gpu"
 ---
 
 # JAX, XLA and MaxText settings for multi-GPU training

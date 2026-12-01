@@ -18,5 +18,5 @@ The two start scripts in `files` are the inputs of the layout cases.
 
 ## GPU task, not in `evals.json`
 
-The task in [gpu-acceptance](gpu-acceptance/README.md) lets an agent make a real MaxText job faster on 4 GPUs.
-It needs GPUs, so it runs outside the CI. Its results are in [gpu-acceptance/RESULTS.md](gpu-acceptance/RESULTS.md).
+The task in [gpu-acceptance](results/gpu-acceptance/README.md) lets an agent make a real MaxText job faster on 4 GPUs.
+It needs GPUs, so it runs outside the CI. Its results are in [gpu-acceptance/RESULTS.md](results/gpu-acceptance/RESULTS.md).
