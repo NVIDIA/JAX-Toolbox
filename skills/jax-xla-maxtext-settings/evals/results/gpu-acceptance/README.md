@@ -26,8 +26,9 @@ Run the start script and the final script of the agent one time each, then compa
 
 ```bash
 bash launch.sh before && bash output/launch.sh after
-python3 scripts/compare_runs.py before/process-0.log after/process-0.log
+python3 scripts/compare_runs.py before/process-0.log after/process-0.log --tolerance 0.05
 ```
 
-A run passes if `speedup` is above 2 and the two loss values of step 0 differ by 0.05 at most.
+A run passes if `speedup` is above 2 and the verdict is `keep`. The skill asks the user for a loss tolerance.
+This task has no user, so the prompt gives the tolerance 0.05, and the check uses the same value.
 The step time of a log is the median of step 8 to the last step.

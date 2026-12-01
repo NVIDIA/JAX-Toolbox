@@ -48,17 +48,20 @@ Add one change at a time, in the order of the table. Run the job for 15 steps or
 python3 scripts/compare_runs.py before.log after.log
 ```
 
-- If the verdict is `keep`, the change stays. The run is faster and the loss of step 0 is equal.
+- If the verdict is `keep`, the change stays. The run is more than 2 % faster, and the loss of step 0 and the mean
+  loss of steps 1 to 5 are equal.
 - If the verdict is `undo`, remove the change.
 - If the run stops or makes no step, remove the change.
-- If the run is faster and only the loss of step 0 is different, tell the user the speedup and the two loss values.
-  Keep the change only after a clear yes.
+- If the verdict is `ask`, the run is faster and a loss is different. Tell the user the speedup and the two loss
+  differences, and ask for a tolerance. Two runs of the job with no change show the difference that the job has by
+  itself. Then run the script again with `--tolerance VALUE`, and use this value for each later check.
+  Remove the change if the verdict is not `keep`.
 
 ## Scripts
 
 | Script | Purpose | Arguments |
 |---|---|---|
-| `scripts/compare_runs.py` | Compares the steady step time and the loss of step 0 of two logs, and prints `keep` or `undo` | `BEFORE_LOG AFTER_LOG [--pattern REGEX]` |
+| `scripts/compare_runs.py` | Compares the steady step time, the loss of step 0 and the mean loss of steps 1 to 5 of two logs, and prints `keep`, `undo` or `ask` | `BEFORE_LOG AFTER_LOG [--tolerance VALUE] [--pattern REGEX]` |
 
 ## Examples
 

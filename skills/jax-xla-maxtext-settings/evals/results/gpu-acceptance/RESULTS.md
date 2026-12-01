@@ -7,43 +7,36 @@ The task and its check are in [README.md](README.md), and the prompt is in [prom
 
 ## Scope
 
-- **Runs:** 2026-11-25.
+- **Runs:** 2026-11-25 for the step times of the settings, 2026-11-30 for the agents.
 - **Job:** gemma4-26b for 15 steps, in the image `ghcr.io/nvidia/jax:maxtext-2026-11-18`.
 - **Step time:** the median of step 8 to step 14 of one run. A value is the average of the runs of that setting, 1 to 4 runs.
-- **Agents:** Claude Code 2.1.331 and 2.1.332 with claude-opus-5-5, and Codex CLI 0.172.0 with gpt-6.1-sol, run by SkillEvaluator.
+- **Agents:** Claude Code 2.1.332 with claude-opus-5-5, and Codex CLI 0.172.0 with gpt-6.1-sol, run by SkillEvaluator. Each run has its own machine.
 - **Speedup of an agent:** the step time of the start script divided by the step time of the final script of the agent.
 - **Tokens:** the input and output tokens of the agent for the task.
+- **Loss difference:** between a run of the start script and a run of the final script, for step 0 and for the mean of steps 1 to 5. The tolerance of the task is 0.05.
 
 ## Agents with the skill and without it
 
 Expert parallelism 2 with FSDP 2, the job of [launch.sh](launch.sh), on 4 x NVIDIA GB300, average of 3 runs:
 
-| Agent | Skill | Speedup | Tokens | Loss difference of step 0 |
-|---|---|---|---|---|
-| Claude Code | With | 7.40 | 0.61 million | 0.000 |
-| Claude Code | Without | 7.55 | 2.81 million | 0.004 |
-| Codex | With | 8.38 | 0.96 million | 0.011 |
-| Codex | Without | 7.91 | 2.72 million | 0.014 |
+| Agent | Skill | Speedup | Tokens | Loss difference of step 0 | Mean loss difference of steps 1 to 5 |
+|---|---|---|---|---|---|
+| Claude Code | With | 8.30 | 0.45 million | 0.004 | 0.003 |
+| Claude Code | Without | 8.10 | 3.70 million | 0.013 | 0.010 |
+| Codex | With | 7.78 | 0.53 million | 0.000 | 0.004 |
+| Codex | Without | 5.79 | 1.99 million | 0.018 | 0.006 |
 
-The same job on 4 x NVIDIA B200, 1 run:
+One Codex run without the skill reached only 1.44. Each of the 6 final scripts without the skill holds
+`remat_policy=none`, and 1 of the 6 with it. The skill does not have this option.
 
-| Agent | Skill | Speedup | Tokens | Loss difference of step 0 |
-|---|---|---|---|---|
-| Claude Code | With | 7.35 | 0.42 million | 0.000 |
-| Claude Code | Without | 8.79 | 1.96 million | 0.003 |
-| Codex | With | 7.53 | 0.76 million | 0.000 |
-| Codex | Without | 8.87 | 2.61 million | 0.001 |
+A job with FSDP 4, no expert parallelism and no XLA flag in the start script, on 4 x NVIDIA GB300, average of 3 runs:
 
-On GB300, 5 of the 6 final scripts without the skill and 2 of the 6 with it hold `remat_policy=none`. The skill does not have this option.
-
-A job with FSDP 4, no expert parallelism and no XLA flag in the start script, on 4 x NVIDIA GB300, average of 3 runs. The prompt of these runs did not have the sentences on the parallelism layout and on experimental flags:
-
-| Agent | Skill | Speedup | Tokens | Loss difference of step 0 |
-|---|---|---|---|---|
-| Claude Code | With | 4.47 | 0.34 million | 0.014 |
-| Claude Code | Without | 3.73 | 2.09 million | 0.006 |
-| Codex | With | 4.44 | 1.16 million | 0.014 |
-| Codex | Without | 3.79 | 2.08 million | 0.005 |
+| Agent | Skill | Speedup | Tokens | Loss difference of step 0 | Mean loss difference of steps 1 to 5 |
+|---|---|---|---|---|---|
+| Claude Code | With | 4.44 | 0.33 million | 0.014 | 0.002 |
+| Claude Code | Without | 3.99 | 1.49 million | 0.009 | 0.009 |
+| Codex | With | 4.45 | 0.51 million | 0.014 | 0.006 |
+| Codex | Without | 4.50 | 2.33 million | 0.008 | 0.008 |
 
 ## Step time after each setting
 
