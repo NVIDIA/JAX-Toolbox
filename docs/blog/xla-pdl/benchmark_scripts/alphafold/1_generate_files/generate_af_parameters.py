@@ -1,0 +1,1 @@
+../../../../../../.github/container/alphafold_files/generate_af_parameters.py

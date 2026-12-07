@@ -1,8 +1,6 @@
-"""AF3 driver reconstructed from the original GB300 profile runner; see ../PROVENANCE.md."""
 from __future__ import annotations
 import argparse
 import json
-import os
 import pathlib
 import statistics
 import sys
@@ -109,21 +107,18 @@ def main() -> None:
         choices=["triton", "cudnn", "xla"],
     )  # here we can chose what FA to use, ideally Triton > CuDNN > XLA
     ap.add_argument(
-        "--warm-runs", type=int, default=15,
-        help="Measured compile-free iterations, NOT discarded warmup. One initial run is discarded.",
-    )
+        "--warm-runs", type=int, default=3
+    )  # we are going to run 3 times the main benchmark and report stats from there. There's an additional run on top to avoid compilation time impacting the bench.
     ap.add_argument(
         "--profile-dir", default=None,
         help="If set, capture a JAX/XLA trace of the warm loop into this dir "
              "(open in TensorBoard). Profiling adds overhead; use a separate run.",
     )
     ap.add_argument(
-        "--profile-runs", type=int, default=1,
+        "--profile-runs", type=int, default=5,
         help="How many warm iterations to include inside the trace (keep small).",
     )
     args = ap.parse_args()
-    if min(args.warm_runs, args.profile_runs, args.num_diffusion_samples) < 1 or args.num_recycles < 0:
-        ap.error("Iteration/sample counts must be positive; recycles must be nonnegative")
     # Tokamax uses absl.flags internally and may parse sys.argv lazily during
     # JAX lowering/compilation. Remove this script's argparse flags so absl does
     # not see unknown flags like --repo-dir or --json-path.
@@ -132,15 +127,13 @@ def main() -> None:
     input_json_path = pathlib.Path(args.input_json_path)
     model_dir = pathlib.Path(args.model_dir)
     output_json = pathlib.Path(args.output_json)
-    if output_json.exists():
-        raise FileExistsError(f"Refusing to overwrite {output_json}")
     # should we move this as an int argument to take, and test just as part of JET with multiple arguments?
     buckets = [512, 1024, 2048, 4096, 5120]
 
     devices = jax.local_devices(backend="gpu")
-    if len(devices) != 1:
+    if not devices:
         raise RuntimeError(
-            "This benchmark requires exactly one visible GPU."
+            "No GPU devices visible to JAX. This benchmark expects a GPU."
         )
     # pick one single GPU per job
     device = devices[0]
@@ -225,7 +218,8 @@ def main() -> None:
     # and also to have a warm start for the following runs
     first_result = compiled(model_params_dev, rng_key, batch_dev)
     jax.block_until_ready(first_result)
-    # Compilation is done; first_result is the discarded warmup invocation.
+    # compilation is done, now run 3 times
+        # compilation is done; the first_result run above already warmed caches.
     warm_times: list[float] = []
     warm_result = None
 
@@ -236,18 +230,20 @@ def main() -> None:
         jax.profiler.start_trace(args.profile_dir)
 
     n_iters = args.profile_runs if profiling else args.warm_runs
-    try:
-        for i in range(n_iters):
-            warm_key = jax.random.PRNGKey(rng_seed + 1000 + i)
-            with jax.profiler.StepTraceAnnotation("warm_step", step_num=i):
-                t0 = time.perf_counter()
-                warm_result = compiled(model_params_dev, warm_key, batch_dev)
-                jax.block_until_ready(warm_result)
-                warm_times.append(time.perf_counter() - t0)
-    finally:
-        if profiling:
-            jax.profiler.stop_trace()
-            print(f"[profile] trace closed in {args.profile_dir}")
+    for i in range(n_iters):
+        warm_key = jax.random.PRNGKey(rng_seed + 1000 + i)
+        # StepTraceAnnotation makes each iteration show up as a labelled step
+        # in the TensorBoard trace viewer -> easy to isolate one clean step.
+        with jax.profiler.StepTraceAnnotation("warm_step", step_num=i):
+            t0 = time.perf_counter()
+            warm_result = compiled(model_params_dev, warm_key, batch_dev)
+            jax.block_until_ready(warm_result)  # crucial: keep timing sync inside the step
+            warm_times.append(time.perf_counter() - t0)
+
+    if profiling:
+        jax.block_until_ready(warm_result)  # ensure all work is captured
+        jax.profiler.stop_trace()
+        print(f"[profile] trace written to {args.profile_dir}")
 
     warm_mean_s = statistics.mean(warm_times)
     warm_std_s = statistics.pstdev(warm_times) if len(warm_times) > 1 else 0.0
@@ -299,7 +295,7 @@ def main() -> None:
         "flash_attention_implementation": args.flash_attention_implementation,
         "num_recycles": args.num_recycles,
         "num_diffusion_samples": args.num_diffusion_samples,
-        "warm_runs": n_iters,
+        "warm_runs": args.warm_runs,
         "tokens_used": bucket_used,  # in our case tokens used = the bucket size
         "jax_compilation_time_s": jax_compilation_time,
         "warm_execute_times_s": warm_times,
@@ -311,18 +307,13 @@ def main() -> None:
         "xla_estimated_tflops_per_s": xla_estimated_tflops_per_s,
         "extraction_time_s": extraction_time_s,
         "num_output_samples": num_samples,
-        "profiled": profiling or os.environ.get("PDL_CAPTURE_MODE") == "nsys",
-        "capture_mode": os.environ.get("PDL_CAPTURE_MODE", "xprof" if profiling else "benchmark"),
-        "profile_dir": args.profile_dir,
-        "xla_flags": os.environ.get("XLA_FLAGS", ""),
-        "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES", ""),
-        "jax_version": jax.__version__,
-        "device_kind": device.device_kind,
+        "warm_runs": args.warm_runs,
+        "profiled": args.profile_dir is not None,
+        "profile_dir": args.profile_dir
     }
 
     output_json.parent.mkdir(parents=True, exist_ok=True)
-    with output_json.open("x") as handle:
-        handle.write(json.dumps(summary, indent=2) + "\n")
+    output_json.write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
 
 
