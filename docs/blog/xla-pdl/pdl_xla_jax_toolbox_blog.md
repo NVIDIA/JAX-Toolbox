@@ -108,11 +108,6 @@ container, verify that JAX sees the GPU:
 python -c 'import jax, jaxlib; print("JAX:", jax.__version__, "jaxlib:", jaxlib.__version__); print(jax.devices()); assert jax.default_backend() == "gpu"'
 ```
 
-For a multi-GPU application, expose the intended devices instead; `--gpus all`
-exposes all available GPUs. It does not configure tensor parallelism—the
-application's device mesh and model settings must do that. Keep the device
-selection and mesh identical across the comparison.
-
 ## Enable PDL without changing your JAX model
 
 PDL is already enabled in your build. Specifically we can interact with PDL with the following flags:
@@ -122,23 +117,14 @@ PDL is already enabled in your build. Specifically we can interact with PDL with
 PDL_COMMON_FLAGS="${XLA_FLAGS:-}"
 printf 'Common XLA flags: %s\n' "$PDL_COMMON_FLAGS"
 
-PDL_OFF_FLAGS="--xla_gpu_enable_pdl=false --xla_gpu_enable_pdl_launch=false"
-PDL_ON_FLAGS="--xla_gpu_enable_pdl=true --xla_gpu_enable_pdl_launch=true"
+PDL_OFF_FLAGS="--xla_gpu_enable_pdl=false"
+PDL_ON_FLAGS="--xla_gpu_enable_pdl=true"
 
 XLA_FLAGS="$PDL_COMMON_FLAGS $PDL_OFF_FLAGS" python inference.py
 XLA_FLAGS="$PDL_COMMON_FLAGS $PDL_ON_FLAGS" python inference.py
 ```
 
-Replace `inference.py` with your existing inference entry point
-TODO: fix this
-Before running, remove any conflicting PDL overrides from `PDL_COMMON_FLAGS` and
-ensure it does not contain the empty `--xla_gpu_enable_command_buffer=`
-override, which disables command buffers. Keep all other flags unchanged.
-
-Of the [two XLA flags](https://github.com/openxla/xla/blob/1ccdb9d3695fd517d7b4a977979db78733c24a3a/xla/debug_options_flags.cc),
-`--xla_gpu_enable_pdl` is the master switch;
-`--xla_gpu_enable_pdl_launch` controls launch-instruction emission within
-the enabled path. For explaining PDL in the following sections we will refer only to the master switch.
+`--xla_gpu_enable_pdl` is the PDL master switch. You'll see in [XLA code](https://github.com/openxla/xla/blob/1ccdb9d3695fd517d7b4a977979db78733c24a3a/xla/debug_options_flags.cc) `--xla_gpu_enable_pdl_launch`, that is `True` by default. This last flag adds an optimization on top of `--xla_gpu_enable_pdl`.
 
 
 ### Run the accompanying workload scripts
@@ -180,7 +166,7 @@ Each entry point runs **both PDL arms with graphs enabled**, writes a manifest
 and per-arm logs, and refuses to overwrite an existing experiment directory.
 The launcher preserves common XLA settings while replacing the PDL switches;
 it rejects an inherited flag that disables command buffers. The
-[README](benchmark_scripts/README.md) supplies Gemma TP=1/TP=4 examples,
+[README](benchmark_scripts/README.md) supplies Gemma examples,
 AF3 input preparation, shape overrides, and instructions for opening/exporting
 the captures. The [provenance notes](benchmark_scripts/PROVENANCE.md) identify
 the original sources and deliberate corrections. These are reusable runners,
@@ -246,12 +232,6 @@ python3 benchmark_scripts/timesfm/1_run_benchmark/compare_results.py \
   --dirs benchmark_scripts/timesfm/1_run_benchmark/results \
   --output results/timesfm_pdl_comparison.txt
 ```
-
-The comparator displays marginal PDL first; `--matrix` adds a secondary
-four-arm table when those results are available. Multiple directories are
-aggregated with equal weight per run. It rejects conflicting recorded metadata
-and identifiable profiled data, but cannot detect every unmarked profiling
-result. A small positive delta is not a claim of statistical significance.
 
 Also hold autotuning choices fixed. Reuse
 [persisted autotuning results](https://openxla.org/xla/persisted_autotuning)
@@ -364,12 +344,6 @@ The profile evidence gives three useful lessons:
   choices, graph segmentation, and collective waiting determine whether
   overlap advances the critical path. More tensor-parallel GPUs do not
   automatically increase PDL's benefit.
-
-The four-GB300 profiles also contained small program-structure differences,
-likely from autotuning, so they do not isolate PDL perfectly. Differences
-between the H100 and GB300 runs cannot be attributed to GPU architecture
-alone. Low-batch inference is a promising starting point, not a guarantee:
-evaluate the batch sizes and latency requirements your application actually uses.
 
 ## Takeaway
 

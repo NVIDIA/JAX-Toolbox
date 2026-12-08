@@ -19,7 +19,7 @@ fi
 
 # Preserve sequence files already shipped in the container or supplied by the user.
 missing_lengths=()
-for length in 512 1024 2048 3072 4096 5120; do
+for length in 512 1024 2048 3072; do
   printf -v input_path '%s/bench_L%05d.json' "$INPUT_DIR" "$length"
   if [[ -f "$input_path" ]]; then
     printf 'Keeping existing input: %s\n' "$input_path"

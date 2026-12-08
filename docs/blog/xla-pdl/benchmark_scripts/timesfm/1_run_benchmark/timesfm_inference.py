@@ -1,52 +1,5 @@
 #!/usr/bin/env python3
 # Copyright 2026. Standalone JAX inference-latency benchmark for TimesFM 2.5 (Flax).
-#
-# Measures steady-state forecast-step latency so that CUDA graphs (XLA command
-# buffers) and PDL (Programmatic Dependent Launch) can be A/B'd via XLA_FLAGS.
-# Methodology mirrors the Gemma4/MaxText and AF3 benchmarks:
-#     jax.jit -> .lower(...) -> .compile()   (AOT: compile time separated from run time)
-#     warm call discarded, then timed loop with jax.block_until_ready() inside.
-#
-# ---------------------------------------------------------------------------
-# IMPORTANT DIFFERENCES FROM THE ORIGINAL TASK SPEC (verified against source)
-# ---------------------------------------------------------------------------
-# 1. Model / API. There is no longer a PAX "timesfm-2.0-500m-jax" path in the
-#    maintained package. TimesFM 2.5 (package `timesfm` 2.0.x) ships a *Flax*
-#    backend: `timesfm.TimesFM_2p5_200M_flax`, weights `google/timesfm-2.5-200m-flax`.
-#    The 2.0/1.x PAX code is archived under the repo's `v1/` subdir
-#    (`pip install timesfm==1.3.0`). We target the Flax 2.5 path.
-#      Install:  pip install 'timesfm[flax]'
-#
-# 2. What we time ("--level"). The public `model.forecast()` and even the
-#    `model.compiled_decode` wrapper are NOT clean latency probes:
-#      - `compiled_decode` ends with `np.array(full_forecast)` (a blocking D2H
-#        copy) and calls `try_gc()`, which can invoke `gc.collect()`. Both add
-#        host-side noise that swamps the few-percent kernel-launch effect that
-#        CUDA graphs / PDL produce.
-#      - `forecast()` additionally does a per-series Python/NumPy
-#        interpolation+padding loop.
-#    So the default `--level core` times the pure-JAX jitted core,
-#    `TimesFM_2p5_200M_flax_module.decode(horizon, inputs, masks)`, which is
-#    async and therefore correctly measured with block_until_ready().
-#    `--level e2e` is provided to time the official wrapper for reference.
-#
-# 3. dtype. This Flax path is float32 end-to-end: the wrapper casts inputs with
-#    `jnp.array(inputs, dtype=jnp.float32)` and the decode cache is allocated as
-#    float32. There is no supported bfloat16 knob, so the default here is
-#    float32 (NOT bfloat16 as the spec suggested). `--dtype bfloat16` is offered
-#    as an EXPERIMENTAL param cast; it produces a mixed-precision graph and is
-#    only meaningful if used identically in both A/B arms.
-#
-# 4. Horizon and AR steps. Inside decode: num_decode_steps = (horizon-1)//128.
-#    So HORIZON_LEN=128 yields ZERO autoregressive steps -- prefill only. The
-#    launch-bound autoregressive loop (where CUDA graphs help most) only appears
-#    at horizon > 128. Sweep horizon in {128, 256, 512} to see it.
-#
-# Shape constraints (enforced below, mirroring the library):
-#    context must be a multiple of input_patch_len  = 32
-#    horizon must be a multiple of output_patch_len = 128
-#    context + horizon <= context_limit = 16384
-
 from __future__ import annotations
 
 import argparse
