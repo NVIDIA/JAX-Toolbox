@@ -54,21 +54,29 @@ Repeat with new directories such as `run2` and `run3`, then aggregate them:
 
 ```bash
 python3 1_run_benchmark/compare_results.py --dirs \
-  outputs/benchmark/run1 outputs/benchmark/run2 outputs/benchmark/run3
+  outputs/benchmark/run1 outputs/benchmark/run2 outputs/benchmark/run3 \
+  --output outputs/benchmark/pdl_comparison.txt
 ```
 
-The comparator prints its report to the terminal. To save it, redirect the
-output to a new text file, for example by appending
-`> outputs/benchmark/comparison.txt`.
+The comparator is identical to the TimesFM and AlphaFold entry points and
+uses the [shared implementation](../comparison.py). It prints to the terminal;
+`--output` additionally saves the same report, creates parent directories,
+and refuses to overwrite an existing report.
 
-The current table uses `off_off` as its baseline. For the blog's marginal PDL
-result, use `100 × (mean_on_off - mean_on_on) / mean_on_off`. The printed
-“both vs best single” value is equivalent only when graphs alone are the
-best single optimization.
+The headline is always **PDL's marginal effect with CUDA graphs ON**:
+`100 × (mean_on_off - mean_on_on) / mean_on_off`. Only `on_off.json` and
+`on_on.json` are required by default. To append the full four-arm table
+(secondary, with both optimizations OFF as baseline):
+
+```bash
+python3 1_run_benchmark/compare_results.py --dirs outputs/benchmark/run1 --matrix
+```
 
 MaxText's `autoregressive.step_in_ms` is a synchronized-loop average. It is
-not a set of individually synchronized request latencies. The multi-run
-comparator reports variation between independent process averages.
+not a set of individually synchronized request latencies. The comparator
+weights independent process averages equally and reports their sample standard
+deviation as `run std`; one run gives `n/a`, not an invented noise estimate.
+Use `--show-runs` to include source-file diagnostics in a multi-run report.
 
 ## 2. Capture Nsight Systems profiles
 
@@ -122,7 +130,9 @@ working XProf launcher in this folder to document as a reproduction command.
 ## Comparing the results
 
 Use unprofiled JSON files for latency, and profiles for scheduling evidence.
-The current comparator does not validate every model setting or reject all
-profiled data automatically; verify matching shapes, weights, GPU count, and
-software versions yourself. The proposed shared comparator will add these
-checks.
+The shared comparator rejects missing/duplicate arms and mismatches in
+recorded metadata, including MaxText's global batch and model/cache sizes.
+Native MaxText JSON does not record every shape, TP, hardware, or software
+setting: verify those manually. Identifiable profiled results are rejected,
+but unmarked JSON moved away from its capture may not be detectable. See the
+[common comparison instructions](../README.md#compare-results--the-same-interface-for-every-model).

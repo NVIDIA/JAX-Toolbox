@@ -60,7 +60,7 @@ this step. To prepare a separate parameter directory, for example, first set
   set -e
   cd 2_run_benchmark
   CUDA_VISIBLE_DEVICES=0 bash run.sh
-  python3 compare_results.py --dir /opt/results
+  python3 compare_results.py --dirs /opt/results
 )
 ```
 
@@ -77,15 +77,34 @@ initial execution. It does not mean 15 discarded warmups. Compilation,
 featurization, and host-side structure extraction are outside the reported
 inference timer; each measured inference waits for GPU completion.
 
-The comparator prints the graphs-ON PDL-off/on comparison to the terminal.
-To save the report, append `> /opt/results/pdl_comparison.txt` to its command.
+The comparator is identical to the Gemma and TimesFM entry points and uses
+the [shared implementation](../comparison.py). It prints the graphs-ON
+PDL-off/on comparison to the terminal. Add
+`--output /opt/results/pdl_comparison.txt` to also save the report; parent
+directories are created and existing reports are protected.
 Set `OUT_DIR` to change the output directory; the launcher creates it and
 refuses to overwrite either arm's existing result file. For example:
 
 ```bash
 OUT_DIR=outputs/benchmark/run2 bash 2_run_benchmark/run.sh
-python3 2_run_benchmark/compare_results.py --dir outputs/benchmark/run2
+python3 2_run_benchmark/compare_results.py --dirs outputs/benchmark/run2
 ```
+
+For multiple independent runs, use the same `--dirs` option:
+
+```bash
+python3 2_run_benchmark/compare_results.py --dirs \
+  outputs/benchmark/run1 outputs/benchmark/run2 outputs/benchmark/run3 \
+  --output outputs/benchmark/pdl_comparison.txt
+```
+
+This example assumes those three directories were created using `OUT_DIR`.
+Each run's recorded mean is converted from seconds to milliseconds and
+weighted equally. `run std` is the sample standard deviation of independent
+run means (`n/a` for one run), not the within-run iteration standard deviation.
+Use `--show-runs` to include source files and within-run sample diagnostics.
+`--matrix` additionally supports a full four-arm comparison if you have all
+four result files; this AlphaFold launcher produces only the graphs-ON pair.
 
 The legacy `2048_token` filenames are retained for this preset. If you use
 `INPUT_JSON` to supply a different token count, inspect `tokens_used` in the
@@ -161,19 +180,12 @@ Select the complete `warm_step` and compare corresponding GPU intervals.
 
 Use the unprofiled step 2 JSON files for latency. The comparator's baseline
 is CUDA graphs ON / PDL OFF; positive reduction means PDL ON is faster.
-It prints configuration fields but does not enforce all consistency checks,
-so verify matching token count, recycles, diffusion samples, attention
-implementation, hardware, and software before interpreting a small delta.
+It rejects missing/duplicate arms and mismatches in recorded token count,
+recycles, diffusion samples, attention implementation, and other supported
+metadata. Verify hardware, software, and settings absent from the JSON
+manually. Identifiable profiled results are rejected, but unmarked JSON moved
+away from its capture may not be detectable. See the
+[common comparison instructions](../README.md#compare-results--the-same-interface-for-every-model).
 
-## Launcher tests
-
-The shell launchers are tested with stand-in model/Nsight processes, without
-GPU execution or generating real model parameters:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
-```
-
-These tests check command construction, flags, path resolution, failure
-handling, and overwrite protection. Actual GPU inference and profile capture
-still need validation in the target AlphaFold container.
+Actual GPU inference and profile capture still need validation in the target
+AlphaFold container.

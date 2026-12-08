@@ -52,9 +52,7 @@ After correcting the launcher's internal filenames:
   set -e
   cd 1_run_benchmark
   MODE=matrix RANDOM_WEIGHTS=1 HORIZON_LEN=512 ITERS=30 bash run.sh
-  python3 compare_results.py \
-    results/cg_off_pdl_off.json results/cg_off_pdl_on.json \
-    results/cg_on_pdl_off.json results/cg_on_pdl_on.json
+  python3 compare_results.py --dirs results
 )
 ```
 
@@ -64,21 +62,32 @@ calls are discarded in addition to the initial compilation/validation call.
 
 The output files are saved in `1_run_benchmark/results/`. Use a new
 `OUTDIR` for additional experiments; for example, add
-`OUTDIR=../outputs/benchmark/run2` to the launch command and pass the resulting
-file paths to the comparator.
+`OUTDIR=../outputs/benchmark/run2` to the launch command and pass that directory
+to the comparator with `--dirs`.
 
-The four-file comparison uses its **first file** as the baseline, so it
-reports the combined effects relative to graphs OFF / PDL OFF. To isolate
-**PDL's marginal effect with graphs ON**, run a second comparison:
+The comparator is identical to the Gemma and AlphaFold entry points and uses
+the [shared implementation](../comparison.py). The default report isolates
+**PDL's marginal effect with graphs ON**, even when a directory contains all
+four arms. Add `--matrix` to append the full four-arm comparison:
 
 ```bash
-python3 1_run_benchmark/compare_results.py \
-  1_run_benchmark/results/cg_on_pdl_off.json \
-  1_run_benchmark/results/cg_on_pdl_on.json
+python3 1_run_benchmark/compare_results.py --dirs 1_run_benchmark/results --matrix
 ```
 
-The comparator prints to the terminal. To retain the marginal report, append
-`> 1_run_benchmark/results/pdl_marginal.txt` to this command.
+For multiple independent runs, pass their directories together. `--output`
+saves the report in addition to printing it, creates parent directories, and
+refuses to overwrite an existing report:
+
+```bash
+python3 1_run_benchmark/compare_results.py --dirs \
+  outputs/benchmark/run1 outputs/benchmark/run2 outputs/benchmark/run3 \
+  --output outputs/benchmark/pdl_comparison.txt
+```
+
+This example assumes all three runs were saved under `outputs/benchmark/`
+using `OUTDIR`. Each run receives equal weight; iterations are not pooled.
+`run std` measures variation between independent run means (`n/a` for one run).
+Use `--show-runs` for source files and separate within-run sample diagnostics.
 
 Do not omit `MODE=matrix`: the current default `MODE=ab` compares both
 optimizations OFF with both ON. Do not omit `HORIZON_LEN=512`: the benchmark
@@ -156,7 +165,9 @@ The driver synchronizes each measured call with `jax.block_until_ready`
 and saves individual `samples_ms`. The default `LEVEL=core` excludes the
 public wrapper's host-side preprocessing and output conversion.
 
-The current comparator warns about shape differences but does not reject
-them or automatically exclude every profiled result. Confirm identical
-settings and execution paths before comparing; repeat independent runs when
-estimating a small effect.
+The shared comparator rejects mismatches in recorded shape, dtype, execution
+level, device, and software metadata, as well as missing/duplicate arms and
+identifiable profiled results. Settings absent from the JSON and unmarked
+profiled JSON moved away from its capture still need manual verification.
+Repeat independent runs when estimating a small effect; see the
+[common comparison instructions](../README.md#compare-results--the-same-interface-for-every-model).

@@ -237,15 +237,21 @@ Save individual samples, repeat independent process pairs, and alternate
 their order. Keep shapes, precision, batch size, clocks, and device mesh
 fixed, and run without unrelated GPU activity.
 
-The bundle saves its marginal-PDL summary automatically. To inspect it again:
+Each model's `compare_results.py` uses the same interface. Pass the directories
+containing the native unprofiled result JSON files; each directory is one
+independent run with a graphs-ON PDL-off/on pair. For example:
 
 ```bash
-python benchmark_scripts/compare_results.py results/timesfm_latency/manifest.json
+python3 benchmark_scripts/timesfm/1_run_benchmark/compare_results.py \
+  --dirs benchmark_scripts/timesfm/1_run_benchmark/results \
+  --output results/timesfm_pdl_comparison.txt
 ```
 
-The comparator rejects profiling experiments and displays paired results as
-well as the aggregate, without claiming that a small positive delta is
-statistically significant.
+The comparator displays marginal PDL first; `--matrix` adds a secondary
+four-arm table when those results are available. Multiple directories are
+aggregated with equal weight per run. It rejects conflicting recorded metadata
+and identifiable profiled data, but cannot detect every unmarked profiling
+result. A small positive delta is not a claim of statistical significance.
 
 Also hold autotuning choices fixed. Reuse
 [persisted autotuning results](https://openxla.org/xla/persisted_autotuning)
