@@ -26,6 +26,7 @@ sed -i '/"jax\[cuda12\]==.*"/d' ${SRC_PATH_ALPHAFOLD}/pyproject.toml
 sed -i 's|"tokamax==[^"]*"|"tokamax @ git+https://github.com/openxla/tokamax"|' ${SRC_PATH_ALPHAFOLD}/pyproject.toml
 echo "-e file://${SRC_PATH_ALPHAFOLD}" >> /opt/pip-tools.d/requirements-af.in
 echo "jax-triton @ git+https://github.com/jax-ml/jax-triton" >> /opt/pip-tools.d/requirements-af.in
+echo "scipy" >> /opt/pip-tools.d/requirements-af.in
 EOF
 RUN cat ${SRC_PATH_ALPHAFOLD}/pyproject.toml
 
