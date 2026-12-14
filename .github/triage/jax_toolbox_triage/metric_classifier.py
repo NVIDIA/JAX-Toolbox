@@ -55,6 +55,13 @@ class MetricClassifier(ExecutionClassifier):
         if self.common_variance:
             self._shared["a"] = self._pass.pop("a") + self._fail.pop("a")
             self._shared["b"] = self._pass.pop("b") + self._fail.pop("b")
+        # A shared variance can rescue a constant population. After pooling,
+        # both scales must be positive for the log evidence to be defined.
+        if self._scale(self._pass) == 0 or self._scale(self._fail) == 0:
+            raise ValueError(
+                "Passing and failing seed values must have different means "
+                "or positive variance."
+            )
         self._pass_history = passing_values.copy()
         self._fail_history = failing_values.copy()
 
