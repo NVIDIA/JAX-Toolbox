@@ -74,6 +74,8 @@ Detailed release notes for NGC JAX containers are published in the [**NGC JAX re
 
 ## Hands-on tutorials
 
+- [Dec 2026] [**Profile Launch Bottlenecks in JAX**](tutorials/jax-profiling/profile_launch_bottlenecks_in_jax.ipynb)
+- [Dec 2026] [**Profile Distributed JAX Communication Across GPUs and Nodes**](tutorials/jax-profiling/profile_distributed_communication.ipynb)
 - [Nov 2026] [**Diagnose Compute- and Memory-Bound Custom JAX Kernels**](tutorials/jax-profiling/diagnose_compute_and_memory_bound_custom_jax_kernels.ipynb)
 
 ## Tech blogs
