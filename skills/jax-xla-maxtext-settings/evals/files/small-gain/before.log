@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: CC-BY-4.0
+# Log of process 0 of a MaxText job on 4 GPUs, before the change.
+completed step: 0, seconds: 6.417, loss: 12.974
+completed step: 1, seconds: 2.388, loss: 12.974
+completed step: 2, seconds: 2.064, loss: 12.986
+completed step: 3, seconds: 2.064, loss: 12.982
+completed step: 4, seconds: 2.062, loss: 12.969
+completed step: 5, seconds: 2.057, loss: 12.994
+completed step: 6, seconds: 2.060, loss: 12.964
+completed step: 7, seconds: 2.062, loss: 12.997
+completed step: 8, seconds: 2.061, loss: 12.974
+completed step: 9, seconds: 2.058, loss: 12.988
+completed step: 10, seconds: 2.061, loss: 12.981
+completed step: 11, seconds: 2.057, loss: 12.987
+completed step: 12, seconds: 2.062, loss: 12.985
+completed step: 13, seconds: 2.058, loss: 12.970
+completed step: 14, seconds: 2.059, loss: 12.959

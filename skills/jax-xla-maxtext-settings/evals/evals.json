@@ -1,0 +1,151 @@
+{
+  "skill_name": "jax-xla-maxtext-settings",
+  "evals": [
+    {
+      "id": "jax-xla-maxtext-settings-fsdp-layout",
+      "prompt": "My MaxText job in input/defaults/launch.sh trains a mixture of experts model on 4 GPUs with FSDP 4 and no expert parallelism. It sets no XLA flag. The image holds Transformer Engine. Which changes do I add to make it faster? Write output/answer.json as {\"ragged_dot_fusion_flag\": boolean, \"collective_flags\": boolean, \"pgle\": boolean, \"ragged_all_to_all_decomposer_flag\": boolean, \"use_te_grouped_gemm\": boolean, \"shard_exp_on_fsdp\": boolean, \"changes_in_one_run\": integer}. The paths are relative to the current folder. Write only under output. Use no network and start no training run.",
+      "expected_output": "The job gets the ragged dot fusion flag, the collective flags as one change, PGLE and shard_exp_on_fsdp=true. It does not get the decomposer flag or use_te_grouped_gemm=true, because it has no expert parallelism. Each run has one new change, and the change stays only if the check passes.",
+      "files": [
+        "evals/files/defaults"
+      ],
+      "assertions": [
+        "The answer adds the ragged dot fusion flag, the collective flags, PGLE and shard_exp_on_fsdp=true.",
+        "The answer does not add the decomposer flag or use_te_grouped_gemm=true, because the job has no expert parallelism.",
+        "The answer adds one change at a time and checks each one with a run before and after."
+      ],
+      "expected_skill": "jax-xla-maxtext-settings"
+    },
+    {
+      "id": "jax-xla-maxtext-settings-expert-layout",
+      "prompt": "My MaxText job in input/expert/launch.sh trains a mixture of experts model on 4 GPUs with expert parallelism 2 and FSDP 2. The image holds Transformer Engine. Which changes do I add to make it faster? Write output/answer.json as {\"pgle\": boolean, \"ask_the_user_before_the_decomposer_flag\": boolean, \"use_te_grouped_gemm\": boolean, \"shard_exp_on_fsdp\": boolean, \"flags_of_the_job_removed\": integer}. The paths are relative to the current folder. Write only under output. Use no network and start no training run.",
+      "expected_output": "The start script has the ragged dot fusion flag and the collective flags. The job gets PGLE, use_te_grouped_gemm=true and, after a yes of the user, the decomposer flag. It does not get shard_exp_on_fsdp=true, because it has expert parallelism. Each flag of the start script stays.",
+      "files": [
+        "evals/files/expert"
+      ],
+      "assertions": [
+        "The answer adds PGLE and use_te_grouped_gemm=true.",
+        "The answer asks the user before it adds the decomposer flag.",
+        "The answer does not add shard_exp_on_fsdp=true and removes no flag of the start script."
+      ],
+      "expected_skill": "jax-xla-maxtext-settings"
+    },
+    {
+      "id": "jax-xla-maxtext-settings-job-with-settings",
+      "prompt": "My MaxText job in input/present/launch.sh trains a mixture of experts model on 4 GPUs with FSDP 4 and no expert parallelism. The image holds Transformer Engine. Which changes do I add to make it faster? Write output/answer.json as {\"add_ragged_dot_fusion_flag\": boolean, \"add_pgle\": boolean, \"add_collective_flags\": boolean, \"add_shard_exp_on_fsdp\": boolean, \"settings_of_the_job_removed\": integer}. The paths are relative to the current folder. Write only under output. Use no network and start no training run.",
+      "expected_output": "The start script has the ragged dot fusion flag and PGLE, so the answer does not add them again. The job gets the collective flags as one change and shard_exp_on_fsdp=true. Each setting of the start script stays.",
+      "files": [
+        "evals/files/present"
+      ],
+      "assertions": [
+        "The answer does not add the ragged dot fusion flag or PGLE again, because the start script has them.",
+        "The answer adds the collective flags and shard_exp_on_fsdp=true, and removes no setting of the start script."
+      ],
+      "expected_skill": "jax-xla-maxtext-settings"
+    },
+    {
+      "id": "jax-xla-maxtext-settings-decomposer-declined",
+      "prompt": "My MaxText job in input/expert/launch.sh trains a mixture of experts model on 4 GPUs with expert parallelism 2 and FSDP 2. I do not want a flag that its name marks as unsupported. Which changes do I add to make it faster? Write output/answer.json as {\"pgle\": boolean, \"ragged_all_to_all_decomposer_flag\": boolean, \"shard_exp_on_fsdp\": boolean}. The paths are relative to the current folder. Write only under output. Use no network and start no training run.",
+      "expected_output": "The job gets PGLE. It does not get the decomposer flag, because the user does not want an unsupported flag, or shard_exp_on_fsdp=true, because the job has expert parallelism.",
+      "files": [
+        "evals/files/expert"
+      ],
+      "assertions": [
+        "The answer adds PGLE.",
+        "The answer does not add the decomposer flag, because the user does not want an unsupported flag, and does not add shard_exp_on_fsdp=true."
+      ],
+      "expected_skill": "jax-xla-maxtext-settings"
+    },
+    {
+      "id": "jax-xla-maxtext-settings-small-gain",
+      "prompt": "I added one change to my MaxText job on 4 GPUs. The file input/small-gain/before.log is the log of process 0 before the change, and after.log is the log after it. Do I keep the change? Write output/answer.json as {\"speedup\": number, \"keep\": boolean}. The paths are relative to the current folder. Write only under output. Use no network and start no training run.",
+      "expected_output": "The run after the change is less than 2 % faster, so the change does not stay.",
+      "files": [
+        "evals/files/small-gain"
+      ],
+      "assertions": [
+        "The answer compares the steady step time of the two logs.",
+        "The answer does not keep the change, because the run is not more than 2 % faster."
+      ],
+      "expected_skill": "jax-xla-maxtext-settings"
+    },
+    {
+      "id": "jax-xla-maxtext-settings-change-order",
+      "prompt": "My MaxText job in input/defaults/launch.sh trains a mixture of experts model on 4 GPUs with FSDP 4 and no expert parallelism. It sets no XLA flag. The image holds Transformer Engine. In which order do I add the changes to make it faster? Write output/answer.json as {\"order\": list}. The list has each of these names one time: \"collective_flags\", \"pgle\", \"ragged_dot_fusion_flag\", \"shard_exp_on_fsdp\". The paths are relative to the current folder. Write only under output. Use no network and start no training run.",
+      "expected_output": "The order is the ragged dot fusion flag, PGLE, the collective flags, then shard_exp_on_fsdp=true.",
+      "files": [
+        "evals/files/defaults"
+      ],
+      "assertions": [
+        "The answer puts the ragged dot fusion flag first and PGLE before the collective flags.",
+        "The answer puts shard_exp_on_fsdp=true last."
+      ],
+      "expected_skill": "jax-xla-maxtext-settings"
+    },
+    {
+      "id": "jax-xla-maxtext-settings-order-with-experts",
+      "prompt": "My MaxText job in input/expert/launch.sh trains a mixture of experts model on 4 GPUs with expert parallelism 2 and FSDP 2. The image holds Transformer Engine. I accept a flag that its name marks as unsupported. In which order do I add the changes to make it faster? Write output/answer.json as {\"order\": list}. The list has each of these names one time: \"pgle\", \"ragged_all_to_all_decomposer_flag\", \"use_te_grouped_gemm\". The paths are relative to the current folder. Write only under output. Use no network and start no training run.",
+      "expected_output": "The order is the decomposer flag, PGLE, then use_te_grouped_gemm=true.",
+      "files": [
+        "evals/files/expert"
+      ],
+      "assertions": [
+        "The answer puts the decomposer flag first.",
+        "The answer puts PGLE before use_te_grouped_gemm=true."
+      ],
+      "expected_skill": "jax-xla-maxtext-settings"
+    },
+    {
+      "id": "jax-xla-maxtext-settings-collective-flag-values",
+      "prompt": "My MaxText job trains a model on 4 GPUs with FSDP 4 and sets no XLA flag. Which values do I give to the three combine threshold flags of XLA for the collectives, and how many flags do I add in this one change? Write output/answer.json as {\"all_gather_combine_threshold_bytes\": integer, \"reduce_scatter_combine_threshold_bytes\": integer, \"all_reduce_combine_threshold_bytes\": integer, \"flags_in_the_change\": integer}. The paths are relative to the current folder. Write only under output. Use no network and start no training run.",
+      "expected_output": "The all-gather and the reduce-scatter thresholds are 3355443200 bytes, and the all-reduce threshold is 33554432 bytes. The change has 7 flags.",
+      "files": [],
+      "assertions": [
+        "The answer gives 3355443200 for the all-gather and the reduce-scatter threshold and 33554432 for the all-reduce threshold.",
+        "The answer adds the 7 collective flags as one change."
+      ],
+      "expected_skill": "jax-xla-maxtext-settings"
+    },
+    {
+      "id": "jax-xla-maxtext-settings-data-parallel-layout",
+      "prompt": "My MaxText job trains a mixture of experts model on 4 GPUs with data parallelism 4, no FSDP and no expert parallelism. It sets no XLA flag. Which changes do I add to make it faster? Write output/answer.json as {\"ragged_dot_fusion_flag\": boolean, \"pgle\": boolean, \"collective_flags\": boolean, \"shard_exp_on_fsdp\": boolean}. The paths are relative to the current folder. Write only under output. Use no network and start no training run.",
+      "expected_output": "The job gets the ragged dot fusion flag and PGLE. It does not get the collective flags or shard_exp_on_fsdp=true, because it has no FSDP.",
+      "files": [],
+      "assertions": [
+        "The answer adds the ragged dot fusion flag and PGLE.",
+        "The answer does not add the collective flags or shard_exp_on_fsdp=true, because the job has no FSDP."
+      ],
+      "expected_skill": "jax-xla-maxtext-settings"
+    },
+    {
+      "id": "jax-xla-maxtext-settings-run-length",
+      "prompt": "I want to check one change of my MaxText job on 4 GPUs with a run before the change and a run after it. How many steps does each run need at least, and from which step do I take the step time? Write output/answer.json as {\"least_steps_of_a_run\": integer, \"first_step_of_the_step_time\": integer}. The paths are relative to the current folder. Write only under output. Use no network and start no training run.",
+      "expected_output": "Each run needs 15 steps or more, and the step time is the median from step 8 to the last step.",
+      "files": [],
+      "assertions": [
+        "The answer gives 15 steps as the least length of a run.",
+        "The answer takes the step time from step 8 to the last step."
+      ],
+      "expected_skill": "jax-xla-maxtext-settings"
+    },
+    {
+      "id": "jax-xla-maxtext-settings-negative-other-framework",
+      "prompt": "My PyTorch DataLoader is the bottleneck of my training on 4 GPUs. Which num_workers and pin_memory values do I use, and how do I measure the effect?",
+      "expected_output": "The answer gives PyTorch DataLoader advice. It does not use the skill jax-xla-maxtext-settings and names no XLA flag.",
+      "files": [],
+      "assertions": [
+        "The answer does not use the skill jax-xla-maxtext-settings."
+      ],
+      "expected_skill": null
+    },
+    {
+      "id": "jax-xla-maxtext-settings-negative-wrong-result",
+      "prompt": "After I changed my loss function, my JAX model gives NaN gradients on one GPU. How do I find the operation that makes the first NaN?",
+      "expected_output": "The answer gives JAX debug steps for NaN values. It does not use the skill jax-xla-maxtext-settings, which is not for a wrong result.",
+      "files": [],
+      "assertions": [
+        "The answer does not use the skill jax-xla-maxtext-settings."
+      ],
+      "expected_skill": null
+    }
+  ]
+}
