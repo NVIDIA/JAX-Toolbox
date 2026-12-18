@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "capture_id": "operational-timeline-01",
+  "provenance": "Authored native-schema SQLite backup, not collected GPU evidence.",
+  "sqlite_backup": "retained-nsight-export.sql",
+  "sqlite_backup_sha256": "a7421293bb3922024658f39ee81f28c8330c5eb017de3270ed46744c551fa421",
+  "selected_pid": 731,
+  "selected_device": 0,
+  "window_start_ns": 1000000000,
+  "window_end_ns": 1010000000,
+  "completed_logical_steps": 2,
+  "window_policy": "Compilation and warmup excluded; completed work bracketed by synchronization.",
+  "hardware_counters_available": false,
+  "cpu_samples_available": false,
+  "unprofiled_benchmark_available": false,
+  "raw_hlo_available": false
+}

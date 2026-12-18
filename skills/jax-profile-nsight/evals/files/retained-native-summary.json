@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "authored_synthetic_fixture": true,
+  "capture_id": "operational-source-01",
+  "scope": {
+    "selected_processes": [
+      {
+        "global_pid": "281487240855552",
+        "pid": 731
+      }
+    ]
+  },
+  "launches": {
+    "annotation_groups": [
+      {
+        "kernel": "fft_stage_kernel",
+        "device": 0,
+        "global_pid": "281487240855552",
+        "context": "1",
+        "stream": "7",
+        "event_count": 3,
+        "summed_clipped_duration_ns": 3000000,
+        "nvtx_enclosures": [
+          {
+            "text": "XlaModule:#hlo_module=jit_spectral_step,program_id=41#",
+            "native_row": 100,
+            "start_ns": 0,
+            "end_ns": 10000000,
+            "global_tid": "281487240856283",
+            "event_type": 59,
+            "domain_name": "TSL",
+            "domain_id": 17
+          },
+          {
+            "text": "Thunk:#name=spectral_update,hlo_op=fft.7,unique_hlo_op_id=36028870033408501#",
+            "native_row": 101,
+            "start_ns": 100000,
+            "end_ns": 8000000,
+            "global_tid": "281487240856283",
+            "event_type": 59,
+            "domain_name": "TSL",
+            "domain_id": 17
+          }
+        ],
+        "example_native_events": []
+      },
+      {
+        "kernel": "opaque_graph_kernel",
+        "device": 0,
+        "global_pid": "281487240855552",
+        "context": "1",
+        "stream": "7",
+        "event_count": 1,
+        "summed_clipped_duration_ns": 500000,
+        "nvtx_enclosures": [
+          {
+            "text": "XlaModule:#hlo_module=jit_spectral_step,program_id=41#",
+            "native_row": 100,
+            "start_ns": 0,
+            "end_ns": 10000000,
+            "global_tid": "281487240856283",
+            "event_type": 59,
+            "domain_name": "TSL",
+            "domain_id": 17
+          }
+        ],
+        "example_native_events": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "purpose": "Project snapshot for preservation checks; capture-to-source binding has not been supplied.",
+  "dtype": "float32",
+  "batch": 32,
+  "features": 256,
+  "precision": "default"
+}

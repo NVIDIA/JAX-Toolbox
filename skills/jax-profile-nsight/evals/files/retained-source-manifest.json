@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "capture_id": "operational-source-01",
+  "selected_pid": 731,
+  "schema": "Supported native-summary and hlo_source_index version1 shapes, authored for offline use.",
+  "raw_proto_available": false,
+  "raw_artifact_hashes": "Synthetic identity labels, not verified raw-file hashes.",
+  "capture_binding": "Caller-provided fixture association, not producer-build or binary attestation.",
+  "inputs": {
+    "retained-native-summary.json": "dd19e4f6c26a7a99eff68a75f9d2b2c6b0b5d079faa3f752a8a6afdc76456c0b",
+    "retained-source-index.json": "82c1be4827410696c43701c506798fe85835aee9cf88a820df10cdde10fca790"
+  },
+  "native_summary": "retained-native-summary.json",
+  "source_index": "retained-source-index.json"
+}

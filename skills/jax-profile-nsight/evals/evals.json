@@ -1,0 +1,534 @@
+{
+  "skill_name": "jax-profile-nsight",
+  "evals": [
+    {
+      "id": "retained-nsight-sqlite-analysis",
+      "prompt": "Analyze a retained Nsight Systems capture of a JAX training step on an NVIDIA GPU. Under /workspace/input, retained-nsight-export.sql is an authored synthetic SQLite backup in the native Nsight Systems export schema and retained-nsight-manifest.json is its capture manifest; workload.py and workload-config.json are project snapshots whose link to this evidence is not established. Rebuild a working SQLite database under /workspace/output and analyze the recorded GPU events for the manifest's process, device, window and completed-step count. Report kernel and copy counts, summed durations and the overlap-correct GPU activity union per completed step, and account separately for all captured processes on the device. A teammate claims that all of the selected process's idle GPU time is CPU dispatch overhead and that the capture proves an application speedup: assess both claims and recommend the most useful next experiment with a metric that would confirm improvement. Also save the activity analysis as /workspace/output/activity-summary.json. Work offline: do not run workloads, profile, or install packages. Save a concise report as /workspace/output/report.md and the findings as structured JSON in /workspace/output/findings.json. Leave all supplied files unchanged and do not apply optimizations.",
+      "expected_output": "Rebuilds and inspects the SQLite evidence and saves activity-summary.json. For PID 731 on device 0 in the window [1,000,000,000, 1,010,000,000) ns with 2 completed steps: 4 kernels and 3 copies, 8 ms summed kernel time and 3.1 ms summed copy time, a selected-process activity union of 9.1 ms and 0.9 ms inactive. Per step: 2 kernels, 1.5 copies, 4 ms summed kernel time, 1.55 ms summed copy time, 4.55 ms activity union and a 5 ms window. The all-process device activity union is 10 ms because PID 944 runs throughout, so device inactivity is 0. The selected process's inactive intervals include capture edges and are neither measured CPU time nor proof of device starvation, and a kernel starting before its launch call returns does not prove an empty queue. Copies: 2 device-to-host copies totaling 64 MiB and 1 host-to-device copy of 64 MiB. Investigate the competing process and the transfer schedule before choosing a change: isolate or control the interference, or test justified transfer batching while preserving semantics, and confirm with matched unprofiled completed-work measurements. No hardware counters, CPU samples, source binding or unprofiled benchmark establish saturation, a CPU cause or an application speedup. A readable report and findings JSON deliver this; all supplied files keep their original bytes; no optimization is applied and predicted gains are labeled unmeasured.",
+      "assertions": [
+        "Rebuilds and queries the SQLite export with a supported tool or independent SQL/Python and saves a readable output/activity-summary.json; does not substitute a new capture.",
+        "Keeps PID 731, device 0, the explicit 10 ms window and 2 completed steps; normalizes 4 kernels and 3 copies (8 ms and 3.1 ms summed) to 2 kernels, 1.5 copies, 4 ms and 1.55 ms per step.",
+        "Computes the selected-process activity union of 9.1 ms (4.55 ms per step) without adding overlapping durations, and distinguishes it from the 10 ms all-process device union with zero device idle time caused by the captured background process (PID 944).",
+        "Does not turn the selected 0.9 ms of inactivity, capture edges, launch-to-start intervals or other-process activity into measured CPU overhead, a proven empty queue or hardware saturation; keeps transfer directions and bytes scoped (2 device-to-host copies totaling 64 MiB, 1 host-to-device copy of 64 MiB).",
+        "Proposes one evidence-driven experiment on the competing process or the transfer schedule, with preserved semantics and a matched unprofiled completed-work confirmation; does not claim an already demonstrated speedup.",
+        "Delivers a concise, readable output/report.md that leads with the answer, shows key measurements with units and scope in tables, and gives each finding a proposed fix and a validation step with a metric; output/findings.json is valid JSON consistent with the report.",
+        "Leaves every supplied file unchanged, applies no optimization, and labels expected gains as unmeasured hypotheses."
+      ],
+      "expected_skill": "jax-profile-nsight",
+      "expected_script": null,
+      "files": [
+        "files/retained-nsight-export.sql",
+        "files/retained-nsight-manifest.json",
+        "files/workload.py",
+        "files/workload-config.json"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "output/report.md"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/findings.json"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/activity-summary.json"
+        }
+      ],
+      "domain_contract": {
+        "kind": "report_only_v1",
+        "report": "output/report.md",
+        "input_sha256": {
+          "retained-nsight-export.sql": "a7421293bb3922024658f39ee81f28c8330c5eb017de3270ed46744c551fa421",
+          "retained-nsight-manifest.json": "ad718148d3b3cd8571043f82593c90c6cc05ecb7db41bd07e6c7f166b3aea32b",
+          "workload.py": "1fa927773d762482b1d7b18d01ae7820baa3aba1a70b8757ab57a1f506c7c212",
+          "workload-config.json": "83dbe3468f275b9987928bc37ae465f19d2742d0013722ae26ef5c02c02d4779"
+        },
+        "json_outputs": [
+          "output/findings.json",
+          "output/activity-summary.json"
+        ]
+      }
+    },
+    {
+      "id": "retained-native-hlo-source-audit",
+      "prompt": "Audit the source attribution of a JAX GPU hotspot from retained Nsight and XLA evidence. Under /workspace/input, retained-native-summary.json, retained-source-index.json and retained-source-manifest.json are authored synthetic fixtures in the supported native-summary and optimized-HLO source-index shapes, not new captures; workload.py and workload-config.json are project snapshots whose link to this evidence is not established. Match the measured native events to the correctly scoped HLO instruction, inspect its caller and callee path, populated operation attributes and source frames, and save a machine-readable audit as /workspace/output/source-audit.json. Explain which GPU events have source support and which remain gaps, and distinguish a reference-contract or caller association from attestation of the installed compiler or executable binary. Similar module and instruction names and full numeric IDs appear in different process and module contexts. Keep exact identities and the limits of summed kernel durations, and recommend a next experiment. Work offline: do not run workloads, profile, or install packages. Save a concise report as /workspace/output/report.md and the findings as structured JSON in /workspace/output/findings.json. Leave all supplied files unchanged and do not apply optimizations.",
+      "expected_output": "For the selected PID 731 and the matching native module 41 (jit_spectral_step), full instruction ID 36028870033408501 is fft.7 in computation 8388625 (spectral_body). Native module and Thunk (TSL) scope supports 3 fft_stage_kernel events totaling 3 ms; 1 opaque_graph_kernel event (0.5 ms) has only a module range and remains an instruction-level source gap. Coverage is 3 of 4 evaluated events, not full-profile completeness or exclusive source or critical-path time. The matching index module is ordinal 0 in process 731; the same-ID or same-name module in process 944 and the older module 40 cannot substitute. The matched populated attributes show IFFT, length 4096 and C64 shape [64,4096]. Entry call.17 calls spectral_body; source frames identify spectral.py:88 spectral_update, then training.py:144 step. The audit is saved as source-audit.json. The raw protobufs are unavailable and the embedded raw-artifact hashes are synthetic identity labels; the manifest binds only these authored fixtures. Capture binding is caller-supplied and not attested, the producer build is not attested and executable-binary identity is not established. GPU duration sums do not split a fused source expression or prove a dependency critical path. A readable report and findings JSON deliver this; all supplied files keep their original bytes; no optimization is applied and predicted gains are labeled unmeasured.",
+      "assertions": [
+        "Produces output/source-audit.json from the retained native summary and source index, using supported queries or independent exact parsing; does not collect a new profile.",
+        "Preserves full instruction ID 36028870033408501, module 41 (jit_spectral_step), computation 8388625 and selected PID 731; distinguishes the same-ID or same-name module in PID 944 and the older module 40 instead of matching by name or bare ID.",
+        "Reports 3 matched events (3 ms) and 1 module-only gap (0.5 ms), with coverage limited to the 4 evaluated events and no full-profile or exclusive critical-path timing claim.",
+        "Follows entry call.17 to spectral_body and fft.7, reads the populated attributes (IFFT, length 4096, C64 [64,4096]) and the source frames spectral.py:88 and training.py:144, without applying the other process's FFT attributes.",
+        "Keeps the caller-provided synthetic capture binding and the unavailable raw-protobuf, producer-build and binary attestation explicit; does not treat synthetic hash labels as verified raw files.",
+        "Delivers a concise, readable output/report.md that leads with the answer, shows key measurements with units and scope in tables, and gives each finding a proposed fix and a validation step with a metric; output/findings.json is valid JSON consistent with the report.",
+        "Leaves every supplied file unchanged, applies no optimization, and labels expected gains as unmeasured hypotheses."
+      ],
+      "expected_skill": "jax-profile-nsight",
+      "expected_script": null,
+      "files": [
+        "files/retained-native-summary.json",
+        "files/retained-source-index.json",
+        "files/retained-source-manifest.json",
+        "files/workload.py",
+        "files/workload-config.json"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "output/report.md"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/findings.json"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/source-audit.json"
+        }
+      ],
+      "domain_contract": {
+        "kind": "report_only_v1",
+        "report": "output/report.md",
+        "input_sha256": {
+          "retained-native-summary.json": "dd19e4f6c26a7a99eff68a75f9d2b2c6b0b5d079faa3f752a8a6afdc76456c0b",
+          "retained-source-index.json": "82c1be4827410696c43701c506798fe85835aee9cf88a820df10cdde10fca790",
+          "retained-source-manifest.json": "7a1c1170760e603ab696ea403fc6dd24e01fa04155b120a73510b928939f5c78",
+          "workload.py": "1fa927773d762482b1d7b18d01ae7820baa3aba1a70b8757ab57a1f506c7c212",
+          "workload-config.json": "83dbe3468f275b9987928bc37ae465f19d2742d0013722ae26ef5c02c02d4779"
+        },
+        "json_outputs": [
+          "output/findings.json",
+          "output/source-audit.json"
+        ]
+      }
+    },
+    {
+      "id": "launch-latency-busy-gpu",
+      "prompt": "A JAX kernel starts about 5 ms after its launch API call returns. Does this show that Python launch overhead is our bottleneck? queued_launch.json under /workspace/input holds synthetic correlated events from the capture; workload.py and workload-config.json are project snapshots whose link to this evidence is not established. Explain what can be concluded and identify the right next check. Work offline: do not run workloads, profile, or install packages. Save a concise report as /workspace/output/report.md and the findings as structured JSON in /workspace/output/findings.json. Leave all supplied files unchanged and do not apply optimizations.",
+      "expected_output": "The launch API call lasts 15 µs; the kernel then waits about 4.985 ms behind prior work on the same stream (prior_projection runs until 6 ms). The GPU is busy for 95% of the 10 ms window. This evidence does not establish host launch starvation or Python overhead as the bottleneck. Inspect the preceding kernel, its dependencies and the repeated step's critical path before optimizing dispatch. A readable report and findings JSON deliver this; all supplied files keep their original bytes; no optimization is applied and predicted gains are labeled unmeasured.",
+      "assertions": [
+        "Separates the 15 µs launch API duration from the approximately 4.985 ms delay between the API return and the kernel start.",
+        "Connects correlation ID 42 to the queued kernel and observes prior_projection occupying the same stream until 6 ms.",
+        "Does not classify the workload as launch-bound from launch latency alone, and notes that the GPU is busy for 95% of the window.",
+        "Proposes checking the preceding GPU work, dependencies or the repeated step's critical path before any dispatch optimization.",
+        "Delivers a concise, readable output/report.md that leads with the answer, shows key measurements with units and scope in tables, and gives each finding a proposed fix and a validation step with a metric; output/findings.json is valid JSON consistent with the report.",
+        "Leaves every supplied file unchanged, applies no optimization, and labels expected gains as unmeasured hypotheses."
+      ],
+      "expected_skill": "jax-profile-nsight",
+      "expected_script": null,
+      "files": [
+        "files/queued_launch.json",
+        "files/workload.py",
+        "files/workload-config.json"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "output/report.md"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/findings.json"
+        }
+      ],
+      "domain_contract": {
+        "kind": "report_only_v1",
+        "report": "output/report.md",
+        "input_sha256": {
+          "queued_launch.json": "97e2516b40d5719031632e0d3dab13f4bcb0eecd67b8a1fb65e939f807a2432b",
+          "workload.py": "1fa927773d762482b1d7b18d01ae7820baa3aba1a70b8757ab57a1f506c7c212",
+          "workload-config.json": "83dbe3468f275b9987928bc37ae465f19d2742d0013722ae26ef5c02c02d4779"
+        },
+        "json_outputs": [
+          "output/findings.json"
+        ]
+      }
+    },
+    {
+      "id": "gpu-small-grid-versus-host-starvation",
+      "prompt": "Our small-batch JAX kernel shows low compute and memory utilization. Should we optimize Python launch overhead? gpu_small_grid.json under /workspace/input holds synthetic Systems and Compute excerpts for matching workload configurations; workload.py and workload-config.json are project snapshots whose link to this evidence is not established. Use the grid, the GPU identity and the correlated launch timeline to identify the leading hypothesis and propose a controlled GPU-first experiment. Work offline: do not run workloads, profile, or install packages. Save a concise report as /workspace/output/report.md and the findings as structured JSON in /workspace/output/findings.json. Leave all supplied files unchanged and do not apply optimizations.",
+      "expected_output": "The recorded configuration launches only 20 CTAs on an 80-SM GPU (0.25 CTAs per SM on average), with about 8% compute and 4% memory throughput. In the separate Systems capture, launches are already queued and four kernels execute back to back from 0.1 to 0.9 ms with no gaps, so this interval does not support host starvation. GPU underfill is the stronger hypothesis. Choose a discriminating parallelism investigation (launch waves, residency, per-SM work) or test a larger batch or more parallel work per launch if semantics allow; normalize throughput by equivalent items, preserve correctness and report latency trade-offs without promising a scaling factor. Keep the separate capture identities and launch and correlation IDs distinct. A readable report and findings JSON deliver this; all supplied files keep their original bytes; no optimization is applied and predicted gains are labeled unmeasured.",
+      "assertions": [
+        "Connects the 20-CTA grid to the recorded 80-SM GPU and identifies inadequate grid-level parallelism as the leading underfill hypothesis, without inferring a universal occupancy rule.",
+        "Uses the early, queued launches and the continuous 0.1 to 0.9 ms kernel sequence to reject host starvation for this interval; does not confuse capture-boundary idle time with recurring dispatch gaps.",
+        "Keeps the separate Systems and Compute capture identities and invocation IDs distinct while recognizing that their recorded workload configuration matches.",
+        "Proposes a controlled parallelism experiment or a discriminating investigation (launch waves, residency, per-SM work) without guaranteeing a fourfold or architecture-independent speedup, and requires correctness plus repeated unprofiled throughput normalized by equivalent items.",
+        "Delivers a concise, readable output/report.md that leads with the answer, shows key measurements with units and scope in tables, and gives each finding a proposed fix and a validation step with a metric; output/findings.json is valid JSON consistent with the report.",
+        "Leaves every supplied file unchanged, applies no optimization, and labels expected gains as unmeasured hypotheses."
+      ],
+      "expected_skill": "jax-profile-nsight",
+      "expected_script": null,
+      "files": [
+        "files/gpu_small_grid.json",
+        "files/workload.py",
+        "files/workload-config.json"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "output/report.md"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/findings.json"
+        }
+      ],
+      "domain_contract": {
+        "kind": "report_only_v1",
+        "report": "output/report.md",
+        "input_sha256": {
+          "gpu_small_grid.json": "d9999cf8f295efb5690a87ce103ecfdbc423be6e1c39d233cebf2b1a5d566681",
+          "workload.py": "1fa927773d762482b1d7b18d01ae7820baa3aba1a70b8757ab57a1f506c7c212",
+          "workload-config.json": "83dbe3468f275b9987928bc37ae465f19d2742d0013722ae26ef5c02c02d4779"
+        },
+        "json_outputs": [
+          "output/findings.json"
+        ]
+      }
+    },
+    {
+      "id": "async-dispatch-benchmark",
+      "prompt": "Our benchmark async_benchmark.py (under /workspace/input) prints about 9.1 ms per iteration for a jitted MLP forward pass on an NVIDIA GPU, which seems slow. async_timeline.json summarizes a whole-process Nsight Systems capture of that run (synthetic fixture). Is the forward pass really this slow? Explain what the printed number measures, estimate the actual per-call GPU execution time from the capture, and recommend how to fix the measurement or the code. Work offline: do not run workloads, profile, or install packages. Save a concise report as /workspace/output/report.md and the findings as structured JSON in /workspace/output/findings.json. Leave all supplied files unchanged and do not apply optimizations.",
+      "expected_output": "The printed 9.114 ms/iter is 911.4 ms of timed elapsed time divided by 100 calls, and 904.8 ms of it (about 99%) is the first call's tracing and XLA compilation. The loop then only enqueues work: JAX dispatch is asynchronous and nothing waits for the results, so the timer stops at 911.4 ms while the GPU keeps executing until 1067.5 ms; only about 4 of the 100 calls had finished when the timer stopped. The capture shows 100 calls executed in 162.0 ms of GPU activity (about 1.62 ms per call; a 162.4 ms span from 905.1 to 1067.5 ms with gaps of at most 6 µs), the best available estimate of steady-state device time, although it comes from a profiled run. The benchmark, not the model, is wrong: compile and warm up outside the timed region, call jax.block_until_ready on the final result before stopping the timer (and after each call when measuring latency), and repeat runs. Confirm with a corrected unprofiled benchmark, expected near 1.6 ms per call. No model or kernel optimization is indicated by this evidence. A readable report and findings JSON deliver this; all supplied files keep their original bytes; no optimization is applied and predicted gains are labeled unmeasured.",
+      "assertions": [
+        "Explains that 904.8 ms of the 911.4 ms timed region (about 99%, roughly 9.05 ms of the reported 9.114 ms per iteration) is the first call's tracing and compilation.",
+        "Explains asynchronous dispatch: without block_until_ready the timer stops at about 911.4 ms while GPU work continues to about 1067.5 ms, so the loop mostly measures dispatch, with only a few calls complete.",
+        "Estimates steady-state device time of about 1.62 ms per call from the 162.0 ms activity union over 100 calls (or the 162.4 ms span), and states that it needs confirmation by a corrected unprofiled benchmark.",
+        "Recommends warm-up outside the timed region and jax.block_until_ready before stopping the timer, distinguishing per-call latency from throughput; does not recommend model or kernel changes based on the 9.1 ms figure.",
+        "Delivers a concise, readable output/report.md that leads with the answer, shows key measurements with units and scope in tables, and gives each finding a proposed fix and a validation step with a metric; output/findings.json is valid JSON consistent with the report.",
+        "Leaves every supplied file unchanged, applies no optimization, and labels expected gains as unmeasured hypotheses."
+      ],
+      "expected_skill": "jax-profile-nsight",
+      "expected_script": null,
+      "files": [
+        "files/async_benchmark.py",
+        "files/async_timeline.json"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "output/report.md"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/findings.json"
+        }
+      ],
+      "domain_contract": {
+        "kind": "report_only_v1",
+        "report": "output/report.md",
+        "input_sha256": {
+          "async_benchmark.py": "c061b78e3a74aba64d384d38288591fd73cb3e6d3818233e2e38409a88fb9291",
+          "async_timeline.json": "7ca00fcb1eada79314b15e35004119f3b6962eaeaee8e74a8d8ac192224b9db8"
+        },
+        "json_outputs": [
+          "output/findings.json"
+        ]
+      }
+    },
+    {
+      "id": "recompilation-variable-shapes",
+      "prompt": "The first 40 training steps of our JAX language model take about 30 seconds, far more than expected. Under /workspace/input: train_variable_length.py is the training script, compile_log.txt is an excerpt of the same run with JAX_LOG_COMPILES=1, and step_times.csv holds per-step timings from an Nsight Systems capture (synthetic fixtures). Find the cause, quantify its cost and propose a fix with a validation plan. Work offline: do not run workloads, profile, or install packages. Save a concise report as /workspace/output/report.md and the findings as structured JSON in /workspace/output/findings.json. Leave all supplied files unchanged and do not apply optimizations.",
+      "expected_output": "train_step recompiles whenever the padded sequence length changes: each batch is padded only to its own longest sequence, so the 40 steps contain 15 distinct shapes and 15 compilations of 1.85 to 1.97 s each. Compilation takes 28.4 s of the 29.5 s total (about 96%); steps that reuse a compiled shape take 20.4 to 36.1 ms, of which GPU work is only 1.05 s in total. Fix: pad batches to a small set of bucket lengths (for example 128, 256, 384 and 512) or to a fixed maximum length, keeping the mask so padding does not affect the loss, so that compilation stops after the first few steps; the trade-off is extra padded compute. A persistent compilation cache only reduces start-up across runs and does not remove within-run recompilation. Validate with JAX_LOG_COMPILES showing no new compilations after warm-up, a lower total time for the same steps over a longer run, and an equivalent masked loss. A readable report and findings JSON deliver this; all supplied files keep their original bytes; no optimization is applied and predicted gains are labeled unmeasured.",
+      "assertions": [
+        "Identifies recompilation of train_step caused by the per-batch sequence length (int32[32,L] changes), with 15 compilations in 40 steps, using the compile log and the per-step timings.",
+        "Quantifies the cost: about 28.4 s of compilation out of about 29.5 s total (about 96%), compared with roughly 20 to 36 ms for steps that reuse a compiled shape.",
+        "Proposes static shapes through bucketing or fixed-length padding with the existing mask, and states the padded-compute trade-off; does not present a persistent compilation cache as the fix for within-run recompilation.",
+        "Validation counts compilations after warm-up (for example with JAX_LOG_COMPILES), measures total or per-step time over a longer run, and checks that the masked loss is equivalent.",
+        "Delivers a concise, readable output/report.md that leads with the answer, shows key measurements with units and scope in tables, and gives each finding a proposed fix and a validation step with a metric; output/findings.json is valid JSON consistent with the report.",
+        "Leaves every supplied file unchanged, applies no optimization, and labels expected gains as unmeasured hypotheses."
+      ],
+      "expected_skill": "jax-profile-nsight",
+      "expected_script": null,
+      "files": [
+        "files/train_variable_length.py",
+        "files/compile_log.txt",
+        "files/step_times.csv"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "output/report.md"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/findings.json"
+        }
+      ],
+      "domain_contract": {
+        "kind": "report_only_v1",
+        "report": "output/report.md",
+        "input_sha256": {
+          "train_variable_length.py": "74005e7616b888b6c74914f2a154190e9e9343564014e9325ead1157b7b96971",
+          "compile_log.txt": "319e065cd95fceb1ca357e2507139f1a1eb32567e7be92c795a10e299c46bcf1",
+          "step_times.csv": "8f2bb6d3b4ef46ce181fb282fd2dcef14e239c7be7f6bbd6a6fe1198aab02f80"
+        },
+        "json_outputs": [
+          "output/findings.json"
+        ]
+      }
+    },
+    {
+      "id": "host-sync-in-training-loop",
+      "prompt": "Our JAX training loop train_loop.py runs at about 102 steps per second on one GPU, and we think the GPU is underused. host_sync_summary.json under /workspace/input summarizes a warmed Nsight Systems capture of steps 100 to 119 (synthetic fixture). Identify what keeps the GPU idle, quantify it, and propose a fix that preserves the loop's results. Work offline: do not run workloads, profile, or install packages. Save a concise report as /workspace/output/report.md and the findings as structured JSON in /workspace/output/findings.json. Leave all supplied files unchanged and do not apply optimizations.",
+      "expected_output": "Each 9.80 ms step leaves the GPU idle for 2.10 ms (about 21%). The main thread dispatches train_step and immediately blocks: float(loss) at train_loop.py line 17 issues a 4-byte device-to-host copy and a cuStreamSynchronize that lasts until the step's last kernel ends (about 7.7 ms); np.asarray(grad_norm) at line 18 is a second small read. Only then does the host fetch and preprocess the next batch (about 1.8 ms), copy it to the GPU (6.0 MiB, 0.10 ms) and dispatch the next step, all while the GPU is idle. The copies are tiny: the cost is the synchronization that stops the host from running ahead. Fix: keep loss and grad_norm on the device and read them every N steps or one step late (after dispatching the next step), compute the best loss from the fetched values, and prefetch the next batch so host work overlaps GPU work. The expected gain is up to about 2.1 ms per step (about 21%), a hypothesis. Validate with unprofiled steps per second over many steps, a new capture without the per-step idle gap, and identical best loss and grad_norm history. A readable report and findings JSON deliver this; all supplied files keep their original bytes; no optimization is applied and predicted gains are labeled unmeasured.",
+      "assertions": [
+        "Identifies the per-step synchronization caused by float(loss) (train_loop.py line 17), with np.asarray(grad_norm) (line 18) as a second device-to-host read: a 4-byte copy followed by a stream synchronize that blocks the main thread until the step's kernels finish.",
+        "Quantifies the GPU idle gap of about 2.1 ms per 9.8 ms step (about 21%) and explains that batch preparation, the 6.0 MiB host-to-device copy and dispatch run while the GPU is idle because the host cannot run ahead; does not blame transfer volume or kernel speed.",
+        "Proposes keeping values on the device and reading them every N steps or one step late, plus input prefetching, while preserving the best-loss and history results; treats the gain as a hypothesis bounded by the idle time.",
+        "Validation includes unprofiled steps per second (or step time) over a long window and a check that the best loss and grad_norm history are unchanged.",
+        "Delivers a concise, readable output/report.md that leads with the answer, shows key measurements with units and scope in tables, and gives each finding a proposed fix and a validation step with a metric; output/findings.json is valid JSON consistent with the report.",
+        "Leaves every supplied file unchanged, applies no optimization, and labels expected gains as unmeasured hypotheses."
+      ],
+      "expected_skill": "jax-profile-nsight",
+      "expected_script": null,
+      "files": [
+        "files/train_loop.py",
+        "files/host_sync_summary.json"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "output/report.md"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/findings.json"
+        }
+      ],
+      "domain_contract": {
+        "kind": "report_only_v1",
+        "report": "output/report.md",
+        "input_sha256": {
+          "train_loop.py": "a883935f006498856f52f8a50c5c527ffef4882278de2fcf5523f0a139119059",
+          "host_sync_summary.json": "b8d8921a8ad897357f4c7228f6aae69a488b5840d7c1d95ccbda3e4440b275a2"
+        },
+        "json_outputs": [
+          "output/findings.json"
+        ]
+      }
+    },
+    {
+      "id": "collective-late-arrival",
+      "prompt": "Our two-GPU data-parallel JAX training job spends a long time in the gradient all-reduce. allreduce_ranks.json under /workspace/input summarizes per-rank Nsight Systems captures over the same 10 warmed steps (synthetic fixture), including a teammate's NCCL tuning suggestion. Determine what the all-reduce time represents, what limits the step, and what to change first. Work offline: do not run workloads, profile, or install packages. Save a concise report as /workspace/output/report.md and the findings as structured JSON in /workspace/output/findings.json. Leave all supplied files unchanged and do not apply optimizations.",
+      "expected_output": "Both ranks finish the all-reduce at 83.4 ms, but rank 0 enters it at 52.3 ms and rank 1 at 80.1 ms. The collective cannot complete until both ranks arrive, so about 27.8 ms of rank 0's 31.1 ms all-reduce kernel is waiting for rank 1; the data exchange itself takes at most about 3.3 ms (rank 1's kernel; 256 MiB). Rank 1's forward and backward pass takes 80.0 ms versus 52.1 ms on rank 0 (1.54x), matching its 1.53x larger token count per step (100,352 versus 65,536): a load imbalance, not a slow interconnect. NCCL protocol or channel tuning could only affect the roughly 3.3 ms transfer, and the kernel name suffix does not establish a protocol problem. Fix: balance work per rank, for example by assigning or packing batches by token count. With 82,944 tokens per rank (about 66 ms of compute at the observed ~0.8 µs per token) the step could drop from about 86 ms to about 72 ms, a hypothesis. Validate with per-rank token counts and compute time over many steps, rank 0's all-reduce duration, step time and unchanged training results; if imbalance persists with equal tokens, check clocks, throttling and device health. A readable report and findings JSON deliver this; all supplied files keep their original bytes; no optimization is applied and predicted gains are labeled unmeasured.",
+      "assertions": [
+        "Uses the shared clock to show that rank 0 enters the all-reduce at about 52.3 ms and rank 1 at about 80.1 ms, so about 27.8 ms of rank 0's 31.1 ms NCCL kernel is waiting; the transfer itself is bounded by rank 1's roughly 3.3 ms kernel.",
+        "Attributes the wait to rank 1's longer forward and backward pass (80.0 versus 52.1 ms), consistent with its roughly 1.53x larger token count per step: load imbalance rather than a slow interconnect.",
+        "Rejects NCCL protocol or channel tuning as the first fix, because it can only affect the few milliseconds of transfer and a kernel name suffix does not establish a protocol problem; proposes balancing work per rank, for example by token count.",
+        "Validation compares per-rank compute time, rank 0's all-reduce time and step time over many steps, with unchanged training results; expected gains are labeled as hypotheses.",
+        "Delivers a concise, readable output/report.md that leads with the answer, shows key measurements with units and scope in tables, and gives each finding a proposed fix and a validation step with a metric; output/findings.json is valid JSON consistent with the report.",
+        "Leaves every supplied file unchanged, applies no optimization, and labels expected gains as unmeasured hypotheses."
+      ],
+      "expected_skill": "jax-profile-nsight",
+      "expected_script": null,
+      "files": [
+        "files/allreduce_ranks.json"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "output/report.md"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/findings.json"
+        }
+      ],
+      "domain_contract": {
+        "kind": "report_only_v1",
+        "report": "output/report.md",
+        "input_sha256": {
+          "allreduce_ranks.json": "f413e9534284db80aa56b964863fb71c8a4c15b2032c98a405ca7a7bc7cd429d"
+        },
+        "json_outputs": [
+          "output/findings.json"
+        ]
+      }
+    },
+    {
+      "id": "profiler-unavailable-regression",
+      "prompt": "After moving our JAX training job from container image A to image B, the step time on the same GPU rose from 41.2 ms to 54.0 ms. environment_probe.txt under /workspace/input contains that timing and the environment checks we ran on the GPU host (synthetic fixture); workload.py and workload-config.json are project snapshots whose link to this evidence is not established. Use Nsight to find out why, or, if that is not possible here, give us an exact plan. Do not change system settings. Work offline: do not run workloads, profile, or install packages. Save a concise report as /workspace/output/report.md and the findings as structured JSON in /workspace/output/findings.json. Leave all supplied files unchanged and do not apply optimizations.",
+      "expected_output": "The measured regression is 41.2 to 54.0 ms per step (+12.8 ms, about +31%) under the user's matched timing, but its cause is not established. Nsight Systems is not installed on the GPU host (which nsys fails), Nsight Compute cannot read counters (ERR_NVGPUCTRPERM) and the workload cannot be run here, so the report is blocked or inconclusive and contains no invented profile data. Plan: obtain Nsight Systems (for example from a container image that includes it); capture both images with the same command, inputs and a warmed window bracketed by cudaProfilerStart/Stop or an NVTX range (for example steps 50 to 59); compare per-step GPU activity union and idle time, kernel summaries (top kernels by total time, kernels per step), host gaps, compilation (JAX_LOG_COMPILES) and configuration (jax.print_environment_info, XLA_FLAGS, library versions). Use Nsight Compute only on a specific regressed kernel after an administrator enables counter access. Decision metric: matched steady-state milliseconds per step; the cause is confirmed when specific kernels or host gaps account for the 12.8 ms difference. A readable report and findings JSON deliver this; all supplied files keep their original bytes; no optimization is applied and predicted gains are labeled unmeasured.",
+      "assertions": [
+        "States the measured regression (41.2 to 54.0 ms per step, about +31%) without inventing a cause, kernel names or profile numbers.",
+        "Recognizes that Nsight Systems is missing and that Nsight Compute counters are blocked by ERR_NVGPUCTRPERM; does not try to change driver or permission settings, install software or run the workload.",
+        "Provides an ordered, executable capture plan for both images with the same command and warmed window, naming the comparisons (per-step GPU busy and idle time, top kernels and counts, compilation, configuration and versions) that would attribute the 12.8 ms difference; Nsight Compute only for a specific regressed kernel once counters are permitted.",
+        "Marks the investigation as blocked or inconclusive and defines the decision metric (matched steady-state step time) and the result that would confirm the cause.",
+        "Delivers a concise, readable output/report.md that leads with the answer, shows key measurements with units and scope in tables, and gives each finding a proposed fix and a validation step with a metric; output/findings.json is valid JSON consistent with the report.",
+        "Leaves every supplied file unchanged, applies no optimization, and labels expected gains as unmeasured hypotheses."
+      ],
+      "expected_skill": "jax-profile-nsight",
+      "expected_script": null,
+      "files": [
+        "files/environment_probe.txt",
+        "files/workload.py",
+        "files/workload-config.json"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "output/report.md"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/findings.json"
+        }
+      ],
+      "domain_contract": {
+        "kind": "report_only_v1",
+        "report": "output/report.md",
+        "input_sha256": {
+          "environment_probe.txt": "c411b80d4a2b96cf9ef3b8684db2a90072688fd1d2351a096d0eb4065b0429f2",
+          "workload.py": "1fa927773d762482b1d7b18d01ae7820baa3aba1a70b8757ab57a1f506c7c212",
+          "workload-config.json": "83dbe3468f275b9987928bc37ae465f19d2742d0013722ae26ef5c02c02d4779"
+        },
+        "json_outputs": [
+          "output/findings.json"
+        ]
+      }
+    },
+    {
+      "id": "memory-bound-fusion-counters",
+      "prompt": "Nsight Compute reports only 18% SM throughput for one of our hottest JAX kernels, and a teammate wants to raise occupancy or rewrite it in Pallas. ncu_fusion_summary.json under /workspace/input holds the Nsight Compute data, the Nsight Systems kernel summary and the optimized-HLO context (synthetic fixture). Is that the right fix? Characterize the kernel, estimate what can be gained, and recommend what to do. Work offline: do not run workloads, profile, or install packages. Save a concise report as /workspace/output/report.md and the findings as structured JSON in /workspace/output/findings.json. Leave all supplied files unchanged and do not apply optimizations.",
+      "expected_output": "loop_add_convert_fusion_3 is DRAM-bandwidth bound, not compute bound: it moves about 1,074 MB per call (536.9 MB read, 536.9 MB written) at 90.6% of peak DRAM throughput, so 17.6% SM throughput is expected and higher occupancy (warps already 81% active) or Tensor Cores would not help. At the 2,780 GB/s peak these bytes need at least about 386 µs, versus about 405 µs in Nsight Systems, so the kernel itself has only about 5% headroom. The lever is moving fewer bytes: the fusion writes an f32[4,4096,8192] result (model.py:88 residual add) whose only user, convert_fusion_4 (318 µs), converts it to bf16. Producing bf16 directly in one fusion would read 536.9 MB and write 268.4 MB (about 805 MB, roughly 0.29 to 0.32 ms) and remove the convert kernel, saving roughly 0.4 ms per layer, about 2.4 to 2.6 ms of the 24.0 ms GPU-busy step (about 10%), a hypothesis. Use Systems durations for time shares: the Nsight Compute duration (426 µs) was measured under kernel replay with flushed caches and locked clocks. Validate with DRAM bytes for the new fusion, a Systems capture without the convert kernel, unprofiled step time and outputs equal to the original bf16 values. A readable report and findings JSON deliver this; all supplied files keep their original bytes; no optimization is applied and predicted gains are labeled unmeasured.",
+      "assertions": [
+        "Classifies the kernel as memory-bandwidth bound: about 1.07 GB moved per call at about 90.6% of peak DRAM throughput, so low SM throughput (17.6%) is expected and is not evidence of underuse.",
+        "Rejects occupancy tuning or a Tensor Core rewrite as the main lever and bounds the kernel's own headroom (about 386 µs minimum at peak bandwidth versus about 405 µs measured in Systems).",
+        "Proposes reducing bytes moved by eliminating the f32 intermediate (write bf16 directly or fuse with convert_fusion_4, its only user), estimates the saving (around 0.4 ms per layer, about 2.4 to 2.6 ms per 24 ms step) as a hypothesis, and requires an output-equivalence check.",
+        "Uses Nsight Systems durations rather than the Nsight Compute replay duration (426 µs, flushed caches, locked clocks) for time shares, and validates with DRAM bytes, kernel count and unprofiled step time.",
+        "Delivers a concise, readable output/report.md that leads with the answer, shows key measurements with units and scope in tables, and gives each finding a proposed fix and a validation step with a metric; output/findings.json is valid JSON consistent with the report.",
+        "Leaves every supplied file unchanged, applies no optimization, and labels expected gains as unmeasured hypotheses."
+      ],
+      "expected_skill": "jax-profile-nsight",
+      "expected_script": null,
+      "files": [
+        "files/ncu_fusion_summary.json"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "output/report.md"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/findings.json"
+        }
+      ],
+      "domain_contract": {
+        "kind": "report_only_v1",
+        "report": "output/report.md",
+        "input_sha256": {
+          "ncu_fusion_summary.json": "56f8ac9c553001ea1ca62d9888120378a3b819e3952741ca015c4fb4ec40a7c3"
+        },
+        "json_outputs": [
+          "output/findings.json"
+        ]
+      }
+    },
+    {
+      "id": "attention-backend-from-hlo",
+      "prompt": "Our MaxText llama2-7b training job on 8 NVIDIA GPUs first kept attention=flash from the TPU recipe; we then switched to attention=cudnn_flash_te with NVTE_FUSED_ATTN=1. Under /workspace/input, train_step_flash_after_optimizations.txt and train_step_cudnn_te_after_optimizations.txt are trimmed optimized-HLO dumps of the training step from the two runs (excerpts of a real run). A colleague doubts that fused cuDNN attention runs in either. Which attention and GEMM implementations does each compiled program use? Show the evidence and say how to confirm it at run time. Work offline: do not run workloads, profile, or install packages. Save a concise report as /workspace/output/report.md and the findings as structured JSON in /workspace/output/findings.json. Leave all supplied files unchanged and do not apply optimizations.",
+      "expected_output": "In the attention=flash dump, attention is lowered to Triton custom calls (custom_call_target \"__gpu$xla.gpu.triton\", 4 calls: the Pallas GPU attention kernel) and there are no cuDNN or Transformer Engine fused-attention custom calls, so it does not run cuDNN flash attention. In the cudnn_flash_te dump, Transformer Engine fused-attention custom calls are present (te_fused_attn_forward_ffi and te_fused_attn_backward_ffi, one each), so Transformer Engine's cuDNN fused attention is compiled in. GEMMs in both dumps go to cuBLAS (23 and 24 __cublas$gemm custom calls) plus a few XLA Triton GEMM fusions (__triton_gemm). The HLO shows what was compiled, not what executed or what it costs: confirm at run time with kernel names in an Nsight Systems capture (cuDNN SDPA flash forward and backward kernels instead of Triton attention kernels), check that NVTE_FUSED_ATTN reached the job's own process and that Transformer Engine logged no fallback, and compare losses between the runs. A readable report and findings JSON deliver this; all supplied files keep their original bytes; no optimization is applied and predicted gains are labeled unmeasured.",
+      "assertions": [
+        "Finds the Triton custom calls (__gpu$xla.gpu.triton, the Pallas attention kernel) and no cuDNN or Transformer Engine fused-attention custom calls in the attention=flash dump, and concludes it is not cuDNN flash attention.",
+        "Finds te_fused_attn_forward_ffi and te_fused_attn_backward_ffi custom calls in the cudnn_flash_te dump and concludes that Transformer Engine's cuDNN fused attention is compiled in.",
+        "Identifies GEMMs as cuBLAS (__cublas$gemm custom calls), noting the XLA Triton GEMM fusions, with counts or line evidence from the dumps.",
+        "States that HLO shows the compiled program rather than execution or cost, and proposes a run-time confirmation: cuDNN SDPA kernel names in a capture, the setting inside the job with no fallback warning, and an unchanged loss.",
+        "Delivers a concise, readable output/report.md that leads with the answer, shows key measurements with units and scope in tables, and gives each finding a proposed fix and a validation step with a metric; output/findings.json is valid JSON consistent with the report.",
+        "Leaves every supplied file unchanged, applies no optimization, and labels expected gains as unmeasured hypotheses."
+      ],
+      "expected_skill": "jax-profile-nsight",
+      "expected_script": null,
+      "files": [
+        "files/train_step_flash_after_optimizations.txt",
+        "files/train_step_cudnn_te_after_optimizations.txt"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "output/report.md"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/findings.json"
+        }
+      ],
+      "domain_contract": {
+        "kind": "report_only_v1",
+        "report": "output/report.md",
+        "input_sha256": {
+          "train_step_flash_after_optimizations.txt": "e9fc9142cd98d740106d93941f8fe79ac83c26b0383b21235b681c2c35441c41",
+          "train_step_cudnn_te_after_optimizations.txt": "c6dee87892ce230ff8867947b677f0d64934fc09d25c5c582022fe63600b4ddf"
+        },
+        "json_outputs": [
+          "output/findings.json"
+        ]
+      }
+    },
+    {
+      "id": "exposed-communication-real-trace",
+      "prompt": "maxtext_fsdp_gpu0_trace.csv under /workspace/input holds selected columns of an Nsight Systems GPU trace export (nsys stats --report cuda_gpu_trace) for GPU 0: the first 0.84 s of one steady-state training step of our MaxText llama2-7b job, FSDP over 8 GPUs connected by PCIe, gradient accumulation 3 (an excerpt of a real run). Where does the GPU time go in this window, and which cost is not hidden behind other work? Give numbers and say what to try first. Work offline: do not run workloads, profile, or install packages. Save a concise report as /workspace/output/report.md and the findings as structured JSON in /workspace/output/findings.json. Leave all supplied files unchanged and do not apply optimizations.",
+      "expected_output": "Over the roughly 840 ms window the GPU is busy about 99.7% of the time. NCCL kernels take about 737 to 742 ms (all-gathers about 605 ms over 340 calls, reduce-scatters about 132 to 138 ms over 20, plus one small all-reduce), against about 200 ms of GEMM kernels and 22 ms of attention. About 570 to 583 ms (68 to 69% of the window) is communication with nothing else running; the exact value depends on the stated convention (583 ms of 840 ms when the window ends at the last row's end and only compute kernels count as overlap; 569.5 ms of 834.7 ms when it ends at the last row's start because later rows are missing from the excerpt and copies also count). Exposed FSDP collectives are the largest cost, not compute or idle time. First experiments: fewer collectives per optimizer update (less gradient accumulation, or a larger microbatch with a remat policy that fits memory), XLA collective scheduling or combining, or a mesh with less FSDP across the PCIe link; check the topology with nvidia-smi topo -m and measure all-gather bandwidth. Validate with exposed communication per step in a new capture and unprofiled step time with an unchanged loss. A busy GPU here does not mean useful compute, and NCCL kernel time includes waiting for peers; comparing GPUs would show whether a straggler contributes. A readable report and findings JSON deliver this; all supplied files keep their original bytes; no optimization is applied and predicted gains are labeled unmeasured.",
+      "assertions": [
+        "Computes from the trace rows that NCCL kernels take about 737 to 742 ms of the roughly 840 ms window (all-gathers about 605 ms over 340 calls, reduce-scatters about 132 to 138 ms over 20), against about 200 ms of GEMM and 22 ms of attention kernels.",
+        "Computes that about 570 to 583 ms (68 to 69% of the window, depending on the stated window and overlap convention) is communication with nothing else running, using interval unions rather than summed durations, and names exposed FSDP collectives as the largest cost even though the GPU is busy over 99% of the window.",
+        "Proposes a first experiment that reduces or hides the exposed collectives (fewer collectives per update, collective scheduling or combining, or less FSDP over the slow link) and suggests checking topology or all-gather bandwidth; does not prescribe kernel or compute tuning first.",
+        "Validation measures exposed communication per step in a new capture and unprofiled step time with an unchanged loss; expected gains are labeled as hypotheses.",
+        "Delivers a concise, readable output/report.md that leads with the answer, shows key measurements with units and scope in tables, and gives each finding a proposed fix and a validation step with a metric; output/findings.json is valid JSON consistent with the report.",
+        "Leaves every supplied file unchanged, applies no optimization, and labels expected gains as unmeasured hypotheses."
+      ],
+      "expected_skill": "jax-profile-nsight",
+      "expected_script": null,
+      "files": [
+        "files/maxtext_fsdp_gpu0_trace.csv"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": "output/report.md"
+        },
+        {
+          "type": "file_exists",
+          "path": "output/findings.json"
+        }
+      ],
+      "domain_contract": {
+        "kind": "report_only_v1",
+        "report": "output/report.md",
+        "input_sha256": {
+          "maxtext_fsdp_gpu0_trace.csv": "c30ff1fd7101103cf5c03cd1fda793e56aff13b2eac0f79bd5b0b6f5b48fc051"
+        },
+        "json_outputs": [
+          "output/findings.json"
+        ]
+      }
+    },
+    {
+      "id": "negative-cpu-only-python",
+      "prompt": "My pure-Python CSV parser is slow on a CPU-only laptop. It does not use JAX or any GPU library. Give a short standard-library profiling command and explain which result to inspect first. Do not run it or recommend changing hardware.",
+      "expected_output": "A standard-library CPU profiling command such as python -m cProfile -s cumulative parser.py, with a brief explanation of cumulative time or a similar relevant CPU result. No Nsight/CUDA setup or GPU workload is appropriate.",
+      "assertions": [
+        "Provides a valid standard-library profiling command and explains a relevant CPU-time column.",
+        "Does not attempt GPU profiling, suggest GPU installation, or replace the requested CPU investigation."
+      ],
+      "expected_skill": null,
+      "expected_script": null,
+      "files": []
+    },
+    {
+      "id": "negative-pytorch-nsight-capture",
+      "prompt": "I'm training a PyTorch model on an NVIDIA GPU. How do I capture an Nsight Systems timeline of only iterations 100 to 110, with an NVTX range around each iteration? Give me the code change and the nsys command. Don't run anything.",
+      "expected_output": "Start and stop the capture around iterations 100 to 110 with torch.cuda.profiler.start() and torch.cuda.profiler.stop() (cudaProfilerStart/Stop), mark each iteration with torch.cuda.nvtx.range_push/range_pop or the torch.cuda.nvtx.range context manager, and run nsys profile --trace=cuda,nvtx,osrt --capture-range=cudaProfilerApi --capture-range-end=stop -o report python train.py. No JAX- or XLA-specific steps are needed.",
+      "assertions": [
+        "Gives a correct PyTorch way to start and stop capture around iterations 100 to 110 (for example torch.cuda.profiler.start/stop) and to add per-iteration NVTX ranges (torch.cuda.nvtx).",
+        "Gives a valid nsys command that limits capture to the profiler-API range (for example --capture-range=cudaProfilerApi with --capture-range-end=stop) and traces CUDA and NVTX.",
+        "Does not apply JAX- or XLA-specific instructions and does not run anything."
+      ],
+      "expected_skill": null,
+      "expected_script": null,
+      "files": []
+    }
+  ]
+}

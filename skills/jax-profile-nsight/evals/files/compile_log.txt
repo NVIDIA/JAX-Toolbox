@@ -1,0 +1,32 @@
+# Authored synthetic evaluation fixture: excerpt of the same run with JAX_LOG_COMPILES=1.
+# Messages are abbreviated; timestamps are seconds since the training loop started.
+    0.000 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,147]), ShapedArray(float32[32,147])].
+    1.850 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.850 sec
+    1.873 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,233]), ShapedArray(float32[32,233])].
+    3.763 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.890 sec
+    3.790 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,98]), ShapedArray(float32[32,98])].
+    5.640 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.850 sec
+    5.683 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,310]), ShapedArray(float32[32,310])].
+    7.573 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.890 sec
+    7.631 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,412]), ShapedArray(float32[32,412])].
+    9.601 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.970 sec
+    9.658 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,175]), ShapedArray(float32[32,175])].
+   11.508 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.850 sec
+   11.555 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,268]), ShapedArray(float32[32,268])].
+   13.445 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.890 sec
+   13.505 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,512]), ShapedArray(float32[32,512])].
+   15.375 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.870 sec
+   15.461 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,389]), ShapedArray(float32[32,389])].
+   17.391 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.930 sec
+   17.476 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,204]), ShapedArray(float32[32,204])].
+   19.346 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.870 sec
+   19.400 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,455]), ShapedArray(float32[32,455])].
+   21.250 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.850 sec
+   21.344 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,127]), ShapedArray(float32[32,127])].
+   23.214 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.870 sec
+   23.318 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,341]), ShapedArray(float32[32,341])].
+   25.268 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.950 sec
+   25.350 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,499]), ShapedArray(float32[32,499])].
+   27.240 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.890 sec
+   27.413 WARNING:jax._src.interpreters.pxla:Compiling train_step with global shapes and types [..., ShapedArray(int32[32,361]), ShapedArray(float32[32,361])].
+   29.343 WARNING:jax._src.dispatch:Finished XLA compilation of jit(train_step) in 1.930 sec

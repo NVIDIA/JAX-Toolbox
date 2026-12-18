@@ -1,0 +1,188 @@
+{
+  "synthetic": true,
+  "provenance": "Authored synthetic evaluation fixture with Systems and Compute excerpts for matching workload configurations.",
+  "fixture_id": "gpu-small-grid-v1",
+  "workload_identity": {
+    "configuration_id": "small-grid-config-001",
+    "kernel": "small_batched_transform",
+    "logical_batch_size": 20,
+    "items_per_cta": 1,
+    "dtype": "float32",
+    "required_output": "One unchanged transform result per input item"
+  },
+  "systems_capture": {
+    "capture_identity": {
+      "run_id": "gpu-small-grid-systems-001",
+      "report": "small_grid.nsys-rep",
+      "gpu": "synthetic NVIDIA GPU D",
+      "device_id": 0,
+      "configuration_id": "small-grid-config-001"
+    },
+    "window": {
+      "phase": "steady_state",
+      "start_ns": 0,
+      "end_ns": 1000000,
+      "warmup_excluded": true,
+      "completed_calls": 4
+    },
+    "launch_thread_id": 7,
+    "cuda_launch_apis": [
+      {
+        "correlation_id": 101,
+        "start_ns": 50000,
+        "end_ns": 60000
+      },
+      {
+        "correlation_id": 102,
+        "start_ns": 70000,
+        "end_ns": 80000
+      },
+      {
+        "correlation_id": 103,
+        "start_ns": 90000,
+        "end_ns": 100000
+      },
+      {
+        "correlation_id": 104,
+        "start_ns": 110000,
+        "end_ns": 120000
+      }
+    ],
+    "gpu_kernels": [
+      {
+        "correlation_id": 101,
+        "kernel": "small_batched_transform",
+        "stream_id": 3,
+        "start_ns": 100000,
+        "end_ns": 300000,
+        "grid": [
+          20,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "correlation_id": 102,
+        "kernel": "small_batched_transform",
+        "stream_id": 3,
+        "start_ns": 300000,
+        "end_ns": 500000,
+        "grid": [
+          20,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "correlation_id": 103,
+        "kernel": "small_batched_transform",
+        "stream_id": 3,
+        "start_ns": 500000,
+        "end_ns": 700000,
+        "grid": [
+          20,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "correlation_id": 104,
+        "kernel": "small_batched_transform",
+        "stream_id": 3,
+        "start_ns": 700000,
+        "end_ns": 900000,
+        "grid": [
+          20,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "compute_capture": {
+    "capture_identity": {
+      "run_id": "gpu-small-grid-compute-001",
+      "report": "small_grid.ncu-rep",
+      "gpu": "synthetic NVIDIA GPU D",
+      "device_id": 0,
+      "configuration_id": "small-grid-config-001",
+      "kernel": "small_batched_transform",
+      "launch_ids": [
+        41,
+        42
+      ],
+      "replay_mode": "kernel"
+    },
+    "window": {
+      "phase": "steady_state",
+      "warmup_excluded": true,
+      "selected_launch_count": 2
+    },
+    "gpu_attributes": {
+      "multiprocessor_count": 80
+    },
+    "launches": [
+      {
+        "launch_id": 41,
+        "duration_us": 200.0,
+        "grid": [
+          20,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "compute_sm_throughput_pct": 8.0,
+        "memory_throughput_pct": 4.0,
+        "dram_throughput_pct": 2.0
+      },
+      {
+        "launch_id": 42,
+        "duration_us": 201.0,
+        "grid": [
+          20,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "compute_sm_throughput_pct": 8.2,
+        "memory_throughput_pct": 4.1,
+        "dram_throughput_pct": 2.1
+      }
+    ]
+  },
+  "not_supplied": [
+    "per-SM active-work distribution",
+    "resource-limited resident blocks per SM and full launch-wave statistics",
+    "larger-batch correctness and throughput measurements",
+    "software versions"
+  ],
+  "metric_notes": "Systems and Compute were separate captures of the same configuration. Compute launch IDs are not Systems correlation IDs. Percentages are corresponding peak-rate utilization, not runtime shares."
+}

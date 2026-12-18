@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "provenance": "Authored synthetic evaluation fixture summarizing a whole-process Nsight Systems capture of async_benchmark.py. Not measured on real hardware.",
+  "capture": {
+    "report": "forward.nsys-rep",
+    "mode": "whole process (--capture-range none)",
+    "gpu": "synthetic NVIDIA GPU F",
+    "device": 0,
+    "process_id": 5120,
+    "time_origin": "0 ms is the start = time.perf_counter() call in main()"
+  },
+  "printed_result": "forward: 9.114 ms/iter",
+  "main_thread": [
+    {"range": "jit(forward): tracing and XLA compilation, including autotuning", "start_ms": 0.0, "end_ms": 904.8},
+    {"range": "Python loop: 100 forward() calls return to Python", "start_ms": 904.8, "end_ms": 911.3},
+    {"range": "elapsed = time.perf_counter() - start", "at_ms": 911.4}
+  ],
+  "gpu_device_0": {
+    "first_kernel_start_ms": 905.1,
+    "last_kernel_end_ms": 1067.5,
+    "forward_calls_executed": 100,
+    "kernels_per_call": 8,
+    "activity_union_ms": 162.0,
+    "largest_gap_between_calls_us": 6.0
+  },
+  "process_exit_ms": 1069.0
+}

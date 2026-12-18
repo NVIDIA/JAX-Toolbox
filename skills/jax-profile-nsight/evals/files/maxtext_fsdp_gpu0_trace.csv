@@ -1,0 +1,2702 @@
+# eval fixture: columns from `nsys stats --report cuda_gpu_trace --format csv` (MaxText llama2-7b, seq 4096, FSDP over 8x H100 PCIe, accumulation 3); GPU 0, the first 0.84 s of one steady-state step (forward pass into the start of the backward pass; the first 2,700 rows of the capture); Device column omitted (every row was NVIDIA H100 NVL (0))
+Start (ns),Duration (ns),Bytes (MB),Strm,Name
+4627331755,800,0.000,118,[CUDA memset]
+4627421195,1024,,118,input_slice_fusion_1
+4627422667,209763,,118,loop_broadcast_fusion_16
+4627632718,386755,,118,loop_broadcast_fusion_15
+4628019921,233507,,118,loop_broadcast_fusion_14
+4628253684,87456,,118,loop_broadcast_fusion_12
+4628341428,1152,0.000,118,[CUDA memcpy Device-to-Device]
+4628343028,1120,,118,copy_fusion_1
+4628344596,444837,,118,input_transpose_fusion_1
+4628789753,165249,,118,wrapped_transpose_5
+4628955322,40609,,118,wrapped_transpose
+4628996219,1696,,118,wrapped_transpose_3
+4628998363,2048,,118,wrapped_transpose_3
+4629002459,859464,,279,ncclDevKernel_AllGather_RING_LL
+4629006811,22080,,118,loop_broadcast_fusion_13
+4629029147,22144,,118,loop_broadcast_fusion_17
+4629051579,415716,,118,wrapped_transpose_1
+4629467647,414436,,118,wrapped_transpose_1
+4629882371,459781,,118,loop_transpose_fusion
+4630345032,2464,,118,loop_dynamic_slice_fusion_6
+4630349960,2016,,118,copy_fusion_2
+4630357064,1376,,118,loop_power_fusion_1
+4630358888,693287,,118,loop_broadcast_fusion_1
+4631052431,950057,1073.742,118,[CUDA memcpy Device-to-Device]
+4632002872,948585,1073.742,118,[CUDA memcpy Device-to-Device]
+4632951745,1861170,,118,loop_broadcast_fusion_3
+4634813235,693127,,118,loop_broadcast_fusion_2
+4635506650,6272,,118,loop_broadcast_fusion_4
+4635513370,1024,0.000,118,[CUDA memcpy Device-to-Device]
+4635514842,32256,,118,loop_convert_fusion_19
+4635549466,1664,0.131,118,[CUDA memcpy Device-to-Device]
+4635555770,58945,,118,input_not_reduce_fusion_1
+4635615003,949865,1073.742,118,[CUDA memcpy Device-to-Device]
+4636565124,47200,,118,input_reduce_fusion_14
+4636612580,1696,,118,input_reduce_fusion_16
+4636614725,2542456,2885.681,118,[CUDA memcpy Device-to-Device]
+4639157469,947529,1073.742,118,[CUDA memcpy Device-to-Device]
+4640108934,736,,118,loop_broadcast_fusion_10
+4640109638,8053294,,279,ncclDevKernel_AllGather_RING_LL
+4640110310,171042,,118,loop_convert_fusion_20
+4640281640,1440,,118,loop_slice_fusion
+4640283528,1248,,118,wrapped_convert
+4640285224,2720,,118,loop_convert_fusion_21
+4640288392,1536,0.000,118,[CUDA memcpy Device-to-Device]
+4648166772,800,0.000,118,[CUDA memset]
+4648170196,1435886,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4649609026,960,0.000,118,[CUDA memcpy Device-to-Device]
+4649612258,1088,0.000,118,[CUDA memcpy Device-to-Device]
+4649615490,1408,,118,loop_convert_fusion_18
+4649618978,1248,,118,loop_convert_fusion_18
+4649622210,154242,,279,ncclDevKernel_AllGather_RING_LL
+4649624578,4897,,118,loop_convert_fusion_15
+4649779524,964041,,279,ncclDevKernel_AllGather_RING_LL
+4649781188,4960,,118,loop_convert_fusion_15
+4650746893,1048395,,279,ncclDevKernel_AllGather_RING_LL
+4650750253,5696,,118,loop_convert_fusion_15
+4651797944,1048778,,279,ncclDevKernel_AllGather_RING_LL
+4651800920,5952,,118,loop_convert_fusion_13
+4652850594,960,,118,loop_broadcast_fusion
+4652851106,1077194,,279,ncclDevKernel_AllGather_RING_LL
+4652852034,1024,,118,loop_add_fusion_3
+4652853698,12320,,118,loop_convert_fusion_12
+4652866434,13088,,118,loop_convert_fusion_12
+4652879938,25504,,118,fusion_229
+4653931852,1472,,118,loop_concatenate_fusion_1
+4653932620,3179935,,279,ncclDevKernel_AllGather_RING_LL
+4653935372,928,0.000,118,[CUDA memset]
+4653938604,304259,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4654245775,2112,0.000,118,[CUDA memset]
+4654251503,315075,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4654569714,3360,0.000,118,[CUDA memset]
+4654579794,314468,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4654894550,19584,,118,input_concatenate_fusion_4
+4654914422,20992,,118,input_concatenate_fusion_4
+4654935702,1152,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4654937238,2720,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4654945654,1952,0.000,118,[CUDA memset]
+4654951638,366468,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4657115915,3174495,,279,ncclDevKernel_AllGather_RING_LL
+4657117515,12352,,118,loop_convert_fusion_10
+4657131211,960,0.000,118,[CUDA memset]
+4657134699,323299,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4657460942,19265,33.554,118,[CUDA memcpy Device-to-Device]
+4657485967,32576,,118,fusion_228
+4657521423,29760,,118,loop_add_fusion_2
+4657553615,800,0.000,118,[CUDA memset]
+4657556367,849385,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4660293162,1024,0.000,118,[CUDA memset]
+4660296490,812392,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4661028369,2864284,,279,ncclDevKernel_AllGather_RING_LL
+4661111378,52096,90.178,118,[CUDA memcpy Device-to-Device]
+4661166226,86081,,118,loop_multiply_fusion
+4661254387,51105,90.178,118,[CUDA memcpy Device-to-Device]
+4661307700,21568,33.554,118,[CUDA memcpy Device-to-Device]
+4661333076,22560,33.554,118,[CUDA memcpy Device-to-Device]
+4661359732,20416,33.554,118,[CUDA memcpy Device-to-Device]
+4661383668,21025,33.554,118,[CUDA memcpy Device-to-Device]
+4661408085,21632,33.554,118,[CUDA memcpy Device-to-Device]
+4661433781,2016,0.524,118,[CUDA memcpy Device-to-Device]
+4663898957,896,0.000,118,[CUDA memset]
+4663901805,753095,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4664657268,960,0.000,118,[CUDA memcpy Device-to-Device]
+4664660500,960,0.000,118,[CUDA memcpy Device-to-Device]
+4664664148,1600,,118,loop_convert_fusion_18
+4664667508,1152,,118,loop_convert_fusion_18
+4664670804,132641,,279,ncclDevKernel_AllGather_RING_LL
+4664673044,4992,,118,loop_convert_fusion_15
+4664807798,985609,,279,ncclDevKernel_AllGather_RING_LL
+4664810614,4832,,118,loop_convert_fusion_15
+4665797279,1031626,,279,ncclDevKernel_AllGather_RING_LL
+4665799359,6112,,118,loop_convert_fusion_15
+4666833449,1003882,,279,ncclDevKernel_AllGather_RING_LL
+4666836201,6016,,118,loop_convert_fusion_13
+4667841907,992,,118,loop_broadcast_fusion
+4667841939,1034730,,279,ncclDevKernel_AllGather_RING_LL
+4667843411,1088,,118,loop_add_fusion_3
+4667844947,12320,,118,loop_convert_fusion_12
+4667857683,12384,,118,loop_convert_fusion_12
+4667870515,26656,,118,fusion_229
+4668881021,1312,,118,loop_concatenate_fusion_1
+4668883037,3172735,,279,ncclDevKernel_AllGather_RING_LL
+4668884893,1376,0.000,118,[CUDA memset]
+4668889117,311427,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4669207456,1952,0.000,118,[CUDA memset]
+4669212576,319939,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4669537571,3424,0.000,118,[CUDA memset]
+4669547395,315971,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4669863654,19585,,118,input_concatenate_fusion_4
+4669883303,23680,,118,input_concatenate_fusion_4
+4669907271,1184,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4669908839,2080,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4669912967,1376,0.000,118,[CUDA memset]
+4669916711,367332,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4672059324,14048,,118,loop_convert_fusion_10
+4672062108,3157726,,279,ncclDevKernel_AllGather_RING_LL
+4672075772,1440,0.000,118,[CUDA memset]
+4672079228,316995,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4672399519,20768,33.554,118,[CUDA memcpy Device-to-Device]
+4672422623,31841,,118,fusion_228
+4672457760,29984,,118,loop_add_fusion_2
+4672490176,1440,0.000,118,[CUDA memset]
+4672493696,844136,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4675224730,3703652,,279,ncclDevKernel_AllGather_RING_LL
+4675226458,800,0.000,118,[CUDA memset]
+4675229146,865449,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4676097571,49056,90.178,118,[CUDA memcpy Device-to-Device]
+4676150851,85345,,118,loop_multiply_fusion
+4676239076,49345,90.178,118,[CUDA memcpy Device-to-Device]
+4676291941,22272,33.554,118,[CUDA memcpy Device-to-Device]
+4676317541,22112,33.554,118,[CUDA memcpy Device-to-Device]
+4676343813,21248,33.554,118,[CUDA memcpy Device-to-Device]
+4676369765,21889,33.554,118,[CUDA memcpy Device-to-Device]
+4676395366,22688,33.554,118,[CUDA memcpy Device-to-Device]
+4676423302,1888,0.524,118,[CUDA memcpy Device-to-Device]
+4678934398,800,0.000,118,[CUDA memset]
+4678937182,751080,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4679691430,1568,0.000,118,[CUDA memcpy Device-to-Device]
+4679695750,1536,0.000,118,[CUDA memcpy Device-to-Device]
+4679699206,1536,,118,loop_convert_fusion_18
+4679702886,1344,,118,loop_convert_fusion_18
+4679706374,6368,,118,loop_convert_fusion_15
+4679710790,118977,,279,ncclDevKernel_AllGather_RING_LL
+4679832711,4832,,118,loop_convert_fusion_15
+4679836583,968105,,279,ncclDevKernel_AllGather_RING_LL
+4680808880,1068843,,279,ncclDevKernel_AllGather_RING_LL
+4680811216,5761,,118,loop_convert_fusion_15
+4681880667,5504,,118,loop_convert_fusion_13
+4681885371,1063946,,279,ncclDevKernel_AllGather_RING_LL
+4682952517,1092587,,279,ncclDevKernel_AllGather_RING_LL
+4682957157,768,,118,loop_broadcast_fusion
+4682958373,1056,,118,loop_add_fusion_3
+4682959845,12480,,118,loop_convert_fusion_12
+4682972773,12481,,118,loop_convert_fusion_12
+4682985670,25568,,118,fusion_229
+4684049104,3215039,,279,ncclDevKernel_AllGather_RING_LL
+4684053584,1280,,118,loop_concatenate_fusion_1
+4684057264,1472,0.000,118,[CUDA memset]
+4684061680,301763,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4684366387,2528,0.000,118,[CUDA memset]
+4684372307,320099,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4684697462,2368,0.000,118,[CUDA memset]
+4684706358,312931,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4685019577,20224,,118,input_concatenate_fusion_4
+4685040089,21377,,118,input_concatenate_fusion_4
+4685061754,1120,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4685063290,2432,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4685068314,1024,0.000,118,[CUDA memset]
+4685071642,367683,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4687268271,12736,,118,loop_convert_fusion_10
+4687270383,3303936,,279,ncclDevKernel_AllGather_RING_LL
+4687283087,768,0.000,118,[CUDA memset]
+4687285871,303779,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4687591890,18368,33.554,118,[CUDA memcpy Device-to-Device]
+4687614738,33185,,118,fusion_228
+4687654995,29920,,118,loop_add_fusion_2
+4687687059,864,0.000,118,[CUDA memset]
+4687690131,857928,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4690579375,3731908,,279,ncclDevKernel_AllGather_RING_LL
+4690581231,800,0.000,118,[CUDA memset]
+4690584111,870697,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4691457176,49184,90.178,118,[CUDA memcpy Device-to-Device]
+4691510040,84033,,118,loop_multiply_fusion
+4691597689,50432,90.178,118,[CUDA memcpy Device-to-Device]
+4691652057,21857,33.554,118,[CUDA memcpy Device-to-Device]
+4691676826,21952,33.554,118,[CUDA memcpy Device-to-Device]
+4691703386,20288,33.554,118,[CUDA memcpy Device-to-Device]
+4691727450,21824,33.554,118,[CUDA memcpy Device-to-Device]
+4691753914,21633,33.554,118,[CUDA memcpy Device-to-Device]
+4691778427,1920,0.524,118,[CUDA memcpy Device-to-Device]
+4694313523,960,0.000,118,[CUDA memset]
+4694316819,757448,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4695078011,1600,0.000,118,[CUDA memcpy Device-to-Device]
+4695081883,1120,0.000,118,[CUDA memcpy Device-to-Device]
+4695085563,1440,,118,loop_convert_fusion_18
+4695089019,1184,,118,loop_convert_fusion_18
+4695092603,131585,,279,ncclDevKernel_AllGather_RING_LL
+4695094875,5024,,118,loop_convert_fusion_15
+4695228412,980682,,279,ncclDevKernel_AllGather_RING_LL
+4695230652,4800,,118,loop_convert_fusion_15
+4696211494,5280,,118,loop_convert_fusion_15
+4696217638,1062538,,279,ncclDevKernel_AllGather_RING_LL
+4697283440,1077866,,279,ncclDevKernel_AllGather_RING_LL
+4697286480,6208,,118,loop_convert_fusion_13
+4698366650,1024,,118,loop_broadcast_fusion
+4698366682,1091787,,279,ncclDevKernel_AllGather_RING_LL
+4698368154,1120,,118,loop_add_fusion_3
+4698369722,12129,,118,loop_convert_fusion_12
+4698382267,14816,,118,loop_convert_fusion_12
+4698397371,26016,,118,fusion_229
+4699462821,3220927,,279,ncclDevKernel_AllGather_RING_LL
+4699466725,1280,,118,loop_concatenate_fusion_1
+4699470981,1408,0.000,118,[CUDA memset]
+4699475173,316803,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4699795848,1984,0.000,118,[CUDA memset]
+4699800744,319491,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4700126028,3040,0.000,118,[CUDA memset]
+4700136172,315747,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4700452207,19232,,118,input_concatenate_fusion_4
+4700471727,20416,,118,input_concatenate_fusion_4
+4700492399,1184,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4700493967,1920,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4700498159,1568,0.000,118,[CUDA memset]
+4700502127,371428,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4702688004,3247616,,279,ncclDevKernel_AllGather_RING_LL
+4702689252,12672,,118,loop_convert_fusion_10
+4702703972,768,0.000,118,[CUDA memset]
+4702706564,305859,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4703015111,20705,33.554,118,[CUDA memcpy Device-to-Device]
+4703038728,32704,,118,fusion_228
+4703074696,29536,,118,loop_add_fusion_2
+4703105736,768,0.000,118,[CUDA memset]
+4703108648,841449,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4705938916,800,0.000,118,[CUDA memset]
+4705942500,800936,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4706676971,3054398,,279,ncclDevKernel_AllGather_RING_LL
+4706745484,52128,90.178,118,[CUDA memcpy Device-to-Device]
+4706799852,86337,,118,loop_multiply_fusion
+4706889965,50080,90.178,118,[CUDA memcpy Device-to-Device]
+4706942606,22880,33.554,118,[CUDA memcpy Device-to-Device]
+4706967950,20928,33.554,118,[CUDA memcpy Device-to-Device]
+4706992622,21600,33.554,118,[CUDA memcpy Device-to-Device]
+4707017422,21120,33.554,118,[CUDA memcpy Device-to-Device]
+4707042158,22721,33.554,118,[CUDA memcpy Device-to-Device]
+4707067375,1952,0.524,118,[CUDA memcpy Device-to-Device]
+4709737769,896,0.000,118,[CUDA memset]
+4709740585,747623,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4710491600,1024,0.000,118,[CUDA memcpy Device-to-Device]
+4710494832,1056,0.000,118,[CUDA memcpy Device-to-Device]
+4710498352,1408,,118,loop_convert_fusion_18
+4710502096,1216,,118,loop_convert_fusion_18
+4710505744,5056,,118,loop_convert_fusion_15
+4710509712,191746,,279,ncclDevKernel_AllGather_RING_LL
+4710705042,4768,,118,loop_convert_fusion_15
+4710709234,977513,,279,ncclDevKernel_AllGather_RING_LL
+4711690523,5377,,118,loop_convert_fusion_15
+4711694780,1004841,,279,ncclDevKernel_AllGather_RING_LL
+4712702917,1087819,,279,ncclDevKernel_AllGather_RING_LL
+4712706565,6176,,118,loop_convert_fusion_13
+4713795056,1056,,118,loop_broadcast_fusion
+4713795408,1096074,,279,ncclDevKernel_AllGather_RING_LL
+4713796592,1152,,118,loop_add_fusion_3
+4713798352,12320,,118,loop_convert_fusion_12
+4713811088,15168,,118,loop_convert_fusion_12
+4713826896,25536,,118,fusion_229
+4714896475,1312,,118,loop_concatenate_fusion_1
+4714898267,3243039,,279,ncclDevKernel_AllGather_RING_LL
+4714899963,1120,0.000,118,[CUDA memset]
+4714903803,315235,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4715222302,3104,0.000,118,[CUDA memset]
+4715230142,321539,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4715556257,3168,0.000,118,[CUDA memset]
+4715566369,317987,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4715884644,18720,,118,input_concatenate_fusion_4
+4715903812,20864,,118,input_concatenate_fusion_4
+4715924932,1217,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4715926565,2880,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4715934565,3488,0.000,118,[CUDA memset]
+4715941797,369123,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4718144858,3244159,,279,ncclDevKernel_AllGather_RING_LL
+4718146650,12384,,118,loop_convert_fusion_10
+4718161210,768,0.000,118,[CUDA memset]
+4718164410,299043,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4718467101,18560,33.554,118,[CUDA memcpy Device-to-Device]
+4718487869,32161,,118,fusion_228
+4718524414,31200,,118,loop_add_fusion_2
+4718558910,1376,0.000,118,[CUDA memset]
+4718562462,855496,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4721394617,3741893,,279,ncclDevKernel_AllGather_RING_LL
+4721395801,1088,0.000,118,[CUDA memset]
+4721398841,858729,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4722260290,48736,90.178,118,[CUDA memcpy Device-to-Device]
+4722313826,85729,,118,loop_multiply_fusion
+4722402339,49505,90.178,118,[CUDA memcpy Device-to-Device]
+4722455524,22048,33.554,118,[CUDA memcpy Device-to-Device]
+4722482468,22528,33.554,118,[CUDA memcpy Device-to-Device]
+4722508900,21344,33.554,118,[CUDA memcpy Device-to-Device]
+4722533060,20513,33.554,118,[CUDA memcpy Device-to-Device]
+4722558245,22112,33.554,118,[CUDA memcpy Device-to-Device]
+4722586501,1824,0.524,118,[CUDA memcpy Device-to-Device]
+4725139166,768,0.000,118,[CUDA memset]
+4725141822,750023,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4725895333,1056,0.000,118,[CUDA memcpy Device-to-Device]
+4725898853,1248,0.000,118,[CUDA memcpy Device-to-Device]
+4725902405,1504,,118,loop_convert_fusion_18
+4725905893,1376,,118,loop_convert_fusion_18
+4725909509,5056,,118,loop_convert_fusion_15
+4725913413,136418,,279,ncclDevKernel_AllGather_RING_LL
+4726053447,4928,,118,loop_convert_fusion_15
+4726057351,965673,,279,ncclDevKernel_AllGather_RING_LL
+4727026256,6176,,118,loop_convert_fusion_15
+4727032208,1047754,,279,ncclDevKernel_AllGather_RING_LL
+4728082458,5344,,118,loop_convert_fusion_13
+4728086778,1047018,,279,ncclDevKernel_AllGather_RING_LL
+4729139012,1058539,,279,ncclDevKernel_AllGather_RING_LL
+4729139172,1056,,118,loop_broadcast_fusion
+4729140676,992,,118,loop_add_fusion_3
+4729142276,12065,,118,loop_convert_fusion_12
+4729154757,14944,,118,loop_convert_fusion_12
+4729170213,25952,,118,fusion_229
+4730201615,3248351,,279,ncclDevKernel_AllGather_RING_LL
+4730205391,1280,,118,loop_concatenate_fusion_1
+4730208911,1376,0.000,118,[CUDA memset]
+4730212591,304451,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4730522290,2592,0.000,118,[CUDA memset]
+4730529042,313091,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4730848501,3136,0.000,118,[CUDA memset]
+4730856533,308675,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4731165496,19520,,118,input_concatenate_fusion_4
+4731185304,20704,,118,input_concatenate_fusion_4
+4731206264,1152,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4731207800,2401,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4731215065,4832,0.000,118,[CUDA memset]
+4731224665,367459,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4733454734,3207231,,279,ncclDevKernel_AllGather_RING_LL
+4733455918,12608,,118,loop_convert_fusion_10
+4733470414,1312,0.000,118,[CUDA memset]
+4733473550,300867,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4733777105,19297,33.554,118,[CUDA memcpy Device-to-Device]
+4733798866,32352,,118,fusion_228
+4733835122,29440,,118,loop_add_fusion_2
+4733866290,1536,0.000,118,[CUDA memset]
+4733870898,859497,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4736665357,800,0.000,118,[CUDA memset]
+4736668109,806184,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4737399380,2977789,,279,ncclDevKernel_AllGather_RING_LL
+4737477429,53345,90.178,118,[CUDA memcpy Device-to-Device]
+4737532950,87137,,118,loop_multiply_fusion
+4737622295,49824,90.178,118,[CUDA memcpy Device-to-Device]
+4737674647,22048,33.554,118,[CUDA memcpy Device-to-Device]
+4737699127,20801,33.554,118,[CUDA memcpy Device-to-Device]
+4737725304,20352,33.554,118,[CUDA memcpy Device-to-Device]
+4737748952,22752,33.554,118,[CUDA memcpy Device-to-Device]
+4737774904,22432,33.554,118,[CUDA memcpy Device-to-Device]
+4737800504,1856,0.524,118,[CUDA memcpy Device-to-Device]
+4740379601,864,0.000,118,[CUDA memset]
+4740382961,742664,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4741127865,992,0.000,118,[CUDA memcpy Device-to-Device]
+4741131161,1184,0.000,118,[CUDA memcpy Device-to-Device]
+4741134873,1504,,118,loop_convert_fusion_18
+4741138617,1408,,118,loop_convert_fusion_18
+4741142105,6016,,118,loop_convert_fusion_15
+4741146169,149985,,279,ncclDevKernel_AllGather_RING_LL
+4741300602,976234,,279,ncclDevKernel_AllGather_RING_LL
+4741302778,4928,,118,loop_convert_fusion_15
+4742280292,1059594,,279,ncclDevKernel_AllGather_RING_LL
+4742282532,5824,,118,loop_convert_fusion_15
+4743342638,5344,,118,loop_convert_fusion_13
+4743347438,1084267,,279,ncclDevKernel_AllGather_RING_LL
+4744435577,1086122,,279,ncclDevKernel_AllGather_RING_LL
+4744440281,736,,118,loop_broadcast_fusion
+4744441465,1024,,118,loop_add_fusion_3
+4744442937,12096,,118,loop_convert_fusion_12
+4744455449,12960,,118,loop_convert_fusion_12
+4744468793,25984,,118,fusion_229
+4745526243,1312,,118,loop_concatenate_fusion_1
+4745527555,3205375,,279,ncclDevKernel_AllGather_RING_LL
+4745530659,1408,0.000,118,[CUDA memset]
+4745534883,316195,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4745857606,3136,0.000,118,[CUDA memset]
+4745864934,319364,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4746189258,3296,0.000,118,[CUDA memset]
+4746199498,314275,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4746514061,21344,,118,input_concatenate_fusion_4
+4746535917,20704,,118,input_concatenate_fusion_4
+4746556877,1312,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4746558573,2112,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4746562861,1024,0.000,118,[CUDA memset]
+4746566221,372036,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4748736962,3267648,,279,ncclDevKernel_AllGather_RING_LL
+4748738882,12704,,118,loop_convert_fusion_10
+4748753058,832,0.000,118,[CUDA memset]
+4748755714,302307,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4749060325,18657,33.554,118,[CUDA memcpy Device-to-Device]
+4749082310,32672,,118,fusion_228
+4749121958,29920,,118,loop_add_fusion_2
+4749153350,960,0.000,118,[CUDA memset]
+4749156486,848745,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4752007682,800,0.000,118,[CUDA memset]
+4752010338,808456,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4752737385,3012797,,279,ncclDevKernel_AllGather_RING_LL
+4752821930,49856,90.178,118,[CUDA memcpy Device-to-Device]
+4752874474,86209,,118,loop_multiply_fusion
+4752962667,49569,90.178,118,[CUDA memcpy Device-to-Device]
+4753014732,24576,33.554,118,[CUDA memcpy Device-to-Device]
+4753041644,22272,33.554,118,[CUDA memcpy Device-to-Device]
+4753066828,20768,33.554,118,[CUDA memcpy Device-to-Device]
+4753089836,21089,33.554,118,[CUDA memcpy Device-to-Device]
+4753113773,23872,33.554,118,[CUDA memcpy Device-to-Device]
+4753140397,1920,0.524,118,[CUDA memcpy Device-to-Device]
+4755752454,896,0.000,118,[CUDA memset]
+4755755206,757640,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4756515982,992,0.000,118,[CUDA memcpy Device-to-Device]
+4756519342,928,0.000,118,[CUDA memcpy Device-to-Device]
+4756523022,1664,,118,loop_convert_fusion_18
+4756526382,1344,,118,loop_convert_fusion_18
+4756529934,5024,,118,loop_convert_fusion_15
+4756533998,130625,,279,ncclDevKernel_AllGather_RING_LL
+4756667407,4768,,118,loop_convert_fusion_15
+4756671567,975305,,279,ncclDevKernel_AllGather_RING_LL
+4757650649,5344,,118,loop_convert_fusion_15
+4757655321,1043018,,279,ncclDevKernel_AllGather_RING_LL
+4758700995,5888,,118,loop_convert_fusion_13
+4758704259,1072650,,279,ncclDevKernel_AllGather_RING_LL
+4759780429,1107083,,279,ncclDevKernel_AllGather_RING_LL
+4759785357,736,,118,loop_broadcast_fusion
+4759786541,1056,,118,loop_add_fusion_3
+4759788045,12544,,118,loop_convert_fusion_12
+4759801005,13024,,118,loop_convert_fusion_12
+4759814445,26561,,118,fusion_229
+4760890648,3257535,,279,ncclDevKernel_AllGather_RING_LL
+4760895896,1280,,118,loop_concatenate_fusion_1
+4760899544,1280,0.000,118,[CUDA memset]
+4760903576,321379,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4761230875,2336,0.000,118,[CUDA memset]
+4761237947,320611,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4761564542,3808,0.000,118,[CUDA memset]
+4761578527,317987,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4761896834,20000,,118,input_concatenate_fusion_4
+4761917154,21152,,118,input_concatenate_fusion_4
+4761938562,1120,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4761940098,1920,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4761943970,1664,0.000,118,[CUDA memset]
+4761948226,373124,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4764152343,12641,,118,loop_convert_fusion_10
+4764157528,3196542,,279,ncclDevKernel_AllGather_RING_LL
+4764167512,768,0.000,118,[CUDA memset]
+4764170648,304163,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4764478427,18720,33.554,118,[CUDA memcpy Device-to-Device]
+4764500667,32448,,118,fusion_228
+4764535931,31457,,118,loop_add_fusion_2
+4764569692,864,0.000,118,[CUDA memset]
+4764572604,855624,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4767357335,768,0.000,118,[CUDA memset]
+4767360631,810023,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4768088670,3117310,,279,ncclDevKernel_AllGather_RING_LL
+4768173438,52577,90.178,118,[CUDA memcpy Device-to-Device]
+4768228095,84673,,118,loop_multiply_fusion
+4768315424,51104,90.178,118,[CUDA memcpy Device-to-Device]
+4768370112,22881,33.554,118,[CUDA memcpy Device-to-Device]
+4768397761,23040,33.554,118,[CUDA memcpy Device-to-Device]
+4768424065,21888,33.554,118,[CUDA memcpy Device-to-Device]
+4768448577,22112,33.554,118,[CUDA memcpy Device-to-Device]
+4768474465,20865,33.554,118,[CUDA memcpy Device-to-Device]
+4768500290,1984,0.524,118,[CUDA memcpy Device-to-Device]
+4771212092,800,0.000,118,[CUDA memset]
+4771214780,749415,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4771966755,1248,0.000,118,[CUDA memcpy Device-to-Device]
+4771969891,1056,0.000,118,[CUDA memcpy Device-to-Device]
+4771973443,1504,,118,loop_convert_fusion_18
+4771976995,1376,,118,loop_convert_fusion_18
+4771980355,5088,,118,loop_convert_fusion_15
+4771984707,125922,,279,ncclDevKernel_AllGather_RING_LL
+4772115109,986409,,279,ncclDevKernel_AllGather_RING_LL
+4772118053,4864,,118,loop_convert_fusion_15
+4773103694,5824,,118,loop_convert_fusion_15
+4773109582,1070059,,279,ncclDevKernel_AllGather_RING_LL
+4774183833,1078954,,279,ncclDevKernel_AllGather_RING_LL
+4774186937,6240,,118,loop_convert_fusion_13
+4775266179,1100267,,279,ncclDevKernel_AllGather_RING_LL
+4775270179,832,,118,loop_broadcast_fusion
+4775271459,1152,,118,loop_add_fusion_3
+4775273059,15488,,118,loop_convert_fusion_12
+4775289027,12544,,118,loop_convert_fusion_12
+4775301987,25697,,118,fusion_229
+4776368686,3223711,,279,ncclDevKernel_AllGather_RING_LL
+4776374510,1248,,118,loop_concatenate_fusion_1
+4776378510,1152,0.000,118,[CUDA memset]
+4776382222,318915,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4776705201,2144,0.000,118,[CUDA memset]
+4776711761,319395,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4777035508,2656,0.000,118,[CUDA memset]
+4777046356,314307,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4777360951,19297,,118,input_concatenate_fusion_4
+4777380536,21024,,118,input_concatenate_fusion_4
+4777401816,1216,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4777403640,1952,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4777408120,1312,0.000,118,[CUDA memset]
+4777411736,371939,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4779596013,3242879,,279,ncclDevKernel_AllGather_RING_LL
+4779597773,12544,,118,loop_convert_fusion_10
+4779611981,736,0.000,118,[CUDA memset]
+4779615373,297603,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4779916272,18496,33.554,118,[CUDA memcpy Device-to-Device]
+4779936976,32577,,118,fusion_228
+4779976017,30368,,118,loop_add_fusion_2
+4780008145,1376,0.000,118,[CUDA memset]
+4780012465,851848,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4782841548,992,0.000,118,[CUDA memset]
+4782844652,807720,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4783571508,3008573,,279,ncclDevKernel_AllGather_RING_LL
+4783654548,51297,90.178,118,[CUDA memcpy Device-to-Device]
+4783708149,85505,,118,loop_multiply_fusion
+4783795798,49600,90.178,118,[CUDA memcpy Device-to-Device]
+4783847670,22208,33.554,118,[CUDA memcpy Device-to-Device]
+4783873014,22625,33.554,118,[CUDA memcpy Device-to-Device]
+4783898423,20512,33.554,118,[CUDA memcpy Device-to-Device]
+4783921815,22016,33.554,118,[CUDA memcpy Device-to-Device]
+4783946583,23584,33.554,118,[CUDA memcpy Device-to-Device]
+4783973399,2112,0.524,118,[CUDA memcpy Device-to-Device]
+4786586001,768,0.000,118,[CUDA memset]
+4786588753,753159,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4787344184,1088,0.000,118,[CUDA memcpy Device-to-Device]
+4787347544,1088,0.000,118,[CUDA memcpy Device-to-Device]
+4787351224,1440,,118,loop_convert_fusion_18
+4787354456,1440,,118,loop_convert_fusion_18
+4787358008,5024,,118,loop_convert_fusion_15
+4787362008,119553,,279,ncclDevKernel_AllGather_RING_LL
+4787485113,4704,,118,loop_convert_fusion_15
+4787489305,982602,,279,ncclDevKernel_AllGather_RING_LL
+4788475971,1069834,,279,ncclDevKernel_AllGather_RING_LL
+4788478563,5888,,118,loop_convert_fusion_15
+4789548557,5728,,118,loop_convert_fusion_13
+4789553485,1073643,,279,ncclDevKernel_AllGather_RING_LL
+4790630584,1104491,,279,ncclDevKernel_AllGather_RING_LL
+4790635672,832,,118,loop_broadcast_fusion
+4790636952,1088,,118,loop_add_fusion_3
+4790638488,14208,,118,loop_convert_fusion_12
+4790653144,14784,,118,loop_convert_fusion_12
+4790668344,25857,,118,fusion_229
+4791739875,1888,,118,loop_concatenate_fusion_1
+4791742787,3227423,,279,ncclDevKernel_AllGather_RING_LL
+4791744675,1792,0.000,118,[CUDA memset]
+4791749091,315683,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4792069702,2464,0.000,118,[CUDA memset]
+4792076390,319779,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4792401449,3680,0.000,118,[CUDA memset]
+4792413161,314627,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4792728108,20288,,118,input_concatenate_fusion_4
+4792748684,20545,,118,input_concatenate_fusion_4
+4792769485,1184,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4792771053,2688,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4792777517,1440,0.000,118,[CUDA memset]
+4792781741,371331,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4794974434,3183999,,279,ncclDevKernel_AllGather_RING_LL
+4794976034,13152,,118,loop_convert_fusion_10
+4794991010,1312,0.000,118,[CUDA memset]
+4794994338,301571,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4795298629,21248,33.554,118,[CUDA memcpy Device-to-Device]
+4795323589,31617,,118,fusion_228
+4795359366,30944,,118,loop_add_fusion_2
+4795392614,1952,0.000,118,[CUDA memset]
+4795396678,853960,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4798163649,3654339,,279,ncclDevKernel_AllGather_RING_LL
+4798165153,800,0.000,118,[CUDA memset]
+4798167905,872584,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4799043593,51617,90.178,118,[CUDA memcpy Device-to-Device]
+4799098410,84577,,118,loop_multiply_fusion
+4799188363,49248,90.178,118,[CUDA memcpy Device-to-Device]
+4799240075,21152,33.554,118,[CUDA memcpy Device-to-Device]
+4799265292,21600,33.554,118,[CUDA memcpy Device-to-Device]
+4799291692,20320,33.554,118,[CUDA memcpy Device-to-Device]
+4799315820,21216,33.554,118,[CUDA memcpy Device-to-Device]
+4799340844,22112,33.554,118,[CUDA memcpy Device-to-Device]
+4799365292,2592,0.524,118,[CUDA memcpy Device-to-Device]
+4801824676,896,0.000,118,[CUDA memset]
+4801827972,752168,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4802582220,1056,0.000,118,[CUDA memcpy Device-to-Device]
+4802585388,1024,0.000,118,[CUDA memcpy Device-to-Device]
+4802588844,1536,,118,loop_convert_fusion_18
+4802592492,1504,,118,loop_convert_fusion_18
+4802596076,5152,,118,loop_convert_fusion_15
+4802600172,128385,,279,ncclDevKernel_AllGather_RING_LL
+4802731757,4768,,118,loop_convert_fusion_15
+4802736813,966889,,279,ncclDevKernel_AllGather_RING_LL
+4803707575,1062410,,279,ncclDevKernel_AllGather_RING_LL
+4803709783,6016,,118,loop_convert_fusion_15
+4804772257,5856,,118,loop_convert_fusion_13
+4804777729,1057354,,279,ncclDevKernel_AllGather_RING_LL
+4805840171,1056,,118,loop_broadcast_fusion
+4805840491,1093739,,279,ncclDevKernel_AllGather_RING_LL
+4805841707,1152,,118,loop_add_fusion_3
+4805843307,12512,,118,loop_convert_fusion_12
+4805856235,12544,,118,loop_convert_fusion_12
+4805869163,25473,,118,fusion_229
+4806938390,3217599,,279,ncclDevKernel_AllGather_RING_LL
+4806942710,1280,,118,loop_concatenate_fusion_1
+4806946326,1504,0.000,118,[CUDA memset]
+4806950486,316547,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4807270265,2208,0.000,118,[CUDA memset]
+4807275609,322947,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4807603324,4160,0.000,118,[CUDA memset]
+4807614972,315491,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4807930783,20545,,118,input_concatenate_fusion_4
+4807951648,20512,,118,input_concatenate_fusion_4
+4807972416,1408,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4807974240,1984,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4807977856,896,0.000,118,[CUDA memset]
+4807981152,371620,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4810159861,3203167,,279,ncclDevKernel_AllGather_RING_LL
+4810162101,12288,,118,loop_convert_fusion_10
+4810176885,768,0.000,118,[CUDA memset]
+4810179605,296835,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4810478680,18688,33.554,118,[CUDA memcpy Device-to-Device]
+4810501144,32545,,118,fusion_228
+4810539865,29824,,118,loop_add_fusion_2
+4810571641,832,0.000,118,[CUDA memset]
+4810574361,860104,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4813368948,3696676,,279,ncclDevKernel_AllGather_RING_LL
+4813370228,768,0.000,118,[CUDA memset]
+4813373012,877225,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4814252765,50432,90.178,118,[CUDA memcpy Device-to-Device]
+4814305565,85953,,118,loop_multiply_fusion
+4814394334,50848,90.178,118,[CUDA memcpy Device-to-Device]
+4814447711,20896,33.554,118,[CUDA memcpy Device-to-Device]
+4814471551,21536,33.554,118,[CUDA memcpy Device-to-Device]
+4814495807,21504,33.554,118,[CUDA memcpy Device-to-Device]
+4814521247,21792,33.554,118,[CUDA memcpy Device-to-Device]
+4814548735,21697,33.554,118,[CUDA memcpy Device-to-Device]
+4814573120,1888,0.524,118,[CUDA memcpy Device-to-Device]
+4817067896,992,0.000,118,[CUDA memset]
+4817071288,764359,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4817838079,1056,0.000,118,[CUDA memcpy Device-to-Device]
+4817840991,1056,0.000,118,[CUDA memcpy Device-to-Device]
+4817844543,1376,,118,loop_convert_fusion_18
+4817847999,1376,,118,loop_convert_fusion_18
+4817851711,5313,,118,loop_convert_fusion_15
+4817855648,172769,,279,ncclDevKernel_AllGather_RING_LL
+4818032609,981290,,279,ncclDevKernel_AllGather_RING_LL
+4818034817,4928,,118,loop_convert_fusion_15
+4819017739,1053802,,279,ncclDevKernel_AllGather_RING_LL
+4819019787,5856,,118,loop_convert_fusion_15
+4820074549,5728,,118,loop_convert_fusion_13
+4820079733,1083275,,279,ncclDevKernel_AllGather_RING_LL
+4821166400,1095370,,279,ncclDevKernel_AllGather_RING_LL
+4821171456,832,,118,loop_broadcast_fusion
+4821172768,1152,,118,loop_add_fusion_3
+4821174336,14816,,118,loop_convert_fusion_12
+4821189696,15328,,118,loop_convert_fusion_12
+4821205472,26400,,118,fusion_229
+4822265962,1440,,118,loop_concatenate_fusion_1
+4822268266,3253760,,279,ncclDevKernel_AllGather_RING_LL
+4822270634,1600,0.000,118,[CUDA memset]
+4822274922,316803,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4822595757,2528,0.000,118,[CUDA memset]
+4822602125,319076,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4822926641,4576,0.000,118,[CUDA memset]
+4822938737,313283,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4823252276,20288,,118,input_concatenate_fusion_4
+4823272884,22080,,118,input_concatenate_fusion_4
+4823295252,1376,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4823297204,1984,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4823301012,1952,0.000,118,[CUDA memset]
+4823305396,382404,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4825526282,3223615,,279,ncclDevKernel_AllGather_RING_LL
+4825528042,12448,,118,loop_convert_fusion_10
+4825543050,800,0.000,118,[CUDA memset]
+4825545706,299683,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4825847789,18560,33.554,118,[CUDA memcpy Device-to-Device]
+4825868589,31968,,118,fusion_228
+4825904973,31585,,118,loop_add_fusion_2
+4825939822,1088,0.000,118,[CUDA memset]
+4825943150,856168,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4828752649,800,0.000,118,[CUDA memset]
+4828756521,812808,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4829486352,3093854,,279,ncclDevKernel_AllGather_RING_LL
+4829571697,49792,90.178,118,[CUDA memcpy Device-to-Device]
+4829624017,84705,,118,loop_multiply_fusion
+4829711058,51233,90.178,118,[CUDA memcpy Device-to-Device]
+4829764467,23232,33.554,118,[CUDA memcpy Device-to-Device]
+4829790259,21792,33.554,118,[CUDA memcpy Device-to-Device]
+4829814419,22049,33.554,118,[CUDA memcpy Device-to-Device]
+4829839412,20992,33.554,118,[CUDA memcpy Device-to-Device]
+4829864692,22080,33.554,118,[CUDA memcpy Device-to-Device]
+4829889556,2016,0.524,118,[CUDA memcpy Device-to-Device]
+4832586510,800,0.000,118,[CUDA memset]
+4832589230,761288,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4833354326,1184,0.000,118,[CUDA memcpy Device-to-Device]
+4833357238,992,0.000,118,[CUDA memcpy Device-to-Device]
+4833360886,1376,,118,loop_convert_fusion_18
+4833364246,1184,,118,loop_convert_fusion_18
+4833367702,127265,,279,ncclDevKernel_AllGather_RING_LL
+4833369942,4992,,118,loop_convert_fusion_15
+4833499351,984234,,279,ncclDevKernel_AllGather_RING_LL
+4833502263,4832,,118,loop_convert_fusion_15
+4834487233,1075914,,279,ncclDevKernel_AllGather_RING_LL
+4834489089,5824,,118,loop_convert_fusion_15
+4835566667,1079626,,279,ncclDevKernel_AllGather_RING_LL
+4835569707,5728,,118,loop_convert_fusion_13
+4836648982,1077898,,279,ncclDevKernel_AllGather_RING_LL
+4836653686,800,,118,loop_broadcast_fusion
+4836654966,1088,,118,loop_add_fusion_3
+4836656502,13376,,118,loop_convert_fusion_12
+4836670326,12192,,118,loop_convert_fusion_12
+4836682934,25696,,118,fusion_229
+4837730624,3176895,,279,ncclDevKernel_AllGather_RING_LL
+4837735104,1280,,118,loop_concatenate_fusion_1
+4837738336,1472,0.000,118,[CUDA memset]
+4837742848,322467,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4838069251,2112,0.000,118,[CUDA memset]
+4838074595,320259,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4838399750,3520,0.000,118,[CUDA memset]
+4838410791,317667,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4838728746,19968,,118,input_concatenate_fusion_4
+4838749002,20800,,118,input_concatenate_fusion_4
+4838770058,1152,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4838771562,2496,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4838778826,2336,0.000,118,[CUDA memset]
+4838785610,375812,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4840912063,12928,,118,loop_convert_fusion_10
+4840914399,3211455,,279,ncclDevKernel_AllGather_RING_LL
+4840927295,832,0.000,118,[CUDA memset]
+4840930719,298243,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4841231362,19296,33.554,118,[CUDA memcpy Device-to-Device]
+4841253250,31808,,118,fusion_228
+4841288866,30977,,118,loop_add_fusion_2
+4841322979,1824,0.000,118,[CUDA memset]
+4841327427,868072,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4844131038,3740388,,279,ncclDevKernel_AllGather_RING_LL
+4844132510,928,0.000,118,[CUDA memset]
+4844135390,869032,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4845007014,49505,90.178,118,[CUDA memcpy Device-to-Device]
+4845058919,84737,,118,loop_multiply_fusion
+4845146280,51456,90.178,118,[CUDA memcpy Device-to-Device]
+4845200520,20673,33.554,118,[CUDA memcpy Device-to-Device]
+4845223753,21376,33.554,118,[CUDA memcpy Device-to-Device]
+4845248393,22688,33.554,118,[CUDA memcpy Device-to-Device]
+4845276745,20416,33.554,118,[CUDA memcpy Device-to-Device]
+4845301161,21536,33.554,118,[CUDA memcpy Device-to-Device]
+4845326570,1888,0.524,118,[CUDA memcpy Device-to-Device]
+4847874050,800,0.000,118,[CUDA memset]
+4847877154,754728,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4848635370,1568,0.000,118,[CUDA memcpy Device-to-Device]
+4848639850,1472,0.000,118,[CUDA memcpy Device-to-Device]
+4848643466,1472,,118,loop_convert_fusion_18
+4848647082,1344,,118,loop_convert_fusion_18
+4848650730,5824,,118,loop_convert_fusion_15
+4848654538,133601,,279,ncclDevKernel_AllGather_RING_LL
+4848792011,4864,,118,loop_convert_fusion_15
+4848796075,968234,,279,ncclDevKernel_AllGather_RING_LL
+4849768373,1045226,,279,ncclDevKernel_AllGather_RING_LL
+4849770965,5728,,118,loop_convert_fusion_15
+4850816863,5792,,118,loop_convert_fusion_13
+4850821695,1050154,,279,ncclDevKernel_AllGather_RING_LL
+4851875497,1058026,,279,ncclDevKernel_AllGather_RING_LL
+4851881001,768,,118,loop_broadcast_fusion
+4851882217,1024,,118,loop_add_fusion_3
+4851883689,12448,,118,loop_convert_fusion_12
+4851896553,12672,,118,loop_convert_fusion_12
+4851909481,25633,,118,fusion_229
+4852937171,3230432,,279,ncclDevKernel_AllGather_RING_LL
+4852941395,1280,,118,loop_concatenate_fusion_1
+4852945139,1728,0.000,118,[CUDA memset]
+4852949715,305219,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4853258870,2656,0.000,118,[CUDA memset]
+4853266582,310883,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4853581945,2720,0.000,118,[CUDA memset]
+4853590170,312739,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4853903197,20800,,118,input_concatenate_fusion_4
+4853924285,22304,,118,input_concatenate_fusion_4
+4853946877,1152,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4853948413,2176,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4853954237,1824,0.000,118,[CUDA memset]
+4853958397,367236,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4856171475,13984,,118,loop_convert_fusion_10
+4856177779,3223359,,279,ncclDevKernel_AllGather_RING_LL
+4856186995,1248,0.000,118,[CUDA memset]
+4856190131,306179,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4856499766,18496,33.554,118,[CUDA memcpy Device-to-Device]
+4856522166,32192,,118,fusion_228
+4856558326,30945,,118,loop_add_fusion_2
+4856591255,864,0.000,118,[CUDA memset]
+4856594167,871336,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4859404242,800,0.000,118,[CUDA memset]
+4859406962,802472,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4860139961,2936700,,279,ncclDevKernel_AllGather_RING_LL
+4860212314,52320,90.178,118,[CUDA memcpy Device-to-Device]
+4860267194,91265,,118,loop_multiply_fusion
+4860361627,50977,90.178,118,[CUDA memcpy Device-to-Device]
+4860414780,21248,33.554,118,[CUDA memcpy Device-to-Device]
+4860438972,21024,33.554,118,[CUDA memcpy Device-to-Device]
+4860462428,22144,33.554,118,[CUDA memcpy Device-to-Device]
+4860488188,20865,33.554,118,[CUDA memcpy Device-to-Device]
+4860514781,20992,33.554,118,[CUDA memcpy Device-to-Device]
+4860539357,1888,0.524,118,[CUDA memcpy Device-to-Device]
+4863082997,800,0.000,118,[CUDA memset]
+4863085685,760840,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4863848765,960,0.000,118,[CUDA memcpy Device-to-Device]
+4863852349,1184,0.000,118,[CUDA memcpy Device-to-Device]
+4863855869,1568,,118,loop_convert_fusion_18
+4863859645,1344,,118,loop_convert_fusion_18
+4863863069,5888,,118,loop_convert_fusion_15
+4863866813,125057,,279,ncclDevKernel_AllGather_RING_LL
+4863994750,4832,,118,loop_convert_fusion_15
+4863998526,981674,,279,ncclDevKernel_AllGather_RING_LL
+4864984392,1067434,,279,ncclDevKernel_AllGather_RING_LL
+4864986408,6272,,118,loop_convert_fusion_15
+4866055346,1088427,,279,ncclDevKernel_AllGather_RING_LL
+4866058770,5824,,118,loop_convert_fusion_13
+4867147229,1068938,,279,ncclDevKernel_AllGather_RING_LL
+4867151325,736,,118,loop_broadcast_fusion
+4867152541,1056,,118,loop_add_fusion_3
+4867154045,13472,,118,loop_convert_fusion_12
+4867167933,15424,,118,loop_convert_fusion_12
+4867183805,26464,,118,fusion_229
+4868219847,3174271,,279,ncclDevKernel_AllGather_RING_LL
+4868224743,1248,,118,loop_concatenate_fusion_1
+4868228039,1056,0.000,118,[CUDA memset]
+4868231783,319651,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4868556554,4065,0.000,118,[CUDA memset]
+4868565131,317347,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4868887886,1888,0.000,118,[CUDA memset]
+4868895598,316035,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4869211921,19264,,118,input_concatenate_fusion_4
+4869231473,20608,,118,input_concatenate_fusion_4
+4869252369,1120,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4869253873,1984,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4869257521,1344,0.000,118,[CUDA memset]
+4869261457,378116,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4871397926,13312,,118,loop_convert_fusion_10
+4871400614,3158239,,279,ncclDevKernel_AllGather_RING_LL
+4871412934,896,0.000,118,[CUDA memset]
+4871415686,295459,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4871714281,18592,33.554,118,[CUDA memcpy Device-to-Device]
+4871736041,32225,,118,fusion_228
+4871776106,30624,,118,loop_add_fusion_2
+4871808650,800,0.000,118,[CUDA memset]
+4871811562,863336,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4874561829,800,0.000,118,[CUDA memset]
+4874564485,806311,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4875298764,3027741,,279,ncclDevKernel_AllGather_RING_LL
+4875373772,53345,90.178,118,[CUDA memcpy Device-to-Device]
+4875429869,84673,,118,loop_multiply_fusion
+4875517262,49664,90.178,118,[CUDA memcpy Device-to-Device]
+4875570030,21857,33.554,118,[CUDA memcpy Device-to-Device]
+4875594287,24544,33.554,118,[CUDA memcpy Device-to-Device]
+4875622511,20192,33.554,118,[CUDA memcpy Device-to-Device]
+4875644751,22112,33.554,118,[CUDA memcpy Device-to-Device]
+4875670255,21825,33.554,118,[CUDA memcpy Device-to-Device]
+4875696848,1920,0.524,118,[CUDA memcpy Device-to-Device]
+4878331945,864,0.000,118,[CUDA memset]
+4878334857,754503,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4879092817,1024,0.000,118,[CUDA memcpy Device-to-Device]
+4879096113,1280,0.000,118,[CUDA memcpy Device-to-Device]
+4879099697,1664,,118,loop_convert_fusion_18
+4879103249,1120,,118,loop_convert_fusion_18
+4879106481,129921,,279,ncclDevKernel_AllGather_RING_LL
+4879108849,4928,,118,loop_convert_fusion_15
+4879239218,4864,,118,loop_convert_fusion_15
+4879243314,993066,,279,ncclDevKernel_AllGather_RING_LL
+4880240252,5312,,118,loop_convert_fusion_15
+4880245052,1057482,,279,ncclDevKernel_AllGather_RING_LL
+4881306662,1066634,,279,ncclDevKernel_AllGather_RING_LL
+4881309670,6080,,118,loop_convert_fusion_13
+4882376944,1085131,,279,ncclDevKernel_AllGather_RING_LL
+4882381360,736,,118,loop_broadcast_fusion
+4882382576,1024,,118,loop_add_fusion_3
+4882384048,12160,,118,loop_convert_fusion_12
+4882396624,12513,,118,loop_convert_fusion_12
+4882409585,25440,,118,fusion_229
+4883465563,3160158,,279,ncclDevKernel_AllGather_RING_LL
+4883470491,1280,,118,loop_concatenate_fusion_1
+4883473851,1504,0.000,118,[CUDA memset]
+4883477947,324931,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4883807262,3168,0.000,118,[CUDA memset]
+4883813854,318499,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4884138625,2816,0.000,118,[CUDA memset]
+4884149089,318756,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4884468133,19648,,118,input_concatenate_fusion_4
+4884488037,20576,,118,input_concatenate_fusion_4
+4884508901,1120,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4884510405,2144,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4884515301,2816,0.000,118,[CUDA memset]
+4884522565,379748,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4886630201,3156735,,279,ncclDevKernel_AllGather_RING_LL
+4886632378,12320,,118,loop_convert_fusion_10
+4886647610,768,0.000,118,[CUDA memset]
+4886650362,295011,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4886947869,18528,33.554,118,[CUDA memcpy Device-to-Device]
+4886969693,31936,,118,fusion_228
+4887004285,30432,,118,loop_add_fusion_2
+4887036765,800,0.000,118,[CUDA memset]
+4887039581,853065,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4889789784,768,0.000,118,[CUDA memset]
+4889793080,808392,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4890522591,2930365,,279,ncclDevKernel_AllGather_RING_LL
+4890603488,50400,90.178,118,[CUDA memcpy Device-to-Device]
+4890656064,90401,,118,loop_multiply_fusion
+4890750049,49473,90.178,118,[CUDA memcpy Device-to-Device]
+4890802658,22592,33.554,118,[CUDA memcpy Device-to-Device]
+4890828002,21504,33.554,118,[CUDA memcpy Device-to-Device]
+4890852162,20449,33.554,118,[CUDA memcpy Device-to-Device]
+4890874947,20896,33.554,118,[CUDA memcpy Device-to-Device]
+4890899683,22368,33.554,118,[CUDA memcpy Device-to-Device]
+4890924995,1952,0.524,118,[CUDA memcpy Device-to-Device]
+4893455292,800,0.000,118,[CUDA memset]
+4893457948,750503,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4894212227,1152,0.000,118,[CUDA memcpy Device-to-Device]
+4894215651,960,0.000,118,[CUDA memcpy Device-to-Device]
+4894219043,1472,,118,loop_convert_fusion_18
+4894222787,1152,,118,loop_convert_fusion_18
+4894226083,5824,,118,loop_convert_fusion_15
+4894230307,128929,,279,ncclDevKernel_AllGather_RING_LL
+4894362756,4832,,118,loop_convert_fusion_15
+4894367652,984810,,279,ncclDevKernel_AllGather_RING_LL
+4895354958,5504,,118,loop_convert_fusion_15
+4895359342,1011594,,279,ncclDevKernel_AllGather_RING_LL
+4896374456,1072970,,279,ncclDevKernel_AllGather_RING_LL
+4896377688,5792,,118,loop_convert_fusion_13
+4897450370,1075531,,279,ncclDevKernel_AllGather_RING_LL
+4897454530,736,,118,loop_broadcast_fusion
+4897455746,1024,,118,loop_add_fusion_3
+4897457218,14304,,118,loop_convert_fusion_12
+4897472066,15265,,118,loop_convert_fusion_12
+4897487939,25728,,118,fusion_229
+4898529677,3177790,,279,ncclDevKernel_AllGather_RING_LL
+4898534285,1280,,118,loop_concatenate_fusion_1
+4898537325,1280,0.000,118,[CUDA memset]
+4898541101,321475,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4898866352,2784,0.000,118,[CUDA memset]
+4898872816,314723,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4899193427,5248,0.000,118,[CUDA memset]
+4899206131,314819,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4899521270,20577,,118,input_concatenate_fusion_4
+4899542231,20736,,118,input_concatenate_fusion_4
+4899563223,1184,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4899564791,2112,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4899569143,1600,0.000,118,[CUDA memset]
+4899572887,367715,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4901711340,13088,,118,loop_convert_fusion_10
+4901718284,3164670,,279,ncclDevKernel_AllGather_RING_LL
+4901726700,768,0.000,118,[CUDA memset]
+4901730028,293635,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4902027151,19552,33.554,118,[CUDA memcpy Device-to-Device]
+4902049679,32256,,118,fusion_228
+4902085711,30784,,118,loop_add_fusion_2
+4902118863,832,0.000,118,[CUDA memset]
+4902121679,846089,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4904885834,1088,0.000,118,[CUDA memset]
+4904888778,802984,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4905612977,2931069,,279,ncclDevKernel_AllGather_RING_LL
+4905694802,52769,90.178,118,[CUDA memcpy Device-to-Device]
+4905749939,86368,,118,loop_multiply_fusion
+4905839027,50529,90.178,118,[CUDA memcpy Device-to-Device]
+4905891956,22080,33.554,118,[CUDA memcpy Device-to-Device]
+4905917396,22144,33.554,118,[CUDA memcpy Device-to-Device]
+4905942452,21697,33.554,118,[CUDA memcpy Device-to-Device]
+4905966133,21120,33.554,118,[CUDA memcpy Device-to-Device]
+4905991157,22624,33.554,118,[CUDA memcpy Device-to-Device]
+4906017749,2144,0.524,118,[CUDA memcpy Device-to-Device]
+4908546382,800,0.000,118,[CUDA memset]
+4908549134,742471,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4909294613,960,0.000,118,[CUDA memcpy Device-to-Device]
+4909297749,960,0.000,118,[CUDA memcpy Device-to-Device]
+4909301269,1600,,118,loop_convert_fusion_18
+4909304693,1344,,118,loop_convert_fusion_18
+4909308213,5024,,118,loop_convert_fusion_15
+4909312245,136225,,279,ncclDevKernel_AllGather_RING_LL
+4909451126,4769,,118,loop_convert_fusion_15
+4909455351,963049,,279,ncclDevKernel_AllGather_RING_LL
+4910422400,1039850,,279,ncclDevKernel_AllGather_RING_LL
+4910424768,6080,,118,loop_convert_fusion_15
+4911465226,5504,,118,loop_convert_fusion_13
+4911469930,1068010,,279,ncclDevKernel_AllGather_RING_LL
+4912541332,1080875,,279,ncclDevKernel_AllGather_RING_LL
+4912546036,800,,118,loop_broadcast_fusion
+4912547316,1088,,118,loop_add_fusion_3
+4912548852,14817,,118,loop_convert_fusion_12
+4912564117,15136,,118,loop_convert_fusion_12
+4912579829,25472,,118,fusion_229
+4913626207,1376,,118,loop_concatenate_fusion_1
+4913628479,3149790,,279,ncclDevKernel_AllGather_RING_LL
+4913630431,992,0.000,118,[CUDA memset]
+4913634271,318339,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4913957058,2272,0.000,118,[CUDA memset]
+4913962850,317379,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4914286245,2336,0.000,118,[CUDA memset]
+4914295013,313955,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4914609256,19905,,118,input_concatenate_fusion_4
+4914629481,20512,,118,input_concatenate_fusion_4
+4914650249,1184,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4914651817,1952,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4914655689,1408,0.000,118,[CUDA memset]
+4914659657,364579,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4916782205,3112063,,279,ncclDevKernel_AllGather_RING_LL
+4916783485,12641,,118,loop_convert_fusion_10
+4916798558,1312,0.000,118,[CUDA memset]
+4916802110,295363,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4917100097,18496,33.554,118,[CUDA memcpy Device-to-Device]
+4917120705,32320,,118,fusion_228
+4917155681,32128,,118,loop_add_fusion_2
+4917189569,864,0.000,118,[CUDA memset]
+4917193633,854345,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4919899740,3697379,,279,ncclDevKernel_AllGather_RING_LL
+4919901340,800,0.000,118,[CUDA memset]
+4919904188,859592,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4920766180,49025,90.178,118,[CUDA memcpy Device-to-Device]
+4920817669,84864,,118,loop_multiply_fusion
+4920907397,49569,90.178,118,[CUDA memcpy Device-to-Device]
+4920959686,22432,33.554,118,[CUDA memcpy Device-to-Device]
+4920985670,20896,33.554,118,[CUDA memcpy Device-to-Device]
+4921010470,20545,33.554,118,[CUDA memcpy Device-to-Device]
+4921033575,21472,33.554,118,[CUDA memcpy Device-to-Device]
+4921058279,23584,33.554,118,[CUDA memcpy Device-to-Device]
+4921086375,1920,0.524,118,[CUDA memcpy Device-to-Device]
+4923603072,832,0.000,118,[CUDA memset]
+4923606272,755335,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4924365127,1056,0.000,118,[CUDA memcpy Device-to-Device]
+4924368519,1056,0.000,118,[CUDA memcpy Device-to-Device]
+4924372007,1408,,118,loop_convert_fusion_18
+4924375719,1728,,118,loop_convert_fusion_18
+4924379335,5024,,118,loop_convert_fusion_15
+4924383175,114049,,279,ncclDevKernel_AllGather_RING_LL
+4924500040,4800,,118,loop_convert_fusion_15
+4924504136,979690,,279,ncclDevKernel_AllGather_RING_LL
+4925488338,1012426,,279,ncclDevKernel_AllGather_RING_LL
+4925490546,5664,,118,loop_convert_fusion_15
+4926503196,5664,,118,loop_convert_fusion_13
+4926508124,1039274,,279,ncclDevKernel_AllGather_RING_LL
+4927552678,1047594,,279,ncclDevKernel_AllGather_RING_LL
+4927552710,1056,,118,loop_broadcast_fusion
+4927554246,1152,,118,loop_add_fusion_3
+4927555846,12384,,118,loop_convert_fusion_12
+4927568646,13184,,118,loop_convert_fusion_12
+4927582310,25568,,118,fusion_229
+4928604240,1312,,118,loop_concatenate_fusion_1
+4928605584,3178047,,279,ncclDevKernel_AllGather_RING_LL
+4928608368,1248,0.000,118,[CUDA memset]
+4928612336,303715,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4928918547,2816,0.000,118,[CUDA memset]
+4928925683,316963,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4929248758,2720,0.000,118,[CUDA memset]
+4929258678,309731,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4929568697,21024,,118,input_concatenate_fusion_4
+4929590009,20577,,118,input_concatenate_fusion_4
+4929610842,1312,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4929612570,3008,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4929621370,2112,0.000,118,[CUDA memset]
+4929626458,365635,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4931787695,3185407,,279,ncclDevKernel_AllGather_RING_LL
+4931789263,12608,,118,loop_convert_fusion_10
+4931803727,736,0.000,118,[CUDA memset]
+4931806831,292835,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4932101682,18528,33.554,118,[CUDA memcpy Device-to-Device]
+4932122162,32320,,118,fusion_228
+4932161042,30657,,118,loop_add_fusion_2
+4932194227,2048,0.000,118,[CUDA memset]
+4932198835,850344,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4934976238,768,0.000,118,[CUDA memset]
+4934979214,801031,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4935712533,2922172,,279,ncclDevKernel_AllGather_RING_LL
+4935783093,51329,90.178,118,[CUDA memcpy Device-to-Device]
+4935837366,85825,,118,loop_multiply_fusion
+4935926071,49888,90.178,118,[CUDA memcpy Device-to-Device]
+4935978967,25089,33.554,118,[CUDA memcpy Device-to-Device]
+4936007096,21632,33.554,118,[CUDA memcpy Device-to-Device]
+4936031800,20448,33.554,118,[CUDA memcpy Device-to-Device]
+4936055896,22112,33.554,118,[CUDA memcpy Device-to-Device]
+4936082552,23457,33.554,118,[CUDA memcpy Device-to-Device]
+4936109433,1984,0.524,118,[CUDA memcpy Device-to-Device]
+4938640241,800,0.000,118,[CUDA memset]
+4938642993,751015,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4939397080,1024,0.000,118,[CUDA memcpy Device-to-Device]
+4939400088,1024,0.000,118,[CUDA memcpy Device-to-Device]
+4939403865,1536,,118,loop_convert_fusion_18
+4939407417,1344,,118,loop_convert_fusion_18
+4939410905,4960,,118,loop_convert_fusion_15
+4939414905,130625,,279,ncclDevKernel_AllGather_RING_LL
+4939549722,978921,,279,ncclDevKernel_AllGather_RING_LL
+4939551962,4864,,118,loop_convert_fusion_15
+4940530755,5920,,118,loop_convert_fusion_15
+4940537059,1051083,,279,ncclDevKernel_AllGather_RING_LL
+4941591150,1073450,,279,ncclDevKernel_AllGather_RING_LL
+4941594318,6528,,118,loop_convert_fusion_13
+4942668728,1080491,,279,ncclDevKernel_AllGather_RING_LL
+4942673208,832,,118,loop_broadcast_fusion
+4942674520,1088,,118,loop_add_fusion_3
+4942676056,13056,,118,loop_convert_fusion_12
+4942689720,13312,,118,loop_convert_fusion_12
+4942703416,25601,,118,fusion_229
+4943752515,3142750,,279,ncclDevKernel_AllGather_RING_LL
+4943757251,1280,,118,loop_concatenate_fusion_1
+4943760931,1728,0.000,118,[CUDA memset]
+4943765315,315011,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4944083270,2208,0.000,118,[CUDA memset]
+4944088966,318499,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4944414505,5248,0.000,118,[CUDA memset]
+4944427689,314915,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4944742892,20320,,118,input_concatenate_fusion_4
+4944763500,20673,,118,input_concatenate_fusion_4
+4944784429,1184,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4944786029,1920,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4944789517,928,0.000,118,[CUDA memset]
+4944792749,369059,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4946899937,3202719,,279,ncclDevKernel_AllGather_RING_LL
+4946902145,13184,,118,loop_convert_fusion_10
+4946917665,768,0.000,118,[CUDA memset]
+4946920289,292067,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4947214884,20960,33.554,118,[CUDA memcpy Device-to-Device]
+4947240036,31937,,118,fusion_228
+4947274629,29408,,118,loop_add_fusion_2
+4947306853,1184,0.000,118,[CUDA memset]
+4947311909,853480,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4950108224,3697668,,279,ncclDevKernel_AllGather_RING_LL
+4950109344,768,0.000,118,[CUDA memset]
+4950112832,856681,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4950972553,49344,90.178,118,[CUDA memcpy Device-to-Device]
+4951024297,83969,,118,loop_multiply_fusion
+4951111242,51744,90.178,118,[CUDA memcpy Device-to-Device]
+4951165194,20417,33.554,118,[CUDA memcpy Device-to-Device]
+4951188555,23360,33.554,118,[CUDA memcpy Device-to-Device]
+4951215499,21760,33.554,118,[CUDA memcpy Device-to-Device]
+4951240427,20192,33.554,118,[CUDA memcpy Device-to-Device]
+4951262699,22113,33.554,118,[CUDA memcpy Device-to-Device]
+4951288300,1920,0.524,118,[CUDA memcpy Device-to-Device]
+4953808196,800,0.000,118,[CUDA memset]
+4953811364,755335,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4954570027,1088,0.000,118,[CUDA memcpy Device-to-Device]
+4954573323,1056,0.000,118,[CUDA memcpy Device-to-Device]
+4954577035,1376,,118,loop_convert_fusion_18
+4954580459,1504,,118,loop_convert_fusion_18
+4954584108,5184,,118,loop_convert_fusion_15
+4954588044,115041,,279,ncclDevKernel_AllGather_RING_LL
+4954707437,960041,,279,ncclDevKernel_AllGather_RING_LL
+4954710349,5056,,118,loop_convert_fusion_15
+4955670902,1045002,,279,ncclDevKernel_AllGather_RING_LL
+4955673046,5888,,118,loop_convert_fusion_15
+4956718752,1047626,,279,ncclDevKernel_AllGather_RING_LL
+4956721568,5824,,118,loop_convert_fusion_13
+4957769194,1065803,,279,ncclDevKernel_AllGather_RING_LL
+4957774058,832,,118,loop_broadcast_fusion
+4957775338,1312,,118,loop_add_fusion_3
+4957777098,14913,,118,loop_convert_fusion_12
+4957792427,12448,,118,loop_convert_fusion_12
+4957805483,25312,,118,fusion_229
+4958839061,1408,,118,loop_concatenate_fusion_1
+4958840437,3142878,,279,ncclDevKernel_AllGather_RING_LL
+4958843509,1376,0.000,118,[CUDA memset]
+4958847765,304355,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4959154776,2080,0.000,118,[CUDA memset]
+4959160664,314019,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4959480603,4288,0.000,118,[CUDA memset]
+4959493595,308131,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4959802014,19200,,118,input_concatenate_fusion_4
+4959821502,21504,,118,input_concatenate_fusion_4
+4959843294,1856,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4959845534,1984,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4959850527,1408,0.000,118,[CUDA memset]
+4959854431,366211,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4961987251,13024,,118,loop_convert_fusion_10
+4961989587,3117790,,279,ncclDevKernel_AllGather_RING_LL
+4962002067,736,0.000,118,[CUDA memset]
+4962005523,291491,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4962300182,18592,33.554,118,[CUDA memcpy Device-to-Device]
+4962321910,32641,,118,fusion_228
+4962357143,31264,,118,loop_add_fusion_2
+4962391607,1632,0.000,118,[CUDA memset]
+4962395479,851464,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4965112817,3574467,,279,ncclDevKernel_AllGather_RING_LL
+4965114129,1056,0.000,118,[CUDA memset]
+4965117138,852872,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4965973178,48384,90.178,118,[CUDA memcpy Device-to-Device]
+4966026074,86529,,118,loop_multiply_fusion
+4966116219,51329,90.178,118,[CUDA memcpy Device-to-Device]
+4966170812,20384,33.554,118,[CUDA memcpy Device-to-Device]
+4966193756,21632,33.554,118,[CUDA memcpy Device-to-Device]
+4966219740,23264,33.554,118,[CUDA memcpy Device-to-Device]
+4966245724,20481,33.554,118,[CUDA memcpy Device-to-Device]
+4966270557,22048,33.554,118,[CUDA memcpy Device-to-Device]
+4966295677,1952,0.524,118,[CUDA memcpy Device-to-Device]
+4968689716,896,0.000,118,[CUDA memset]
+4968692532,745287,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4969440859,1024,0.000,118,[CUDA memcpy Device-to-Device]
+4969444091,1024,0.000,118,[CUDA memcpy Device-to-Device]
+4969447579,1504,,118,loop_convert_fusion_18
+4969451291,1344,,118,loop_convert_fusion_18
+4969454748,4928,,118,loop_convert_fusion_15
+4969458748,108481,,279,ncclDevKernel_AllGather_RING_LL
+4969571517,978153,,279,ncclDevKernel_AllGather_RING_LL
+4969574429,4800,,118,loop_convert_fusion_15
+4970551974,5984,,118,loop_convert_fusion_15
+4970557286,1010730,,279,ncclDevKernel_AllGather_RING_LL
+4971571568,5280,,118,loop_convert_fusion_13
+4971575600,1045834,,279,ncclDevKernel_AllGather_RING_LL
+4972624698,1065515,,279,ncclDevKernel_AllGather_RING_LL
+4972629402,800,,118,loop_broadcast_fusion
+4972630682,1120,,118,loop_add_fusion_3
+4972632250,14560,,118,loop_convert_fusion_12
+4972647226,12609,,118,loop_convert_fusion_12
+4972660283,25536,,118,fusion_229
+4973693861,3122782,,279,ncclDevKernel_AllGather_RING_LL
+4973697733,1408,,118,loop_concatenate_fusion_1
+4973700997,992,0.000,118,[CUDA memset]
+4973704837,314115,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4974021960,1504,0.000,118,[CUDA memset]
+4974026216,316867,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4974348427,3072,0.000,118,[CUDA memset]
+4974358411,314563,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4974673294,20064,,118,input_concatenate_fusion_4
+4974693614,20544,,118,input_concatenate_fusion_4
+4974714414,1216,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4974716014,1952,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4974719534,1601,0.000,118,[CUDA memset]
+4974723951,366435,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4976820227,14208,,118,loop_convert_fusion_10
+4976825539,3089822,,279,ncclDevKernel_AllGather_RING_LL
+4976836355,1728,0.000,118,[CUDA memset]
+4976840451,287779,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4977133318,19168,33.554,118,[CUDA memcpy Device-to-Device]
+4977155046,31744,,118,fusion_228
+4977190182,29889,,118,loop_add_fusion_2
+4977222631,1088,0.000,118,[CUDA memset]
+4977226087,854312,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4979918177,800,0.000,118,[CUDA memset]
+4979920929,803208,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4980646440,2948252,,279,ncclDevKernel_AllGather_RING_LL
+4980726953,53536,90.178,118,[CUDA memcpy Device-to-Device]
+4980783049,86081,,118,loop_multiply_fusion
+4980871818,49665,90.178,118,[CUDA memcpy Device-to-Device]
+4980924427,21920,33.554,118,[CUDA memcpy Device-to-Device]
+4980949419,23168,33.554,118,[CUDA memcpy Device-to-Device]
+4980976523,20480,33.554,118,[CUDA memcpy Device-to-Device]
+4980999755,22433,33.554,118,[CUDA memcpy Device-to-Device]
+4981026764,20864,33.554,118,[CUDA memcpy Device-to-Device]
+4981051180,1952,0.524,118,[CUDA memcpy Device-to-Device]
+4983597636,800,0.000,118,[CUDA memset]
+4983600900,744520,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4984348396,1152,0.000,118,[CUDA memcpy Device-to-Device]
+4984351660,960,0.000,118,[CUDA memcpy Device-to-Device]
+4984355308,1952,,118,loop_convert_fusion_18
+4984359084,1152,,118,loop_convert_fusion_18
+4984362284,134113,,279,ncclDevKernel_AllGather_RING_LL
+4984364780,4992,,118,loop_convert_fusion_15
+4984501037,960778,,279,ncclDevKernel_AllGather_RING_LL
+4984503213,4896,,118,loop_convert_fusion_15
+4985465591,1045450,,279,ncclDevKernel_AllGather_RING_LL
+4985467383,5952,,118,loop_convert_fusion_15
+4986513761,5888,,118,loop_convert_fusion_13
+4986518849,1049482,,279,ncclDevKernel_AllGather_RING_LL
+4987573931,1038858,,279,ncclDevKernel_AllGather_RING_LL
+4987574059,960,,118,loop_broadcast_fusion
+4987575467,1248,,118,loop_add_fusion_3
+4987577195,12160,,118,loop_convert_fusion_12
+4987589771,14816,,118,loop_convert_fusion_12
+4987605003,25377,,118,fusion_229
+4988615797,3157215,,279,ncclDevKernel_AllGather_RING_LL
+4988620981,1280,,118,loop_concatenate_fusion_1
+4988624693,1280,0.000,118,[CUDA memset]
+4988628661,308995,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4988940888,2368,0.000,118,[CUDA memset]
+4988946616,311043,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4989260379,2336,0.000,118,[CUDA memset]
+4989269083,313539,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+4989582910,19969,,118,input_concatenate_fusion_4
+4989603167,20736,,118,input_concatenate_fusion_4
+4989624191,1120,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+4989625695,2496,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+4989630623,1280,0.000,118,[CUDA memset]
+4989634079,370243,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+4991776788,12960,,118,loop_convert_fusion_10
+4991783188,3101886,,279,ncclDevKernel_AllGather_RING_LL
+4991792788,1152,0.000,118,[CUDA memset]
+4991796020,290371,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+4992090679,18496,33.554,118,[CUDA memcpy Device-to-Device]
+4992112823,32576,,118,fusion_228
+4992148407,31745,,118,loop_add_fusion_2
+4992182296,832,0.000,118,[CUDA memset]
+4992185752,854024,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4994890642,3644419,,279,ncclDevKernel_AllGather_RING_LL
+4994892018,800,0.000,118,[CUDA memset]
+4994894834,858856,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+4995756058,49441,90.178,118,[CUDA memcpy Device-to-Device]
+4995808603,85121,,118,loop_multiply_fusion
+4995895932,50304,90.178,118,[CUDA memcpy Device-to-Device]
+4995949148,20384,33.554,118,[CUDA memcpy Device-to-Device]
+4995972348,22241,33.554,118,[CUDA memcpy Device-to-Device]
+4995997181,22048,33.554,118,[CUDA memcpy Device-to-Device]
+4996022205,20800,33.554,118,[CUDA memcpy Device-to-Device]
+4996046429,21952,33.554,118,[CUDA memcpy Device-to-Device]
+4996072029,1856,0.524,118,[CUDA memcpy Device-to-Device]
+4998537301,928,0.000,118,[CUDA memset]
+4998540533,741159,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+4999284956,960,0.000,118,[CUDA memcpy Device-to-Device]
+4999288252,928,0.000,118,[CUDA memcpy Device-to-Device]
+4999291868,1504,,118,loop_convert_fusion_18
+4999295388,1248,,118,loop_convert_fusion_18
+4999298941,160993,,279,ncclDevKernel_AllGather_RING_LL
+4999301533,5120,,118,loop_convert_fusion_15
+4999464382,962409,,279,ncclDevKernel_AllGather_RING_LL
+4999466238,4992,,118,loop_convert_fusion_15
+5000430343,5697,,118,loop_convert_fusion_15
+5000435752,1034698,,279,ncclDevKernel_AllGather_RING_LL
+5001473298,1058410,,279,ncclDevKernel_AllGather_RING_LL
+5001476626,5632,,118,loop_convert_fusion_13
+5002534716,1072778,,279,ncclDevKernel_AllGather_RING_LL
+5002539292,736,,118,loop_broadcast_fusion
+5002540508,992,,118,loop_add_fusion_3
+5002541948,13440,,118,loop_convert_fusion_12
+5002555804,12448,,118,loop_convert_fusion_12
+5002568668,26688,,118,fusion_229
+5003611174,3165023,,279,ncclDevKernel_AllGather_RING_LL
+5003615782,1248,,118,loop_concatenate_fusion_1
+5003619654,1280,0.000,118,[CUDA memset]
+5003623622,302755,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5003929385,2144,0.000,118,[CUDA memset]
+5003935017,313987,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5004251468,2816,0.000,118,[CUDA memset]
+5004260621,310755,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5004571664,20384,,118,input_concatenate_fusion_4
+5004592368,20800,,118,input_concatenate_fusion_4
+5004613424,1152,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+5004614960,2944,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5004623664,3232,0.000,118,[CUDA memset]
+5004629488,364324,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+5006779845,3155967,,279,ncclDevKernel_AllGather_RING_LL
+5006781413,12320,,118,loop_convert_fusion_10
+5006797061,768,0.000,118,[CUDA memset]
+5006799973,293859,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5007096648,18656,33.554,118,[CUDA memcpy Device-to-Device]
+5007118312,31809,,118,fusion_228
+5007153737,30336,,118,loop_add_fusion_2
+5007187401,832,0.000,118,[CUDA memset]
+5007191273,841352,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5009938628,800,0.000,118,[CUDA memset]
+5009941988,798311,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5010666987,2937788,,279,ncclDevKernel_AllGather_RING_LL
+5010744043,52577,90.178,118,[CUDA memcpy Device-to-Device]
+5010798700,87009,,118,loop_multiply_fusion
+5010887821,51616,90.178,118,[CUDA memcpy Device-to-Device]
+5010942477,22560,33.554,118,[CUDA memcpy Device-to-Device]
+5010969774,23520,33.554,118,[CUDA memcpy Device-to-Device]
+5010996366,21536,33.554,118,[CUDA memcpy Device-to-Device]
+5011020590,20672,33.554,118,[CUDA memcpy Device-to-Device]
+5011046286,20768,33.554,118,[CUDA memcpy Device-to-Device]
+5011070190,1953,0.524,118,[CUDA memcpy Device-to-Device]
+5013607303,800,0.000,118,[CUDA memset]
+5013609959,751303,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5014364174,960,0.000,118,[CUDA memcpy Device-to-Device]
+5014367214,992,0.000,118,[CUDA memcpy Device-to-Device]
+5014370734,1504,,118,loop_convert_fusion_18
+5014374478,1120,,118,loop_convert_fusion_18
+5014377999,126145,,279,ncclDevKernel_AllGather_RING_LL
+5014380015,4960,,118,loop_convert_fusion_15
+5014508432,961321,,279,ncclDevKernel_AllGather_RING_LL
+5014510288,4960,,118,loop_convert_fusion_15
+5015474169,1035146,,279,ncclDevKernel_AllGather_RING_LL
+5015476249,5792,,118,loop_convert_fusion_15
+5016512451,5664,,118,loop_convert_fusion_13
+5016517123,1048074,,279,ncclDevKernel_AllGather_RING_LL
+5017570349,1088,,118,loop_broadcast_fusion
+5017570765,1061995,,279,ncclDevKernel_AllGather_RING_LL
+5017571917,1152,,118,loop_add_fusion_3
+5017573709,12257,,118,loop_convert_fusion_12
+5017586382,14176,,118,loop_convert_fusion_12
+5017600974,26240,,118,fusion_229
+5018636856,3140382,,279,ncclDevKernel_AllGather_RING_LL
+5018641112,1280,,118,loop_concatenate_fusion_1
+5018644824,1536,0.000,118,[CUDA memset]
+5018648952,300323,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5018952315,1568,0.000,118,[CUDA memset]
+5018957723,315555,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5019277470,3232,0.000,118,[CUDA memset]
+5019288414,312995,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5019601729,20800,,118,input_concatenate_fusion_4
+5019622753,20833,,118,input_concatenate_fusion_4
+5019643874,1184,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+5019645442,2144,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5019649826,1440,0.000,118,[CUDA memset]
+5019653410,366947,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+5021781430,13408,,118,loop_convert_fusion_10
+5021784150,3120766,,279,ncclDevKernel_AllGather_RING_LL
+5021797430,768,0.000,118,[CUDA memset]
+5021801206,290435,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5022094425,18592,33.554,118,[CUDA memcpy Device-to-Device]
+5022117241,32033,,118,fusion_228
+5022151866,31136,,118,loop_add_fusion_2
+5022184858,1248,0.000,118,[CUDA memset]
+5022188410,857352,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5024910549,3613698,,279,ncclDevKernel_AllGather_RING_LL
+5024911733,1184,0.000,118,[CUDA memset]
+5024914805,855848,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5025772733,50848,90.178,118,[CUDA memcpy Device-to-Device]
+5025826173,83841,,118,loop_multiply_fusion
+5025912990,51009,90.178,118,[CUDA memcpy Device-to-Device]
+5025966367,22816,33.554,118,[CUDA memcpy Device-to-Device]
+5025992671,21792,33.554,118,[CUDA memcpy Device-to-Device]
+5026018559,21536,33.554,118,[CUDA memcpy Device-to-Device]
+5026042239,23137,33.554,118,[CUDA memcpy Device-to-Device]
+5026068704,20800,33.554,118,[CUDA memcpy Device-to-Device]
+5026094560,1856,0.524,118,[CUDA memcpy Device-to-Device]
+5028527320,800,0.000,118,[CUDA memset]
+5028530488,744487,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5029277119,1056,0.000,118,[CUDA memcpy Device-to-Device]
+5029280287,1056,0.000,118,[CUDA memcpy Device-to-Device]
+5029283903,1472,,118,loop_convert_fusion_18
+5029287359,1344,,118,loop_convert_fusion_18
+5029290687,186498,,279,ncclDevKernel_AllGather_RING_LL
+5029293055,5152,,118,loop_convert_fusion_15
+5029480609,4832,,118,loop_convert_fusion_15
+5029484705,980457,,279,ncclDevKernel_AllGather_RING_LL
+5030469194,1019274,,279,ncclDevKernel_AllGather_RING_LL
+5030471690,6048,,118,loop_convert_fusion_15
+5031490868,6080,,118,loop_convert_fusion_13
+5031496052,1061803,,279,ncclDevKernel_AllGather_RING_LL
+5032561439,1075626,,279,ncclDevKernel_AllGather_RING_LL
+5032565727,800,,118,loop_broadcast_fusion
+5032567231,1088,,118,loop_add_fusion_3
+5032568767,14624,,118,loop_convert_fusion_12
+5032583807,12608,,118,loop_convert_fusion_12
+5032596671,25408,,118,fusion_229
+5033640329,3166879,,279,ncclDevKernel_AllGather_RING_LL
+5033644873,1248,,118,loop_concatenate_fusion_1
+5033648393,1440,0.000,118,[CUDA memset]
+5033652809,306147,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5033962380,1984,0.000,118,[CUDA memset]
+5033967404,307363,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5034278575,2528,0.000,118,[CUDA memset]
+5034287343,308131,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5034595762,19872,,118,input_concatenate_fusion_4
+5034615922,21857,,118,input_concatenate_fusion_4
+5034638067,1216,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+5034639667,3648,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5034647219,1984,0.000,118,[CUDA memset]
+5034653075,367587,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+5036811464,3146302,,279,ncclDevKernel_AllGather_RING_LL
+5036812552,12736,,118,loop_convert_fusion_10
+5036828520,864,0.000,118,[CUDA memset]
+5036831336,293571,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5037127819,19392,33.554,118,[CUDA memcpy Device-to-Device]
+5037150539,32160,,118,fusion_228
+5037186603,30081,,118,loop_add_fusion_2
+5037218572,1344,0.000,118,[CUDA memset]
+5037223084,850376,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5039963270,3610403,,279,ncclDevKernel_AllGather_RING_LL
+5039964454,800,0.000,118,[CUDA memset]
+5039967142,853161,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5040822415,49152,90.178,118,[CUDA memcpy Device-to-Device]
+5040873967,88321,,118,loop_multiply_fusion
+5040964880,49888,90.178,118,[CUDA memcpy Device-to-Device]
+5041017904,20353,33.554,118,[CUDA memcpy Device-to-Device]
+5041041681,23424,33.554,118,[CUDA memcpy Device-to-Device]
+5041069201,21440,33.554,118,[CUDA memcpy Device-to-Device]
+5041096625,20352,33.554,118,[CUDA memcpy Device-to-Device]
+5041119153,22881,33.554,118,[CUDA memcpy Device-to-Device]
+5041145682,3040,0.524,118,[CUDA memcpy Device-to-Device]
+5043579977,800,0.000,118,[CUDA memset]
+5043583177,749768,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5044336081,1088,0.000,118,[CUDA memcpy Device-to-Device]
+5044339281,1088,0.000,118,[CUDA memcpy Device-to-Device]
+5044342737,1632,,118,loop_convert_fusion_18
+5044346289,1376,,118,loop_convert_fusion_18
+5044349841,5024,,118,loop_convert_fusion_15
+5044353841,108449,,279,ncclDevKernel_AllGather_RING_LL
+5044465106,4896,,118,loop_convert_fusion_15
+5044469618,958249,,279,ncclDevKernel_AllGather_RING_LL
+5045431227,1042378,,279,ncclDevKernel_AllGather_RING_LL
+5045433179,5792,,118,loop_convert_fusion_15
+5046476773,6432,,118,loop_convert_fusion_13
+5046481093,1056587,,279,ncclDevKernel_AllGather_RING_LL
+5047542864,1088,,118,loop_broadcast_fusion
+5047543088,1077194,,279,ncclDevKernel_AllGather_RING_LL
+5047544400,1152,,118,loop_add_fusion_3
+5047546000,12960,,118,loop_convert_fusion_12
+5047559376,12256,,118,loop_convert_fusion_12
+5047572048,25728,,118,fusion_229
+5048623066,3150559,,279,ncclDevKernel_AllGather_RING_LL
+5048628442,1472,,118,loop_concatenate_fusion_1
+5048632026,960,0.000,118,[CUDA memset]
+5048635770,322723,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5048961693,3104,0.000,118,[CUDA memset]
+5048967517,316100,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5049290593,3808,0.000,118,[CUDA memset]
+5049300385,317251,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5049617924,20992,,118,input_concatenate_fusion_4
+5049639236,21376,,118,input_concatenate_fusion_4
+5049660900,1120,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+5049662404,2112,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5049667748,2496,0.000,118,[CUDA memset]
+5049673860,368644,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+5051777945,12512,,118,loop_convert_fusion_10
+5051783417,3119422,,279,ncclDevKernel_AllGather_RING_LL
+5051792473,736,0.000,118,[CUDA memset]
+5051795097,294627,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5052092924,18752,33.554,118,[CUDA memcpy Device-to-Device]
+5052114492,32448,,118,fusion_228
+5052152316,30369,,118,loop_add_fusion_2
+5052184221,1056,0.000,118,[CUDA memset]
+5052187197,853928,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5054908215,3590435,,279,ncclDevKernel_AllGather_RING_LL
+5054909879,800,0.000,118,[CUDA memset]
+5054912663,864488,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5055780127,48897,90.178,118,[CUDA memcpy Device-to-Device]
+5055831104,85857,,118,loop_multiply_fusion
+5055920449,51680,90.178,118,[CUDA memcpy Device-to-Device]
+5055974273,20289,33.554,118,[CUDA memcpy Device-to-Device]
+5055997442,21664,33.554,118,[CUDA memcpy Device-to-Device]
+5056022338,21888,33.554,118,[CUDA memcpy Device-to-Device]
+5056049250,21888,33.554,118,[CUDA memcpy Device-to-Device]
+5056073250,21504,33.554,118,[CUDA memcpy Device-to-Device]
+5056098659,2112,0.524,118,[CUDA memcpy Device-to-Device]
+5058501050,1088,0.000,118,[CUDA memset]
+5058504538,730279,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5059237441,992,0.000,118,[CUDA memcpy Device-to-Device]
+5059240865,960,0.000,118,[CUDA memcpy Device-to-Device]
+5059244385,1376,,118,loop_convert_fusion_18
+5059248001,1440,,118,loop_convert_fusion_18
+5059251489,5120,,118,loop_convert_fusion_15
+5059255425,137729,,279,ncclDevKernel_AllGather_RING_LL
+5059394946,4800,,118,loop_convert_fusion_15
+5059399842,960330,,279,ncclDevKernel_AllGather_RING_LL
+5060362636,5664,,118,loop_convert_fusion_15
+5060368588,1031114,,279,ncclDevKernel_AllGather_RING_LL
+5061402454,1042794,,279,ncclDevKernel_AllGather_RING_LL
+5061405750,5856,,118,loop_convert_fusion_13
+5062450784,960,,118,loop_broadcast_fusion
+5062450784,1034154,,279,ncclDevKernel_AllGather_RING_LL
+5062452224,1056,,118,loop_add_fusion_3
+5062453760,12224,,118,loop_convert_fusion_12
+5062466400,13280,,118,loop_convert_fusion_12
+5062480096,25665,,118,fusion_229
+5063488778,1376,,118,loop_concatenate_fusion_1
+5063491018,3148863,,279,ncclDevKernel_AllGather_RING_LL
+5063492778,928,0.000,118,[CUDA memset]
+5063496266,314019,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5063814605,2656,0.000,118,[CUDA memset]
+5063820813,308931,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5064135440,1760,0.000,118,[CUDA memset]
+5064143248,315843,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5064459379,19393,,118,input_concatenate_fusion_4
+5064479060,21728,,118,input_concatenate_fusion_4
+5064501076,1120,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+5064502580,1984,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5064506004,1504,0.000,118,[CUDA memset]
+5064509780,368004,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+5066643945,3130302,,279,ncclDevKernel_AllGather_RING_LL
+5066645417,12800,,118,loop_convert_fusion_10
+5066661385,768,0.000,118,[CUDA memset]
+5066664041,289155,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5066955980,20160,33.554,118,[CUDA memcpy Device-to-Device]
+5066979852,32864,,118,fusion_228
+5067016300,29185,,118,loop_add_fusion_2
+5067047949,2496,0.000,118,[CUDA memset]
+5067053613,842184,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5069776775,768,0.000,118,[CUDA memset]
+5069780615,797160,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5070513934,2945149,,279,ncclDevKernel_AllGather_RING_LL
+5070580943,50016,90.178,118,[CUDA memcpy Device-to-Device]
+5070633263,87905,,118,loop_multiply_fusion
+5070724016,50721,90.178,118,[CUDA memcpy Device-to-Device]
+5070777457,24544,33.554,118,[CUDA memcpy Device-to-Device]
+5070806833,20608,33.554,118,[CUDA memcpy Device-to-Device]
+5070829521,20672,33.554,118,[CUDA memcpy Device-to-Device]
+5070852913,20769,33.554,118,[CUDA memcpy Device-to-Device]
+5070878194,22624,33.554,118,[CUDA memcpy Device-to-Device]
+5070904754,2016,0.524,118,[CUDA memcpy Device-to-Device]
+5073461483,768,0.000,118,[CUDA memset]
+5073464363,744551,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5074211634,992,0.000,118,[CUDA memcpy Device-to-Device]
+5074214994,992,0.000,118,[CUDA memcpy Device-to-Device]
+5074218610,1408,,118,loop_convert_fusion_18
+5074222130,1504,,118,loop_convert_fusion_18
+5074225810,5120,,118,loop_convert_fusion_15
+5074229810,131777,,279,ncclDevKernel_AllGather_RING_LL
+5074363539,5024,,118,loop_convert_fusion_15
+5074369171,954442,,279,ncclDevKernel_AllGather_RING_LL
+5075327069,1037194,,279,ncclDevKernel_AllGather_RING_LL
+5075328797,5856,,118,loop_convert_fusion_15
+5076367943,1059946,,279,ncclDevKernel_AllGather_RING_LL
+5076371271,5920,,118,loop_convert_fusion_13
+5077430801,1071594,,279,ncclDevKernel_AllGather_RING_LL
+5077435217,768,,118,loop_broadcast_fusion
+5077436433,1056,,118,loop_add_fusion_3
+5077437937,14560,,118,loop_convert_fusion_12
+5077452945,12288,,118,loop_convert_fusion_12
+5077465649,25921,,118,fusion_229
+5078505595,3289472,,279,ncclDevKernel_AllGather_RING_LL
+5078510492,1280,,118,loop_concatenate_fusion_1
+5078514044,896,0.000,118,[CUDA memset]
+5078517916,313987,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5078834591,2208,0.000,118,[CUDA memset]
+5078840511,314371,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5079158754,4000,0.000,118,[CUDA memset]
+5079169282,311203,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5079480741,18912,,118,input_concatenate_fusion_4
+5079499909,21600,,118,input_concatenate_fusion_4
+5079521797,1120,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+5079523333,2880,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5079530245,5056,0.000,118,[CUDA memset]
+5079539878,365155,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+5081799035,3203423,,279,ncclDevKernel_AllGather_RING_LL
+5081801531,13121,,118,loop_convert_fusion_10
+5081817788,800,0.000,118,[CUDA memset]
+5081821340,297346,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5082124031,18592,33.554,118,[CUDA memcpy Device-to-Device]
+5082148959,31968,,118,fusion_228
+5082184319,30784,,118,loop_add_fusion_2
+5082216607,800,0.000,118,[CUDA memset]
+5082220447,849065,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5085008090,3734757,,279,ncclDevKernel_AllGather_RING_LL
+5085009178,1152,0.000,118,[CUDA memset]
+5085012282,857097,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5085872291,49920,90.178,118,[CUDA memcpy Device-to-Device]
+5085924515,84065,,118,loop_multiply_fusion
+5086012228,50721,90.178,118,[CUDA memcpy Device-to-Device]
+5086065765,20480,33.554,118,[CUDA memcpy Device-to-Device]
+5086088709,21472,33.554,118,[CUDA memcpy Device-to-Device]
+5086114437,20512,33.554,118,[CUDA memcpy Device-to-Device]
+5086140773,21057,33.554,118,[CUDA memcpy Device-to-Device]
+5086164166,21440,33.554,118,[CUDA memcpy Device-to-Device]
+5086191814,1888,0.524,118,[CUDA memcpy Device-to-Device]
+5088749439,896,0.000,118,[CUDA memset]
+5088752223,752871,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5089507750,960,0.000,118,[CUDA memcpy Device-to-Device]
+5089510854,928,0.000,118,[CUDA memcpy Device-to-Device]
+5089514470,1472,,118,loop_convert_fusion_18
+5089518310,1120,,118,loop_convert_fusion_18
+5089521638,5024,,118,loop_convert_fusion_15
+5089525830,120321,,279,ncclDevKernel_AllGather_RING_LL
+5089649383,4768,,118,loop_convert_fusion_15
+5089654151,972490,,279,ncclDevKernel_AllGather_RING_LL
+5090630097,1076938,,279,ncclDevKernel_AllGather_RING_LL
+5090632369,5920,,118,loop_convert_fusion_15
+5091710203,5824,,118,loop_convert_fusion_13
+5091715163,1097323,,279,ncclDevKernel_AllGather_RING_LL
+5092815558,1102091,,279,ncclDevKernel_AllGather_RING_LL
+5092820806,768,,118,loop_broadcast_fusion
+5092822022,1408,,118,loop_add_fusion_3
+5092823846,12480,,118,loop_convert_fusion_12
+5092836774,12384,,118,loop_convert_fusion_12
+5092849574,25953,,118,fusion_229
+5093921745,1536,,118,loop_concatenate_fusion_1
+5093924145,3209343,,279,ncclDevKernel_AllGather_RING_LL
+5093926353,1408,0.000,118,[CUDA memset]
+5093930513,324035,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5094259252,4416,0.000,118,[CUDA memset]
+5094267892,315523,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5094585751,2080,0.000,118,[CUDA memset]
+5094594167,315523,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5094910010,21249,,118,input_concatenate_fusion_4
+5094931547,20832,,118,input_concatenate_fusion_4
+5094952667,1344,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+5094954395,2048,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5094958235,1408,0.000,118,[CUDA memset]
+5094961787,368867,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+5097137808,13248,,118,loop_convert_fusion_10
+5097141968,3177567,,279,ncclDevKernel_AllGather_RING_LL
+5097153392,1120,0.000,118,[CUDA memset]
+5097156336,294691,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5097453683,18752,33.554,118,[CUDA memcpy Device-to-Device]
+5097475443,31776,,118,fusion_228
+5097511316,30752,,118,loop_add_fusion_2
+5097544788,1536,0.000,118,[CUDA memset]
+5097548372,859336,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5100324175,3741796,,279,ncclDevKernel_AllGather_RING_LL
+5100325743,800,0.000,118,[CUDA memset]
+5100328655,868520,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5101199607,49409,90.178,118,[CUDA memcpy Device-to-Device]
+5101253528,85825,,118,loop_multiply_fusion
+5101342329,49280,90.178,118,[CUDA memcpy Device-to-Device]
+5101394873,22400,33.554,118,[CUDA memcpy Device-to-Device]
+5101420409,23841,33.554,118,[CUDA memcpy Device-to-Device]
+5101449018,20384,33.554,118,[CUDA memcpy Device-to-Device]
+5101472474,21696,33.554,118,[CUDA memcpy Device-to-Device]
+5101497562,22944,33.554,118,[CUDA memcpy Device-to-Device]
+5101523642,1920,0.524,118,[CUDA memcpy Device-to-Device]
+5104072115,800,0.000,118,[CUDA memset]
+5104075219,752583,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5104830266,1568,0.000,118,[CUDA memcpy Device-to-Device]
+5104834650,992,0.000,118,[CUDA memcpy Device-to-Device]
+5104838362,1536,,118,loop_convert_fusion_18
+5104841883,1184,,118,loop_convert_fusion_18
+5104846299,126721,,279,ncclDevKernel_AllGather_RING_LL
+5104847771,4992,,118,loop_convert_fusion_15
+5104977244,981705,,279,ncclDevKernel_AllGather_RING_LL
+5104979196,4864,,118,loop_convert_fusion_15
+5105961541,5792,,118,loop_convert_fusion_15
+5105967045,1062507,,279,ncclDevKernel_AllGather_RING_LL
+5107031888,5888,,118,loop_convert_fusion_13
+5107036080,1123179,,279,ncclDevKernel_AllGather_RING_LL
+5108162331,1120267,,279,ncclDevKernel_AllGather_RING_LL
+5108167515,736,,118,loop_broadcast_fusion
+5108168699,896,,118,loop_add_fusion_3
+5108170171,14304,,118,loop_convert_fusion_12
+5108184891,14816,,118,loop_convert_fusion_12
+5108200315,26016,,118,fusion_229
+5109286470,3200095,,279,ncclDevKernel_AllGather_RING_LL
+5109290982,1280,,118,loop_concatenate_fusion_1
+5109294374,1440,0.000,118,[CUDA memset]
+5109298694,320227,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5109623369,3488,0.000,118,[CUDA memset]
+5109631657,317475,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5109953484,3200,0.000,118,[CUDA memset]
+5109963308,317091,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5110280687,19456,,118,input_concatenate_fusion_4
+5110300463,20705,,118,input_concatenate_fusion_4
+5110321456,1120,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+5110322960,1952,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5110327344,1472,0.000,118,[CUDA memset]
+5110331504,384195,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+5112490501,3266879,,279,ncclDevKernel_AllGather_RING_LL
+5112491685,12544,,118,loop_convert_fusion_10
+5112506309,736,0.000,118,[CUDA memset]
+5112508933,293667,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5112805832,18496,33.554,118,[CUDA memcpy Device-to-Device]
+5112828136,32960,,118,fusion_228
+5112866600,29633,,118,loop_add_fusion_2
+5112898057,800,0.000,118,[CUDA memset]
+5112902185,855752,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5115760132,800,0.000,118,[CUDA memset]
+5115763108,805896,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5116497227,2923133,,279,ncclDevKernel_AllGather_RING_LL
+5116571372,51457,90.178,118,[CUDA memcpy Device-to-Device]
+5116625293,84736,,118,loop_multiply_fusion
+5116713069,51713,90.178,118,[CUDA memcpy Device-to-Device]
+5116767502,21728,33.554,118,[CUDA memcpy Device-to-Device]
+5116794094,22240,33.554,118,[CUDA memcpy Device-to-Device]
+5116819886,20673,33.554,118,[CUDA memcpy Device-to-Device]
+5116842671,21664,33.554,118,[CUDA memcpy Device-to-Device]
+5116868207,22464,33.554,118,[CUDA memcpy Device-to-Device]
+5116893743,1984,0.524,118,[CUDA memcpy Device-to-Device]
+5119426312,896,0.000,118,[CUDA memset]
+5119429064,747687,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5120179631,1184,0.000,118,[CUDA memcpy Device-to-Device]
+5120182863,1024,0.000,118,[CUDA memcpy Device-to-Device]
+5120186671,1408,,118,loop_convert_fusion_18
+5120190223,1344,,118,loop_convert_fusion_18
+5120193679,5152,,118,loop_convert_fusion_15
+5120197679,130305,,279,ncclDevKernel_AllGather_RING_LL
+5120330352,4833,,118,loop_convert_fusion_15
+5120334545,990217,,279,ncclDevKernel_AllGather_RING_LL
+5121328186,1085899,,279,ncclDevKernel_AllGather_RING_LL
+5121330330,5888,,118,loop_convert_fusion_15
+5122418597,1127019,,279,ncclDevKernel_AllGather_RING_LL
+5122421605,5984,,118,loop_convert_fusion_13
+5123549136,1095466,,279,ncclDevKernel_AllGather_RING_LL
+5123553584,832,,118,loop_broadcast_fusion
+5123554864,1344,,118,loop_add_fusion_3
+5123556656,12288,,118,loop_convert_fusion_12
+5123569616,12288,,118,loop_convert_fusion_12
+5123582320,25376,,118,fusion_229
+5124648826,3202719,,279,ncclDevKernel_AllGather_RING_LL
+5124653242,1408,,118,loop_concatenate_fusion_1
+5124656858,1504,0.000,118,[CUDA memset]
+5124661434,323620,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5124991294,2784,0.000,118,[CUDA memset]
+5124998782,318371,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5125321473,5920,0.000,118,[CUDA memset]
+5125335201,316419,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5125651940,19264,,118,input_concatenate_fusion_4
+5125671492,21056,,118,input_concatenate_fusion_4
+5125693028,1248,,118,"transformer_engine::fused_attn::populate_rng_state_kernel(long *, const long *, long)"
+5125694788,1952,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5125698852,1152,0.000,118,[CUDA memset]
+5125702373,383555,,118,cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0
+5127856089,3202623,,279,ncclDevKernel_AllGather_RING_LL
+5127857145,12544,,118,loop_convert_fusion_10
+5127872506,768,0.000,118,[CUDA memset]
+5127875322,297890,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5128175900,18785,33.554,118,[CUDA memcpy Device-to-Device]
+5128197629,32064,,118,fusion_228
+5128233917,30560,,118,loop_add_fusion_2
+5128267613,1600,0.000,118,[CUDA memset]
+5128271133,855305,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5131061240,768,0.000,118,[CUDA memset]
+5131064664,807240,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5131796736,2969980,,279,ncclDevKernel_AllGather_RING_LL
+5131875008,49889,90.178,118,[CUDA memcpy Device-to-Device]
+5131928129,86593,,118,loop_multiply_fusion
+5132017090,49856,90.178,118,[CUDA memcpy Device-to-Device]
+5132068994,22464,33.554,118,[CUDA memcpy Device-to-Device]
+5132096546,21761,33.554,118,[CUDA memcpy Device-to-Device]
+5132121091,20448,33.554,118,[CUDA memcpy Device-to-Device]
+5132144931,21408,33.554,118,[CUDA memcpy Device-to-Device]
+5132172099,23744,33.554,118,[CUDA memcpy Device-to-Device]
+5132198947,2144,0.524,118,[CUDA memcpy Device-to-Device]
+5134772252,832,0.000,118,[CUDA memset]
+5134774940,759464,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5135536708,1056,0.000,118,[CUDA memcpy Device-to-Device]
+5135540804,2112,,118,input_reduce_fusion_12
+5135542628,118721,,279,ncclDevKernel_AllGather_RING_LL
+5135544932,27808,,118,wrapped_convert_1
+5135665861,8655956,,279,ncclDevKernel_AllGather_RING_LL
+5135667909,1184,0.016,118,[CUDA memcpy Device-to-Device]
+5135670789,88417,,118,loop_broadcast_fusion_7
+5135762310,234050,,118,loop_broadcast_fusion_5
+5136001512,928,,118,loop_broadcast_fusion_6
+5136005096,234179,,118,loop_broadcast_fusion_9
+5144326073,88257,,118,loop_broadcast_fusion_8
+5144330585,113665,,279,ncclDevKernel_AllReduce_Sum_u32_RING_LL
+5144414714,14464,,118,input_reduce_fusion_13
+5144429466,1120,,118,loop_rsqrt_fusion
+5144431002,24288,,118,loop_multiply_fusion_1
+5144455546,150466,268.435,118,[CUDA memcpy Device-to-Device]
+5144607452,768,0.000,118,[CUDA memset]
+5144613212,2305430,,118,nvjet_tst_320x128_64x3_1x2_h_bz_coopB_NNT
+5146918994,148257,268.435,118,[CUDA memcpy Device-to-Device]
+5147067507,87585,,118,input_reduce_fusion_7
+5147155380,2240,,118,input_reduce_fusion_17
+5147158036,122625,,118,input_reduce_fusion_6
+5147280981,2144,,118,input_reduce_fusion_15
+5147283605,1633,,118,loop_add_log_fusion
+5147289718,1248,,118,wrapped_convert_2
+5147291638,2016,,118,loop_select_fusion
+5147294134,237154,,118,input_convert_reduce_fusion
+5147531704,643622,721.420,118,[CUDA memcpy Device-to-Device]
+5148176990,768,0.000,118,[CUDA memset]
+5148181470,2179765,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5150361555,1568,0.066,118,[CUDA memcpy Device-to-Device]
+5150363539,20705,,118,input_reduce_fusion_10
+5150384532,1568,,118,loop_multiply_fusion_2
+5150386516,37920,,118,loop_convert_multiply_fusion
+5150426548,768,0.000,118,[CUDA memset]
+5150429748,2376311,,118,nvjet_tst_320x128_64x3_1x2_h_bz_coopB_NTT
+5152809195,1088,0.000,118,[CUDA memcpy Device-to-Device]
+5152812235,10784,,118,loop_convert_fusion
+5152825451,3115550,,279,ncclDevKernel_AllGather_RING_LL
+5152829003,11264,,118,loop_convert_fusion_1
+5155944841,2876220,,279,ncclDevKernel_AllGather_RING_LL
+5155948009,12705,,118,loop_convert_fusion_1
+5158825381,2899356,,279,ncclDevKernel_AllGather_RING_LL
+5158828357,1472,,118,loop_convert_fusion_9
+5158832581,1280,,118,loop_convert_fusion_9
+5161728129,115521,,279,ncclDevKernel_AllGather_RING_LL
+5161729441,832,,118,loop_power_fusion_1
+5161732097,6080,,118,loop_convert_fusion_3
+5161846211,21280,33.554,118,[CUDA memcpy Device-to-Device]
+5161854467,1022761,,279,ncclDevKernel_AllGather_RING_LL
+5161870531,22368,33.554,118,[CUDA memcpy Device-to-Device]
+5161895075,1920,0.524,118,[CUDA memcpy Device-to-Device]
+5161900067,1056,0.000,118,[CUDA memcpy Device-to-Device]
+5161903459,6880,,118,loop_convert_fusion_5
+5161912099,21504,33.554,118,[CUDA memcpy Device-to-Device]
+5162882317,1337548,,279,ncclDevKernel_AllGather_RING_LL
+5162886189,6112,,118,loop_convert_fusion_5
+5162892749,5600,,118,loop_convert_fusion_5
+5162898765,32960,,118,loop_add_fusion
+5162932173,4736,,118,loop_convert_fusion_7
+5162940877,1120,0.000,118,[CUDA memset]
+5162944685,864617,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5164224154,1480814,,279,ncclDevKernel_AllGather_RING_LL
+5164226906,154785,,118,loop_add_multiply_fusion_1
+5164382427,59457,,118,input_not_reduce_fusion
+5164444572,1408,0.000,118,[CUDA memset]
+5164449116,888488,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5165338212,45697,,118,input_reduce_fusion_14
+5165387301,2336,0.000,118,[CUDA memset]
+5165395109,740167,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5166135692,1888,,118,input_reduce_fusion_16
+5166138028,20640,,118,input_reduce_fusion_3
+5166158988,1600,,118,loop_concatenate_fusion
+5166161228,1792,,118,loop_multiply_rsqrt_fusion
+5166165164,1418894,,279,ncclDevKernel_AllGather_RING_LL
+5166169196,54881,,118,loop_add_multiply_fusion
+5166224749,26144,,118,input_concatenate_fusion_2
+5166252973,1216,0.000,118,[CUDA memset]
+5166258029,337091,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5166595472,19649,,118,input_concatenate_fusion_2
+5166615569,1888,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5166619217,1248,0.000,118,[CUDA memset]
+5166624337,42528,,118,"void cudnn::fusion::compute_dot_do_o_specialized<(bool)1, (int)128>(const void *, const void *, void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, const void *, const void *, const void *, const void *, const void *, bool)"
+5166667185,1006602,,118,cudnn_generated_fort_native_sdpa_sm90_flash_bprop_wgmma_f16_knob_26_64x64x128_1x4x1_kernel0_0
+5167674075,33632,,118,"void cudnn::fusion::convert_dq_to_16bits<(bool)1>(const void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const void *, void *, void *, bool, bool)"
+5167708027,19264,,118,input_concatenate_fusion_1
+5167727547,21857,,118,input_concatenate_fusion_1
+5167751772,800,0.000,118,[CUDA memset]
+5167755324,251746,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5168009214,864,0.000,118,[CUDA memset]
+5168012382,283843,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5168297793,832,0.000,118,[CUDA memset]
+5168301889,288771,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5168590948,32064,,118,input_reduce_fusion_2
+5168623332,1664,,118,loop_multiply_rsqrt_fusion
+5168625444,64225,,118,loop_add_multiply_fusion_2
+5168691557,832,0.000,118,[CUDA memset]
+5168694821,285091,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5168982024,832,0.000,118,[CUDA memset]
+5168985800,286082,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5169273834,832,0.000,118,[CUDA memset]
+5169276938,287715,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5169566221,832,0.000,118,[CUDA memset]
+5169569389,839592,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NTN
+5170411477,832,0.000,118,[CUDA memset]
+5170415541,283011,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5170698808,16064,,118,input_reduce_fusion
+5170715416,16961,,118,input_reduce_fusion
+5170735513,8307472,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5170738521,1088,,118,loop_add_fusion_3
+5170741337,863336,,118,gemm_fusion_dot_76
+5171608001,871752,,118,gemm_fusion_dot_76
+5179046313,6010746,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5179052137,11072,,118,loop_dynamic_update_slice_fusion_1
+5179063657,7392,,118,loop_dynamic_update_slice_fusion
+5179071657,10112,,118,loop_dynamic_update_slice_fusion_4
+5179085641,8737,,118,loop_dynamic_update_slice_fusion_4
+5179094794,5664,,118,loop_dynamic_update_slice_fusion_4
+5179100906,1120,,118,loop_dynamic_update_slice_fusion_7
+5179102474,1952,,118,loop_dynamic_update_slice_fusion_7
+5185060995,9664,,118,loop_dynamic_update_slice_fusion_3
+5185072611,10657,,118,loop_dynamic_update_slice_fusion_3
+5185085220,1120,0.000,118,[CUDA memcpy Device-to-Device]
+5185088804,12896,,118,loop_convert_fusion
+5185103940,2863355,,279,ncclDevKernel_AllGather_RING_LL
+5185108356,12224,,118,loop_convert_fusion_1
+5187971455,2893629,,279,ncclDevKernel_AllGather_RING_LL
+5187972735,12193,,118,loop_convert_fusion_1
+5190867804,1632,,118,loop_convert_fusion_9
+5190871708,2913756,,279,ncclDevKernel_AllGather_RING_LL
+5190873052,1376,,118,loop_convert_fusion_9
+5193790424,115969,,279,ncclDevKernel_AllGather_RING_LL
+5193793304,1056,,118,loop_power_fusion_1
+5193796152,5792,,118,loop_convert_fusion_3
+5193910649,1020330,,279,ncclDevKernel_AllGather_RING_LL
+5193912857,21280,33.554,118,[CUDA memcpy Device-to-Device]
+5193936665,21184,33.554,118,[CUDA memcpy Device-to-Device]
+5193961465,1825,0.524,118,[CUDA memcpy Device-to-Device]
+5193967098,1056,0.000,118,[CUDA memcpy Device-to-Device]
+5193970138,7328,,118,loop_convert_fusion_5
+5193979354,20128,33.554,118,[CUDA memcpy Device-to-Device]
+5194936067,1393677,,279,ncclDevKernel_AllGather_RING_LL
+5194940003,5632,,118,loop_convert_fusion_5
+5194946051,5792,,118,loop_convert_fusion_5
+5194952291,36128,,118,loop_add_fusion
+5194988739,4224,,118,loop_convert_fusion_7
+5194995716,1696,0.000,118,[CUDA memset]
+5195000452,878184,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5196333424,158594,,118,loop_add_multiply_fusion_1
+5196337200,1512527,,279,ncclDevKernel_AllGather_RING_LL
+5196492690,61409,,118,input_not_reduce_fusion
+5196556179,1120,0.000,118,[CUDA memset]
+5196559987,898664,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5197459259,46145,,118,input_reduce_fusion_14
+5197508892,4224,0.000,118,[CUDA memset]
+5197519964,747751,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5198268131,1920,,118,input_reduce_fusion_16
+5198270499,21856,,118,input_reduce_fusion_3
+5198292611,1600,,118,loop_concatenate_fusion
+5198294659,1760,,118,loop_multiply_rsqrt_fusion
+5198300452,54752,,118,loop_add_multiply_fusion
+5198306116,1455214,,279,ncclDevKernel_AllGather_RING_LL
+5198355876,25440,,118,input_concatenate_fusion_2
+5198384164,1376,0.000,118,[CUDA memset]
+5198389188,333860,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5198723368,19872,,118,input_concatenate_fusion_2
+5198743528,1888,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5198747080,896,0.000,118,[CUDA memset]
+5198752200,42944,,118,"void cudnn::fusion::compute_dot_do_o_specialized<(bool)1, (int)128>(const void *, const void *, void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, const void *, const void *, const void *, const void *, const void *, bool)"
+5198795400,1004362,,118,cudnn_generated_fort_native_sdpa_sm90_flash_bprop_wgmma_f16_knob_26_64x64x128_1x4x1_kernel0_0
+5199800082,34368,,118,"void cudnn::fusion::convert_dq_to_16bits<(bool)1>(const void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const void *, void *, void *, bool, bool)"
+5199834706,19297,,118,input_concatenate_fusion_1
+5199854259,20800,,118,input_concatenate_fusion_1
+5199877139,800,0.000,118,[CUDA memset]
+5199880435,250434,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5200133301,1344,0.000,118,[CUDA memset]
+5200137237,292355,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5200432376,1152,0.000,118,[CUDA memset]
+5200437432,290499,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5200728219,31488,,118,input_reduce_fusion_2
+5200759995,1440,,118,loop_multiply_rsqrt_fusion
+5200761883,64577,,118,loop_add_multiply_fusion_2
+5200828252,992,0.000,118,[CUDA memset]
+5200832348,288099,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5201122495,832,0.000,118,[CUDA memset]
+5201125951,291043,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5201418914,960,0.000,118,[CUDA memset]
+5201422594,290051,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5201714821,1632,0.000,118,[CUDA memset]
+5201719205,836008,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NTN
+5202556621,832,0.000,118,[CUDA memset]
+5202561325,283843,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5202845456,15936,,118,input_reduce_fusion
+5202861840,17536,,118,input_reduce_fusion
+5202881552,1120,,118,loop_add_fusion_3
+5202884688,8114478,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5202888752,858984,,118,gemm_fusion_dot_76
+5203751224,869641,,118,gemm_fusion_dot_76
+5211002975,5906681,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5211006751,9376,,118,loop_dynamic_update_slice_fusion_1
+5211016575,4928,,118,loop_dynamic_update_slice_fusion
+5211021951,5184,,118,loop_dynamic_update_slice_fusion_4
+5211027551,6048,,118,loop_dynamic_update_slice_fusion_4
+5211034015,10560,,118,loop_dynamic_update_slice_fusion_4
+5211044799,5504,,118,loop_dynamic_update_slice_fusion_7
+5211049151,8224,,118,loop_dynamic_update_slice_fusion_7
+5216912984,9472,,118,loop_dynamic_update_slice_fusion_3
+5216925432,10720,,118,loop_dynamic_update_slice_fusion_3
+5216939192,928,0.000,118,[CUDA memcpy Device-to-Device]
+5216942712,12800,,118,loop_convert_fusion
+5216957944,2852476,,279,ncclDevKernel_AllGather_RING_LL
+5216960088,12448,,118,loop_convert_fusion_1
+5219815796,2923836,,279,ncclDevKernel_AllGather_RING_LL
+5219817204,12384,,118,loop_convert_fusion_1
+5222744080,1376,,118,loop_convert_fusion_9
+5222747664,2939901,,279,ncclDevKernel_AllGather_RING_LL
+5222749392,1344,,118,loop_convert_fusion_9
+5225690477,800,,118,loop_power_fusion_1
+5225693197,116353,,279,ncclDevKernel_AllGather_RING_LL
+5225694861,5888,,118,loop_convert_fusion_3
+5225812974,1028938,,279,ncclDevKernel_AllGather_RING_LL
+5225815950,21568,33.554,118,[CUDA memcpy Device-to-Device]
+5225840718,21088,33.554,118,[CUDA memcpy Device-to-Device]
+5225864430,1984,0.524,118,[CUDA memcpy Device-to-Device]
+5225869518,1376,0.000,118,[CUDA memcpy Device-to-Device]
+5225872942,9409,,118,loop_convert_fusion_5
+5225884591,20000,33.554,118,[CUDA memcpy Device-to-Device]
+5226846136,1331469,,279,ncclDevKernel_AllGather_RING_LL
+5226850488,5600,,118,loop_convert_fusion_5
+5226856536,5760,,118,loop_convert_fusion_5
+5226862744,36832,,118,loop_add_fusion
+5226899896,5344,,118,loop_convert_fusion_7
+5226907193,1632,0.000,118,[CUDA memset]
+5226911897,872616,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5228181829,1503630,,279,ncclDevKernel_AllGather_RING_LL
+5228185605,155233,,118,loop_add_multiply_fusion_1
+5228341446,63617,,118,input_not_reduce_fusion
+5228408167,1984,0.000,118,[CUDA memset]
+5228413351,886857,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5229300848,49120,,118,input_reduce_fusion_14
+5229353232,1856,0.000,118,[CUDA memset]
+5229359312,734151,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5230093847,1696,,118,input_reduce_fusion_16
+5230095991,20609,,118,input_reduce_fusion_3
+5230116888,1696,,118,loop_concatenate_fusion
+5230119032,1760,,118,loop_multiply_rsqrt_fusion
+5230123032,1423853,,279,ncclDevKernel_AllGather_RING_LL
+5230128664,55072,,118,loop_add_multiply_fusion
+5230184472,24096,,118,input_concatenate_fusion_2
+5230211481,1632,0.000,118,[CUDA memset]
+5230217177,345155,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5230562652,19584,,118,input_concatenate_fusion_2
+5230582524,1824,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5230586460,1152,0.000,118,[CUDA memset]
+5230591644,43681,,118,"void cudnn::fusion::compute_dot_do_o_specialized<(bool)1, (int)128>(const void *, const void *, void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, const void *, const void *, const void *, const void *, const void *, bool)"
+5230635613,1001545,,118,cudnn_generated_fort_native_sdpa_sm90_flash_bprop_wgmma_f16_knob_26_64x64x128_1x4x1_kernel0_0
+5231637446,33473,,118,"void cudnn::fusion::convert_dq_to_16bits<(bool)1>(const void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const void *, void *, void *, bool, bool)"
+5231671175,19232,,118,input_concatenate_fusion_1
+5231690695,20832,,118,input_concatenate_fusion_1
+5231714151,832,0.000,118,[CUDA memset]
+5231717511,253283,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5231972266,864,0.000,118,[CUDA memset]
+5231975466,293890,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5232272844,1184,0.000,118,[CUDA memset]
+5232277869,290914,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5232568879,31585,,118,input_reduce_fusion_2
+5232600752,1376,,118,loop_multiply_rsqrt_fusion
+5232602608,64704,,118,loop_add_multiply_fusion_2
+5232669680,1376,0.000,118,[CUDA memset]
+5232673776,287459,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5232963251,832,0.000,118,[CUDA memset]
+5232966675,288195,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5233256534,1088,0.000,118,[CUDA memset]
+5233260086,287011,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5233549145,992,0.000,118,[CUDA memset]
+5233552857,831304,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NTN
+5234385569,832,0.000,118,[CUDA memset]
+5234390593,287267,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5234678148,16480,,118,input_reduce_fusion
+5234695076,17472,,118,input_reduce_fusion
+5234714756,8048142,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5234717220,1024,,118,loop_add_fusion_3
+5234720068,860745,,118,gemm_fusion_dot_76
+5235584013,863336,,118,gemm_fusion_dot_76
+5242768562,5979130,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5242773138,9760,,118,loop_dynamic_update_slice_fusion_1
+5242783346,4992,,118,loop_dynamic_update_slice_fusion
+5242788754,6816,,118,loop_dynamic_update_slice_fusion_4
+5242795986,7296,,118,loop_dynamic_update_slice_fusion_4
+5242803730,7681,,118,loop_dynamic_update_slice_fusion_4
+5242811891,1664,,118,loop_dynamic_update_slice_fusion_7
+5242813619,8736,,118,loop_dynamic_update_slice_fusion_7
+5248754668,10048,,118,loop_dynamic_update_slice_fusion_3
+5248767308,10560,,118,loop_dynamic_update_slice_fusion_3
+5248780364,928,0.000,118,[CUDA memcpy Device-to-Device]
+5248783884,12704,,118,loop_convert_fusion
+5248798956,14273,,118,loop_convert_fusion_1
+5248804973,2879387,,279,ncclDevKernel_AllGather_RING_LL
+5251688584,2938685,,279,ncclDevKernel_AllGather_RING_LL
+5251691017,12576,,118,loop_convert_fusion_1
+5254631461,2885948,,279,ncclDevKernel_AllGather_RING_LL
+5254634213,1760,,118,loop_convert_fusion_9
+5254638757,1248,,118,loop_convert_fusion_9
+5257520865,111521,,279,ncclDevKernel_AllGather_RING_LL
+5257524225,864,,118,loop_power_fusion_1
+5257527393,5888,,118,loop_convert_fusion_3
+5257636034,1019434,,279,ncclDevKernel_AllGather_RING_LL
+5257639746,21184,33.554,118,[CUDA memcpy Device-to-Device]
+5257663362,21665,33.554,118,[CUDA memcpy Device-to-Device]
+5257687715,2016,0.524,118,[CUDA memcpy Device-to-Device]
+5257692803,1184,0.000,118,[CUDA memcpy Device-to-Device]
+5257696323,8768,,118,loop_convert_fusion_5
+5257707683,19968,33.554,118,[CUDA memcpy Device-to-Device]
+5258660332,6464,,118,loop_convert_fusion_5
+5258662956,1332589,,279,ncclDevKernel_AllGather_RING_LL
+5258667212,6528,,118,loop_convert_fusion_5
+5258674156,36160,,118,loop_add_fusion
+5258710540,6913,,118,loop_convert_fusion_7
+5258719629,1632,0.000,118,[CUDA memset]
+5258724365,881768,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5259999641,1442830,,279,ncclDevKernel_AllGather_RING_LL
+5260003577,154401,,118,loop_add_multiply_fusion_1
+5260158586,60961,,118,input_not_reduce_fusion
+5260222107,2016,0.000,118,[CUDA memset]
+5260227163,904457,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5261132324,46752,,118,input_reduce_fusion_14
+5261182596,2528,0.000,118,[CUDA memset]
+5261190116,733448,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5261923948,1728,,118,input_reduce_fusion_16
+5261926092,20576,,118,input_reduce_fusion_3
+5261946988,1728,,118,loop_concatenate_fusion
+5261949164,1952,,118,loop_multiply_rsqrt_fusion
+5261955276,57504,,118,loop_add_multiply_fusion
+5261958572,1382125,,279,ncclDevKernel_AllGather_RING_LL
+5262013644,22881,,118,input_concatenate_fusion_2
+5262039341,1760,0.000,118,[CUDA memset]
+5262045165,344483,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5262390320,19008,,118,input_concatenate_fusion_2
+5262409616,1888,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5262413008,928,0.000,118,[CUDA memset]
+5262417872,43169,,118,"void cudnn::fusion::compute_dot_do_o_specialized<(bool)1, (int)128>(const void *, const void *, void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, const void *, const void *, const void *, const void *, const void *, bool)"
+5262461329,1002954,,118,cudnn_generated_fort_native_sdpa_sm90_flash_bprop_wgmma_f16_knob_26_64x64x128_1x4x1_kernel0_0
+5263464603,34272,,118,"void cudnn::fusion::convert_dq_to_16bits<(bool)1>(const void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const void *, void *, void *, bool, bool)"
+5263499131,19296,,118,input_concatenate_fusion_1
+5263518683,21024,,118,input_concatenate_fusion_1
+5263541851,800,0.000,118,[CUDA memset]
+5263545051,251651,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5263799294,1120,0.000,118,[CUDA memset]
+5263803166,292003,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5264098017,1184,0.000,118,[CUDA memset]
+5264102689,288738,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5264391683,31297,,118,input_reduce_fusion_2
+5264423268,1504,,118,loop_multiply_rsqrt_fusion
+5264425252,64576,,118,loop_add_multiply_fusion_2
+5264491332,1056,0.000,118,[CUDA memset]
+5264495140,284451,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5264781127,832,0.000,118,[CUDA memset]
+5264784263,284643,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5265070762,1280,0.000,118,[CUDA memset]
+5265074666,281667,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5265358477,1088,0.000,118,[CUDA memset]
+5265362349,832744,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NTN
+5266196373,1344,0.000,118,[CUDA memset]
+5266201493,288675,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5266490488,15968,,118,input_reduce_fusion
+5266506904,17632,,118,input_reduce_fusion
+5266527576,1120,,118,loop_add_fusion_3
+5266529176,8351313,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5266532440,859785,,118,gemm_fusion_dot_76
+5267395841,871112,,118,gemm_fusion_dot_76
+5274886729,9664,,118,loop_dynamic_update_slice_fusion_1
+5274891945,6023098,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5274897001,4576,,118,loop_dynamic_update_slice_fusion
+5274901993,5248,,118,loop_dynamic_update_slice_fusion_4
+5274907657,6912,,118,loop_dynamic_update_slice_fusion_4
+5274914953,5152,,118,loop_dynamic_update_slice_fusion_4
+5274920777,1024,,118,loop_dynamic_update_slice_fusion_7
+5274922281,15905,,118,loop_dynamic_update_slice_fusion_7
+5280920100,9824,,118,loop_dynamic_update_slice_fusion_3
+5280932580,10528,,118,loop_dynamic_update_slice_fusion_3
+5280945348,960,0.000,118,[CUDA memcpy Device-to-Device]
+5280948868,12992,,118,loop_convert_fusion
+5280963748,13216,,118,loop_convert_fusion_1
+5280970500,2902588,,279,ncclDevKernel_AllGather_RING_LL
+5283875744,12960,,118,loop_convert_fusion_1
+5283883104,2933725,,279,ncclDevKernel_AllGather_RING_LL
+5286820253,1664,,118,loop_convert_fusion_9
+5286822717,2899900,,279,ncclDevKernel_AllGather_RING_LL
+5286825277,1088,,118,loop_convert_fusion_9
+5289726489,113345,,279,ncclDevKernel_AllGather_RING_LL
+5289727609,768,,118,loop_power_fusion_1
+5289730297,5984,,118,loop_convert_fusion_3
+5289844346,1031434,,279,ncclDevKernel_AllGather_RING_LL
+5289846202,21376,33.554,118,[CUDA memcpy Device-to-Device]
+5289870394,23776,33.554,118,[CUDA memcpy Device-to-Device]
+5289897626,1952,0.524,118,[CUDA memcpy Device-to-Device]
+5289902811,960,0.000,118,[CUDA memcpy Device-to-Device]
+5289906395,6528,,118,loop_convert_fusion_5
+5289915707,20224,33.554,118,[CUDA memcpy Device-to-Device]
+5290880548,6048,,118,loop_convert_fusion_5
+5290885764,1337261,,279,ncclDevKernel_AllGather_RING_LL
+5290887044,6176,,118,loop_convert_fusion_5
+5290893636,34400,,118,loop_add_fusion
+5290928356,5377,,118,loop_convert_fusion_7
+5290935813,1120,0.000,118,[CUDA memset]
+5290939653,868584,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5292227281,1450478,,279,ncclDevKernel_AllGather_RING_LL
+5292230577,153634,,118,loop_add_multiply_fusion_1
+5292384851,61152,,118,input_not_reduce_fusion
+5292448499,1504,0.000,118,[CUDA memset]
+5292452915,891817,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5293345372,48512,,118,input_reduce_fusion_14
+5293396188,1376,0.000,118,[CUDA memset]
+5293401308,736936,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5294138628,1952,,118,input_reduce_fusion_16
+5294141028,21568,,118,input_reduce_fusion_3
+5294162724,1600,,118,loop_concatenate_fusion
+5294164772,1792,,118,loop_multiply_rsqrt_fusion
+5294168772,1394253,,279,ncclDevKernel_AllGather_RING_LL
+5294173604,55488,,118,loop_add_multiply_fusion
+5294229828,25441,,118,input_concatenate_fusion_2
+5294257765,1856,0.000,118,[CUDA memset]
+5294263525,330435,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5294594312,19488,,118,input_concatenate_fusion_2
+5294614088,1856,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5294618248,928,0.000,118,[CUDA memset]
+5294623176,41761,,118,"void cudnn::fusion::compute_dot_do_o_specialized<(bool)1, (int)128>(const void *, const void *, void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, const void *, const void *, const void *, const void *, const void *, bool)"
+5294665225,1008585,,118,cudnn_generated_fort_native_sdpa_sm90_flash_bprop_wgmma_f16_knob_26_64x64x128_1x4x1_kernel0_0
+5295674098,33857,,118,"void cudnn::fusion::convert_dq_to_16bits<(bool)1>(const void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const void *, void *, void *, bool, bool)"
+5295708275,20384,,118,input_concatenate_fusion_1
+5295728915,20704,,118,input_concatenate_fusion_1
+5295751699,800,0.000,118,[CUDA memset]
+5295755187,251523,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5296008694,896,0.000,118,[CUDA memset]
+5296011926,286658,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5296301336,1152,0.000,118,[CUDA memset]
+5296306041,279970,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5296586235,31969,,118,input_reduce_fusion_2
+5296618492,1536,,118,loop_multiply_rsqrt_fusion
+5296620668,63360,,118,loop_add_multiply_fusion_2
+5296685564,1056,0.000,118,[CUDA memset]
+5296689148,286627,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5296977855,1152,0.000,118,[CUDA memset]
+5296981791,277379,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5297261218,1024,0.000,118,[CUDA memset]
+5297264930,285603,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5297552389,1216,0.000,118,[CUDA memset]
+5297556133,825192,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NTN
+5298383597,832,0.000,118,[CUDA memset]
+5298388269,284226,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5298672815,15745,,118,input_reduce_fusion
+5298689008,17312,,118,input_reduce_fusion
+5298708464,8179791,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5298712432,1024,,118,loop_add_fusion_3
+5298716432,858696,,118,gemm_fusion_dot_76
+5299578904,859721,,118,gemm_fusion_dot_76
+5306894111,10176,,118,loop_dynamic_update_slice_fusion_1
+5306896447,6070171,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5306904703,4768,,118,loop_dynamic_update_slice_fusion
+5306910079,5344,,118,loop_dynamic_update_slice_fusion_4
+5306915903,5216,,118,loop_dynamic_update_slice_fusion_4
+5306921567,5312,,118,loop_dynamic_update_slice_fusion_4
+5306927327,1088,,118,loop_dynamic_update_slice_fusion_7
+5306928863,11809,,118,loop_dynamic_update_slice_fusion_7
+5312970362,9728,,118,loop_dynamic_update_slice_fusion_3
+5312982714,10560,,118,loop_dynamic_update_slice_fusion_3
+5312995194,1056,0.000,118,[CUDA memcpy Device-to-Device]
+5312998938,12704,,118,loop_convert_fusion
+5313013978,2922653,,279,ncclDevKernel_AllGather_RING_LL
+5313018170,12448,,118,loop_convert_fusion_1
+5315941015,2937532,,279,ncclDevKernel_AllGather_RING_LL
+5315943671,13184,,118,loop_convert_fusion_1
+5318881747,1408,,118,loop_convert_fusion_9
+5318885395,2840220,,279,ncclDevKernel_AllGather_RING_LL
+5318886643,1184,,118,loop_convert_fusion_9
+5321730415,150561,,279,ncclDevKernel_AllGather_RING_LL
+5321733103,864,,118,loop_power_fusion_1
+5321736207,5952,,118,loop_convert_fusion_3
+5321883760,21536,33.554,118,[CUDA memcpy Device-to-Device]
+5321891504,1003274,,279,ncclDevKernel_AllGather_RING_LL
+5321908368,23361,33.554,118,[CUDA memcpy Device-to-Device]
+5321934353,2144,0.524,118,[CUDA memcpy Device-to-Device]
+5321940465,1120,0.000,118,[CUDA memcpy Device-to-Device]
+5321945041,8672,,118,loop_convert_fusion_5
+5321956465,20992,33.554,118,[CUDA memcpy Device-to-Device]
+5322899290,1351405,,279,ncclDevKernel_AllGather_RING_LL
+5322903674,5824,,118,loop_convert_fusion_5
+5322909914,6016,,118,loop_convert_fusion_5
+5322916346,32225,,118,loop_add_fusion
+5322948763,4128,,118,loop_convert_fusion_7
+5322955291,1696,0.000,118,[CUDA memset]
+5322960219,868296,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5324253831,1488143,,279,ncclDevKernel_AllGather_RING_LL
+5324257511,155970,,118,loop_add_multiply_fusion_1
+5324414089,61664,,118,input_not_reduce_fusion
+5324478985,2240,0.000,118,[CUDA memset]
+5324484745,887081,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5325372434,46784,,118,input_reduce_fusion_14
+5325424722,3521,0.000,118,[CUDA memset]
+5325432627,742375,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5326175290,1792,,118,input_reduce_fusion_16
+5326177530,20800,,118,input_reduce_fusion_3
+5326198650,1632,,118,loop_concatenate_fusion
+5326200730,1824,,118,loop_multiply_rsqrt_fusion
+5326206842,55233,,118,loop_add_multiply_fusion
+5326210074,1383021,,279,ncclDevKernel_AllGather_RING_LL
+5326262747,23840,,118,input_concatenate_fusion_2
+5326289115,1344,0.000,118,[CUDA memset]
+5326294171,344195,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5326638686,19744,,118,input_concatenate_fusion_2
+5326658718,1856,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5326662014,1184,0.000,118,[CUDA memset]
+5326667103,43072,,118,"void cudnn::fusion::compute_dot_do_o_specialized<(bool)1, (int)128>(const void *, const void *, void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, const void *, const void *, const void *, const void *, const void *, bool)"
+5326710495,1002602,,118,cudnn_generated_fort_native_sdpa_sm90_flash_bprop_wgmma_f16_knob_26_64x64x128_1x4x1_kernel0_0
+5327713545,33472,,118,"void cudnn::fusion::convert_dq_to_16bits<(bool)1>(const void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const void *, void *, void *, bool, bool)"
+5327747305,19264,,118,input_concatenate_fusion_1
+5327766825,21952,,118,input_concatenate_fusion_1
+5327791337,800,0.000,118,[CUDA memset]
+5327794569,247747,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5328044172,1344,0.000,118,[CUDA memset]
+5328048108,282179,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5328334287,1248,0.000,118,[CUDA memset]
+5328339151,281474,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5328620913,31809,,118,input_reduce_fusion_2
+5328653042,1440,,118,loop_multiply_rsqrt_fusion
+5328655154,63744,,118,loop_add_multiply_fusion_2
+5328720338,1312,0.000,118,[CUDA memset]
+5328724466,286915,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5329012821,928,0.000,118,[CUDA memset]
+5329016053,281603,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5329299320,1056,0.000,118,[CUDA memset]
+5329303096,285571,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5329590395,1408,0.000,118,[CUDA memset]
+5329594619,834952,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NTN
+5330430851,1376,0.000,118,[CUDA memset]
+5330436003,281987,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5330718278,15872,,118,input_reduce_fusion
+5330734598,17376,,118,input_reduce_fusion
+5330754246,8394705,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5330758758,1088,,118,loop_add_fusion_3
+5330762022,858536,,118,gemm_fusion_dot_76
+5331623855,863944,,118,gemm_fusion_dot_76
+5339152951,5984314,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5339157015,9633,,118,loop_dynamic_update_slice_fusion_1
+5339167128,4608,,118,loop_dynamic_update_slice_fusion
+5339172152,7680,,118,loop_dynamic_update_slice_fusion_4
+5339180248,8704,,118,loop_dynamic_update_slice_fusion_4
+5339189368,11296,,118,loop_dynamic_update_slice_fusion_4
+5339201144,1280,,118,loop_dynamic_update_slice_fusion_7
+5339202904,4064,,118,loop_dynamic_update_slice_fusion_7
+5345144849,9601,,118,loop_dynamic_update_slice_fusion_3
+5345156818,10656,,118,loop_dynamic_update_slice_fusion_3
+5345170642,992,0.000,118,[CUDA memcpy Device-to-Device]
+5345174258,12768,,118,loop_convert_fusion
+5345189490,2930524,,279,ncclDevKernel_AllGather_RING_LL
+5345191890,13056,,118,loop_convert_fusion_1
+5348123566,13184,,118,loop_convert_fusion_1
+5348130606,2941917,,279,ncclDevKernel_AllGather_RING_LL
+5351077131,1440,,118,loop_convert_fusion_9
+5351080587,2866940,,279,ncclDevKernel_AllGather_RING_LL
+5351082187,1184,,118,loop_convert_fusion_9
+5353952135,116641,,279,ncclDevKernel_AllGather_RING_LL
+5353953927,864,,118,loop_power_fusion_1
+5353957031,5920,,118,loop_convert_fusion_3
+5354072040,21728,33.554,118,[CUDA memcpy Device-to-Device]
+5354078536,1014634,,279,ncclDevKernel_AllGather_RING_LL
+5354097192,24256,33.554,118,[CUDA memcpy Device-to-Device]
+5354124424,1984,0.524,118,[CUDA memcpy Device-to-Device]
+5354130280,1280,0.000,118,[CUDA memcpy Device-to-Device]
+5354134280,8193,,118,loop_convert_fusion_5
+5354144937,20832,33.554,118,[CUDA memcpy Device-to-Device]
+5355096754,1350381,,279,ncclDevKernel_AllGather_RING_LL
+5355101618,5664,,118,loop_convert_fusion_5
+5355107698,5728,,118,loop_convert_fusion_5
+5355114290,34784,,118,loop_add_fusion
+5355149298,4608,,118,loop_convert_fusion_7
+5355157010,1856,0.000,118,[CUDA memset]
+5355161746,854153,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5356451007,154049,,118,loop_add_multiply_fusion_1
+5356458111,1436366,,279,ncclDevKernel_AllGather_RING_LL
+5356605632,61793,,118,input_not_reduce_fusion
+5356670049,1312,0.000,118,[CUDA memset]
+5356674113,892873,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5357567594,46336,,118,input_reduce_fusion_14
+5357616330,832,0.000,118,[CUDA memset]
+5357620682,733159,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5358354353,2080,,118,input_reduce_fusion_16
+5358356913,20737,,118,input_reduce_fusion_3
+5358377970,1632,,118,loop_concatenate_fusion
+5358380210,1824,,118,loop_multiply_rsqrt_fusion
+5358384274,1400525,,279,ncclDevKernel_AllGather_RING_LL
+5358389490,55744,,118,loop_add_multiply_fusion
+5358445906,22656,,118,input_concatenate_fusion_2
+5358470930,1665,0.000,118,[CUDA memset]
+5358476563,341891,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5358818774,19680,,118,input_concatenate_fusion_2
+5358838710,1824,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5358842838,864,0.000,118,[CUDA memset]
+5358847894,42177,,118,"void cudnn::fusion::compute_dot_do_o_specialized<(bool)1, (int)128>(const void *, const void *, void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, const void *, const void *, const void *, const void *, const void *, bool)"
+5358890423,997961,,118,cudnn_generated_fort_native_sdpa_sm90_flash_bprop_wgmma_f16_knob_26_64x64x128_1x4x1_kernel0_0
+5359888704,34273,,118,"void cudnn::fusion::convert_dq_to_16bits<(bool)1>(const void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const void *, void *, void *, bool, bool)"
+5359923265,19456,,118,input_concatenate_fusion_1
+5359943009,20800,,118,input_concatenate_fusion_1
+5359965025,800,0.000,118,[CUDA memset]
+5359968193,250210,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5360220035,832,0.000,118,[CUDA memset]
+5360223363,283107,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5360510182,1376,0.000,118,[CUDA memset]
+5360515014,284131,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5360799433,32544,,118,input_reduce_fusion_2
+5360832265,1440,,118,loop_multiply_rsqrt_fusion
+5360834185,63137,,118,loop_add_multiply_fusion_2
+5360898794,1216,0.000,118,[CUDA memset]
+5360902634,285251,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5361190093,864,0.000,118,[CUDA memset]
+5361193325,285059,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5361480336,1472,0.000,118,[CUDA memset]
+5361484656,286594,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5361773138,1024,0.000,118,[CUDA memset]
+5361776979,819975,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NTN
+5362598842,1280,0.000,118,[CUDA memset]
+5362603899,286146,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5362890333,16160,,118,input_reduce_fusion
+5362906941,17089,,118,input_reduce_fusion
+5362926334,1248,,118,loop_add_fusion_3
+5362928414,7758347,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5362930750,848712,,118,gemm_fusion_dot_76
+5363782182,858376,,118,gemm_fusion_dot_76
+5370692105,5646327,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5370696681,9376,,118,loop_dynamic_update_slice_fusion_1
+5370706505,4896,,118,loop_dynamic_update_slice_fusion
+5370711849,6272,,118,loop_dynamic_update_slice_fusion_4
+5370718569,11392,,118,loop_dynamic_update_slice_fusion_4
+5370730409,6592,,118,loop_dynamic_update_slice_fusion_4
+5370737769,1344,,118,loop_dynamic_update_slice_fusion_7
+5370739689,6272,,118,loop_dynamic_update_slice_fusion_7
+5376342336,9728,,118,loop_dynamic_update_slice_fusion_3
+5376354432,10592,,118,loop_dynamic_update_slice_fusion_3
+5376368000,928,0.000,118,[CUDA memcpy Device-to-Device]
+5376371520,12736,,118,loop_convert_fusion
+5376386592,2831771,,279,ncclDevKernel_AllGather_RING_LL
+5376389536,12448,,118,loop_convert_fusion_1
+5379220987,13537,,118,loop_convert_fusion_1
+5379229243,2842364,,279,ncclDevKernel_AllGather_RING_LL
+5382075063,1504,,118,loop_convert_fusion_9
+5382077495,2769787,,279,ncclDevKernel_AllGather_RING_LL
+5382080343,1312,,118,loop_convert_fusion_9
+5384850610,800,,118,loop_power_fusion_1
+5384852306,112449,,279,ncclDevKernel_AllGather_RING_LL
+5384855250,6720,,118,loop_convert_fusion_3
+5384968051,21472,33.554,118,[CUDA memcpy Device-to-Device]
+5384973363,986602,,279,ncclDevKernel_AllGather_RING_LL
+5384992563,24481,33.554,118,[CUDA memcpy Device-to-Device]
+5385020372,1984,0.524,118,[CUDA memcpy Device-to-Device]
+5385024212,1216,0.000,118,[CUDA memcpy Device-to-Device]
+5385028468,8320,,118,loop_convert_fusion_5
+5385038516,21696,33.554,118,[CUDA memcpy Device-to-Device]
+5385963325,1322541,,279,ncclDevKernel_AllGather_RING_LL
+5385967965,5632,,118,loop_convert_fusion_5
+5385974013,5856,,118,loop_convert_fusion_5
+5385980285,33216,,118,loop_add_fusion
+5386013949,5184,,118,loop_convert_fusion_7
+5386021597,1152,0.000,118,[CUDA memset]
+5386025405,883081,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5387290410,1436781,,279,ncclDevKernel_AllGather_RING_LL
+5387293962,153089,,118,loop_add_multiply_fusion_1
+5387447627,63489,,118,input_not_reduce_fusion
+5387513356,1952,0.000,118,[CUDA memset]
+5387518988,901993,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5388421781,47072,,118,input_reduce_fusion_14
+5388471509,1216,0.000,118,[CUDA memset]
+5388477045,734311,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5389211772,1888,,118,input_reduce_fusion_16
+5389214108,21184,,118,input_reduce_fusion_3
+5389235708,1696,,118,loop_concatenate_fusion
+5389237852,1792,,118,loop_multiply_rsqrt_fusion
+5389243708,55873,,118,loop_add_multiply_fusion
+5389247069,1396621,,279,ncclDevKernel_AllGather_RING_LL
+5389300253,22752,,118,input_concatenate_fusion_2
+5389326365,1216,0.000,118,[CUDA memset]
+5389331517,347812,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5389679873,19680,,118,input_concatenate_fusion_2
+5389699809,1888,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5389703297,832,0.000,118,[CUDA memset]
+5389708129,41920,,118,"void cudnn::fusion::compute_dot_do_o_specialized<(bool)1, (int)128>(const void *, const void *, void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, const void *, const void *, const void *, const void *, const void *, bool)"
+5389750465,1006250,,118,cudnn_generated_fort_native_sdpa_sm90_flash_bprop_wgmma_f16_knob_26_64x64x128_1x4x1_kernel0_0
+5390757515,33600,,118,"void cudnn::fusion::convert_dq_to_16bits<(bool)1>(const void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const void *, void *, void *, bool, bool)"
+5390791595,19489,,118,input_concatenate_fusion_1
+5390811404,20736,,118,input_concatenate_fusion_1
+5390834988,832,0.000,118,[CUDA memset]
+5390838476,255906,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5391096206,832,0.000,118,[CUDA memset]
+5391099406,286243,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5391388305,1184,0.000,118,[CUDA memset]
+5391393169,288963,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5391682452,31520,,118,input_reduce_fusion_2
+5391714260,1376,,118,loop_multiply_rsqrt_fusion
+5391716180,64737,,118,loop_add_multiply_fusion_2
+5391782645,992,0.000,118,[CUDA memset]
+5391786389,282595,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5392070520,832,0.000,118,[CUDA memset]
+5392073752,285475,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5392360443,1216,0.000,118,[CUDA memset]
+5392364219,283938,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5392649917,1312,0.000,118,[CUDA memset]
+5392653917,821800,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NTN
+5393478085,1184,0.000,118,[CUDA memset]
+5393483238,283714,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5393767240,16544,,118,input_reduce_fusion
+5393784264,17185,,118,input_reduce_fusion
+5393803657,1056,,118,loop_add_fusion_3
+5393806281,7549705,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5393809449,857224,,118,gemm_fusion_dot_76
+5394669233,864424,,118,gemm_fusion_dot_76
+5401361746,9760,,118,loop_dynamic_update_slice_fusion_1
+5401366034,5361460,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5401371954,4704,,118,loop_dynamic_update_slice_fusion
+5401377042,5216,,118,loop_dynamic_update_slice_fusion_4
+5401383250,5440,,118,loop_dynamic_update_slice_fusion_4
+5401389330,5248,,118,loop_dynamic_update_slice_fusion_4
+5401395154,1312,,118,loop_dynamic_update_slice_fusion_7
+5401396946,15776,,118,loop_dynamic_update_slice_fusion_7
+5406732518,9728,,118,loop_dynamic_update_slice_fusion_3
+5406744518,10656,,118,loop_dynamic_update_slice_fusion_3
+5406757862,992,0.000,118,[CUDA memcpy Device-to-Device]
+5406761606,12640,,118,loop_convert_fusion
+5406776806,2701114,,279,ncclDevKernel_AllGather_RING_LL
+5406780230,13312,,118,loop_convert_fusion_1
+5409481120,13089,,118,loop_convert_fusion_1
+5409486400,2743131,,279,ncclDevKernel_AllGather_RING_LL
+5412233851,2762235,,279,ncclDevKernel_AllGather_RING_LL
+5412236187,1568,,118,loop_convert_fusion_9
+5412240315,1216,,118,loop_convert_fusion_9
+5415000022,832,,118,loop_power_fusion_1
+5415001110,104865,,279,ncclDevKernel_AllGather_RING_LL
+5415002934,5952,,118,loop_convert_fusion_3
+5415109079,20992,33.554,118,[CUDA memcpy Device-to-Device]
+5415115799,978889,,279,ncclDevKernel_AllGather_RING_LL
+5415132567,20864,33.554,118,[CUDA memcpy Device-to-Device]
+5415157399,2016,0.524,118,[CUDA memcpy Device-to-Device]
+5415163127,1408,0.000,118,[CUDA memcpy Device-to-Device]
+5415167448,8000,,118,loop_convert_fusion_5
+5415177240,20128,33.554,118,[CUDA memcpy Device-to-Device]
+5416099361,6400,,118,loop_convert_fusion_5
+5416104097,1340045,,279,ncclDevKernel_AllGather_RING_LL
+5416106177,5920,,118,loop_convert_fusion_5
+5416112545,34496,,118,loop_add_fusion
+5416147393,5696,,118,loop_convert_fusion_7
+5416155649,1664,0.000,118,[CUDA memset]
+5416160385,874441,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5417447854,155425,,118,loop_add_multiply_fusion_1
+5417455822,1426573,,279,ncclDevKernel_AllGather_RING_LL
+5417603887,61185,,118,input_not_reduce_fusion
+5417667728,1408,0.000,118,[CUDA memset]
+5417672272,893832,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5418566744,51169,,118,input_reduce_fusion_14
+5418621785,1888,0.000,118,[CUDA memset]
+5418628377,738951,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5419367840,1824,,118,input_reduce_fusion_16
+5419370112,20608,,118,input_reduce_fusion_3
+5419391008,1728,,118,loop_concatenate_fusion
+5419393216,1760,,118,loop_multiply_rsqrt_fusion
+5419397088,1375534,,279,ncclDevKernel_AllGather_RING_LL
+5419401889,55008,,118,loop_add_multiply_fusion
+5419457537,25856,,118,input_concatenate_fusion_2
+5419487137,1696,0.000,118,[CUDA memset]
+5419493057,338852,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5419832421,19744,,118,input_concatenate_fusion_2
+5419852453,1824,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5419856517,1376,0.000,118,[CUDA memset]
+5419861957,42016,,118,"void cudnn::fusion::compute_dot_do_o_specialized<(bool)1, (int)128>(const void *, const void *, void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, const void *, const void *, const void *, const void *, const void *, bool)"
+5419904421,1003562,,118,cudnn_generated_fort_native_sdpa_sm90_flash_bprop_wgmma_f16_knob_26_64x64x128_1x4x1_kernel0_0
+5420908303,34432,,118,"void cudnn::fusion::convert_dq_to_16bits<(bool)1>(const void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const void *, void *, void *, bool, bool)"
+5420943023,19297,,118,input_concatenate_fusion_1
+5420962576,20928,,118,input_concatenate_fusion_1
+5420985776,832,0.000,118,[CUDA memset]
+5420989232,251362,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5421242930,832,0.000,118,[CUDA memset]
+5421246162,293827,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5421542677,1344,0.000,118,[CUDA memset]
+5421547573,290659,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5421838488,31296,,118,input_reduce_fusion_2
+5421870072,1376,,118,loop_multiply_rsqrt_fusion
+5421871896,64929,,118,loop_add_multiply_fusion_2
+5421938233,1344,0.000,118,[CUDA memset]
+5421942425,283459,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5422227676,1312,0.000,118,[CUDA memset]
+5422231740,290499,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5422523327,1088,0.000,118,[CUDA memset]
+5422527039,284867,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5422813922,1248,0.000,118,[CUDA memset]
+5422818050,835624,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NTN
+5423655786,832,0.000,118,[CUDA memset]
+5423660810,281666,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5423942764,15937,,118,input_reduce_fusion
+5423959149,17152,,118,input_reduce_fusion
+5423978893,7511465,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5423982477,1312,,118,loop_add_fusion_3
+5423986413,858376,,118,gemm_fusion_dot_76
+5424847029,861129,,118,gemm_fusion_dot_76
+5431495958,10368,,118,loop_dynamic_update_slice_fusion_1
+5431498070,5456404,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5431506742,4672,,118,loop_dynamic_update_slice_fusion
+5431511830,5184,,118,loop_dynamic_update_slice_fusion_4
+5431517526,5376,,118,loop_dynamic_update_slice_fusion_4
+5431523318,5920,,118,loop_dynamic_update_slice_fusion_4
+5431529750,1120,,118,loop_dynamic_update_slice_fusion_7
+5431531318,6272,,118,loop_dynamic_update_slice_fusion_7
+5436958027,9568,,118,loop_dynamic_update_slice_fusion_3
+5436970251,10592,,118,loop_dynamic_update_slice_fusion_3
+5436983467,1024,0.000,118,[CUDA memcpy Device-to-Device]
+5436986955,13088,,118,loop_convert_fusion
+5437001803,13120,,118,loop_convert_fusion_1
+5437009771,2716954,,279,ncclDevKernel_AllGather_RING_LL
+5439730629,13696,,118,loop_convert_fusion_1
+5439738821,2797756,,279,ncclDevKernel_AllGather_RING_LL
+5442539137,1440,,118,loop_convert_fusion_9
+5442542913,2776026,,279,ncclDevKernel_AllGather_RING_LL
+5442544321,1280,,118,loop_convert_fusion_9
+5445323484,864,,118,loop_power_fusion_1
+5445326972,158625,,279,ncclDevKernel_AllGather_RING_LL
+5445328380,5920,,118,loop_convert_fusion_3
+5445488509,21088,33.554,118,[CUDA memcpy Device-to-Device]
+5445496957,988170,,279,ncclDevKernel_AllGather_RING_LL
+5445512861,21217,33.554,118,[CUDA memcpy Device-to-Device]
+5445537086,1856,0.524,118,[CUDA memcpy Device-to-Device]
+5445541310,1120,0.000,118,[CUDA memcpy Device-to-Device]
+5445544382,8992,,118,loop_convert_fusion_5
+5445555742,20256,33.554,118,[CUDA memcpy Device-to-Device]
+5446489607,1356013,,279,ncclDevKernel_AllGather_RING_LL
+5446493895,5856,,118,loop_convert_fusion_5
+5446500167,5760,,118,loop_convert_fusion_5
+5446506439,33600,,118,loop_add_fusion
+5446540359,5120,,118,loop_convert_fusion_7
+5446548231,1728,0.000,118,[CUDA memset]
+5446553223,866985,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN
+5447848916,1439886,,279,ncclDevKernel_AllGather_RING_LL
+5447852308,155906,,118,loop_add_multiply_fusion_1
+5448008822,61792,,118,input_not_reduce_fusion
+5448074838,1824,0.000,118,[CUDA memset]
+5448080022,893929,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5448974591,46912,,118,input_reduce_fusion_14
+5449024159,1248,0.000,118,[CUDA memset]
+5449029151,742376,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5449771911,1856,,118,input_reduce_fusion_16
+5449774215,20640,,118,input_reduce_fusion_3
+5449795143,1760,,118,loop_concatenate_fusion
+5449797351,1792,,118,loop_multiply_rsqrt_fusion
+5449801543,1414670,,279,ncclDevKernel_AllGather_RING_LL
+5449806375,58336,,118,loop_add_multiply_fusion
+5449865511,22593,,118,input_concatenate_fusion_2
+5449891464,1248,0.000,118,[CUDA memset]
+5449896776,347523,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NNT
+5450244427,20000,,118,input_concatenate_fusion_2
+5450264715,1824,,118,"transformer_engine::fused_attn::cu_seqlens_to_actual_seqlens(long, long, const int *, const int *, int *, int *)"
+5450268715,864,0.000,118,[CUDA memset]
+5450273291,42273,,118,"void cudnn::fusion::compute_dot_do_o_specialized<(bool)1, (int)128>(const void *, const void *, void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, const void *, const void *, const void *, const void *, const void *, bool)"
+5450315884,1005066,,118,cudnn_generated_fort_native_sdpa_sm90_flash_bprop_wgmma_f16_knob_26_64x64x128_1x4x1_kernel0_0
+5451321270,33568,,118,"void cudnn::fusion::convert_dq_to_16bits<(bool)1>(const void *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const void *, void *, void *, bool, bool)"
+5451355126,20352,,118,input_concatenate_fusion_1
+5451375766,20960,,118,input_concatenate_fusion_1
+5451398646,832,0.000,118,[CUDA memset]
+5451401878,247811,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5451651577,1472,0.000,118,[CUDA memset]
+5451655609,290947,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+5451950204,1152,0.000,118,[CUDA memset]
+5451954940,288067,,118,nvjet_tst_256x128_64x4_1x2_h_badd_coopA_TNT
+5452243295,32096,,118,input_reduce_fusion_2
+5452275679,1600,,118,loop_multiply_rsqrt_fusion
+5452277727,63936,,118,loop_add_multiply_fusion_2
+5452343263,1024,0.000,118,[CUDA memset]
+5452347456,284450,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5452633122,832,0.000,118,[CUDA memset]
+5452636354,286531,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5452924261,960,0.000,118,[CUDA memset]
+5452927941,283075,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5453213128,1472,0.000,118,[CUDA memset]
+5453217352,826632,,118,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NTN
+5454045584,832,0.000,118,[CUDA memset]
+5454050512,285187,,118,nvjet_tst_256x128_64x4_1x2_h_bz_coopA_NTT
+5454335987,15936,,118,input_reduce_fusion
+5454352339,18016,,118,input_reduce_fusion
+5454372467,7583786,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5454376755,1120,,118,loop_add_fusion_3
+5454380179,856233,,118,gemm_fusion_dot_76
+5455239836,857864,,118,gemm_fusion_dot_76
+5461961789,9920,,118,loop_dynamic_update_slice_fusion_1
+5461964477,5398420,,279,ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL
+5461972125,4736,,118,loop_dynamic_update_slice_fusion
+5461977405,5184,,118,loop_dynamic_update_slice_fusion_4
+5461983005,5408,,118,loop_dynamic_update_slice_fusion_4
+5461988829,5152,,118,loop_dynamic_update_slice_fusion_4
+5461994429,1088,,118,loop_dynamic_update_slice_fusion_7
+5461995997,12896,,118,loop_dynamic_update_slice_fusion_7

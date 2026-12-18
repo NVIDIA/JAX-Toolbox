@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "kind": "hlo_source_index",
+  "correlation_required": true,
+  "provenance": {
+    "origin": "authored_synthetic_native_schema_fixture",
+    "capture_id": "operational-source-01"
+  },
+  "schema_capabilities": {
+    "stack_frame_id": true,
+    "stack_frame_index": true
+  },
+  "modules": [
+    {
+      "id": 41,
+      "name": "jit_spectral_step",
+      "entry_computation_id": 100,
+      "artifact": {
+        "path": "authored/module41.after_optimizations.hlo.pb",
+        "sha256": "3db86794d3eb9c722ad52a3238945297d0fdaff141757e34dd9a5391d84a47ad",
+        "process_id": 731,
+        "raw_artifact_available": false
+      },
+      "computations": [
+        {
+          "id": 100,
+          "name": "entry",
+          "root_id": 429496729617,
+          "reachable_from_entry": true,
+          "instructions": [
+            {
+              "id": 429496729617,
+              "name": "call.17",
+              "opcode": "call",
+              "metadata": {
+                "op_name": "jit(spectral_step)/call.17",
+                "source_file": "spectral.py",
+                "source_line": 88
+              },
+              "direct_source": {
+                "source_file": "spectral.py",
+                "source_line": 88
+              },
+              "operand_ids": [],
+              "control_predecessor_ids": [],
+              "called_computation_ids": [
+                8388625
+              ],
+              "attributes": {},
+              "attribute_defaults": {},
+              "omitted_attributes": {},
+              "custom_call_target": null,
+              "stack_frame_id": 0,
+              "stack_status": "absent",
+              "warnings": []
+            }
+          ]
+        },
+        {
+          "id": 8388625,
+          "name": "spectral_body",
+          "root_id": 36028870033408501,
+          "reachable_from_entry": true,
+          "instructions": [
+            {
+              "id": 36028870033408500,
+              "name": "parameter.0",
+              "opcode": "parameter",
+              "metadata": {
+                "op_name": "jit(spectral_step)/parameter.0"
+              },
+              "direct_source": null,
+              "operand_ids": [],
+              "control_predecessor_ids": [],
+              "called_computation_ids": [],
+              "attributes": {},
+              "attribute_defaults": {},
+              "omitted_attributes": {},
+              "custom_call_target": null,
+              "stack_frame_id": 0,
+              "stack_status": "absent",
+              "warnings": []
+            },
+            {
+              "id": 36028870033408501,
+              "name": "fft.7",
+              "opcode": "fft",
+              "metadata": {
+                "op_name": "jit(spectral_step)/fft.7",
+                "source_file": "spectral.py",
+                "source_line": 88
+              },
+              "direct_source": {
+                "source_file": "spectral.py",
+                "source_line": 88
+              },
+              "operand_ids": [
+                36028870033408500
+              ],
+              "control_predecessor_ids": [],
+              "called_computation_ids": [],
+              "attributes": {
+                "fft_type": "IFFT",
+                "fft_length": [
+                  "4096"
+                ],
+                "shape": {
+                  "element_type": "C64",
+                  "dimensions": [
+                    "64",
+                    "4096"
+                  ]
+                }
+              },
+              "attribute_defaults": {},
+              "omitted_attributes": {},
+              "custom_call_target": null,
+              "stack_frame_id": 12,
+              "stack_status": "complete",
+              "warnings": []
+            }
+          ]
+        }
+      ],
+      "call_edges": [
+        {
+          "caller_computation_id": 100,
+          "caller_instruction_id": 429496729617,
+          "callee_computation_id": 8388625,
+          "callee_ordinal": 0,
+          "resolved": true
+        }
+      ],
+      "resolved_stack_frames": [
+        {
+          "id": 12,
+          "parent_frame_id": 13,
+          "file_location_id": 1,
+          "location": {
+            "file_name": "spectral.py",
+            "function_name": "spectral_update",
+            "line": 88
+          },
+          "stack_status": "complete",
+          "warnings": []
+        },
+        {
+          "id": 13,
+          "parent_frame_id": 0,
+          "file_location_id": 2,
+          "location": {
+            "file_name": "training.py",
+            "function_name": "step",
+            "line": 144
+          },
+          "stack_status": "complete",
+          "warnings": []
+        }
+      ],
+      "stack_frame_index": {},
+      "warnings": []
+    },
+    {
+      "id": 41,
+      "name": "jit_spectral_step",
+      "entry_computation_id": 100,
+      "artifact": {
+        "path": "authored/other_process_module41.hlo.pb",
+        "sha256": "c7a6d44e6cab06660459165077aea236742f8ee9aa6969cf8128469edf009b0a",
+        "process_id": 944,
+        "raw_artifact_available": false
+      },
+      "computations": [
+        {
+          "id": 100,
+          "name": "entry",
+          "root_id": 429496729617,
+          "reachable_from_entry": true,
+          "instructions": [
+            {
+              "id": 429496729617,
+              "name": "call.17",
+              "opcode": "call",
+              "metadata": {
+                "op_name": "jit(spectral_step)/call.17",
+                "source_file": "spectral.py",
+                "source_line": 88
+              },
+              "direct_source": {
+                "source_file": "spectral.py",
+                "source_line": 88
+              },
+              "operand_ids": [],
+              "control_predecessor_ids": [],
+              "called_computation_ids": [
+                8388625
+              ],
+              "attributes": {},
+              "attribute_defaults": {},
+              "omitted_attributes": {},
+              "custom_call_target": null,
+              "stack_frame_id": 0,
+              "stack_status": "absent",
+              "warnings": []
+            }
+          ]
+        },
+        {
+          "id": 8388625,
+          "name": "spectral_body",
+          "root_id": 36028870033408501,
+          "reachable_from_entry": true,
+          "instructions": [
+            {
+              "id": 36028870033408500,
+              "name": "parameter.0",
+              "opcode": "parameter",
+              "metadata": {
+                "op_name": "jit(spectral_step)/parameter.0"
+              },
+              "direct_source": null,
+              "operand_ids": [],
+              "control_predecessor_ids": [],
+              "called_computation_ids": [],
+              "attributes": {},
+              "attribute_defaults": {},
+              "omitted_attributes": {},
+              "custom_call_target": null,
+              "stack_frame_id": 0,
+              "stack_status": "absent",
+              "warnings": []
+            },
+            {
+              "id": 36028870033408501,
+              "name": "fft.7",
+              "opcode": "fft",
+              "metadata": {
+                "op_name": "jit(spectral_step)/fft.7",
+                "source_file": "other_process.py",
+                "source_line": 12
+              },
+              "direct_source": {
+                "source_file": "other_process.py",
+                "source_line": 12
+              },
+              "operand_ids": [
+                36028870033408500
+              ],
+              "control_predecessor_ids": [],
+              "called_computation_ids": [],
+              "attributes": {
+                "fft_type": "FFT",
+                "fft_length": [
+                  "4096"
+                ],
+                "shape": {
+                  "element_type": "C64",
+                  "dimensions": [
+                    "64",
+                    "4096"
+                  ]
+                }
+              },
+              "attribute_defaults": {},
+              "omitted_attributes": {},
+              "custom_call_target": null,
+              "stack_frame_id": 12,
+              "stack_status": "complete",
+              "warnings": []
+            }
+          ]
+        }
+      ],
+      "call_edges": [
+        {
+          "caller_computation_id": 100,
+          "caller_instruction_id": 429496729617,
+          "callee_computation_id": 8388625,
+          "callee_ordinal": 0,
+          "resolved": true
+        }
+      ],
+      "resolved_stack_frames": [
+        {
+          "id": 12,
+          "parent_frame_id": 13,
+          "file_location_id": 1,
+          "location": {
+            "file_name": "spectral.py",
+            "function_name": "spectral_update",
+            "line": 88
+          },
+          "stack_status": "complete",
+          "warnings": []
+        },
+        {
+          "id": 13,
+          "parent_frame_id": 0,
+          "file_location_id": 2,
+          "location": {
+            "file_name": "training.py",
+            "function_name": "step",
+            "line": 144
+          },
+          "stack_status": "complete",
+          "warnings": []
+        }
+      ],
+      "stack_frame_index": {},
+      "warnings": []
+    },
+    {
+      "id": 40,
+      "name": "jit_spectral_step",
+      "entry_computation_id": 100,
+      "artifact": {
+        "path": "authored/prior_module40.hlo.pb",
+        "sha256": "c7a6d44e6cab06660459165077aea236742f8ee9aa6969cf8128469edf009b0a",
+        "process_id": 731,
+        "raw_artifact_available": false
+      },
+      "computations": [
+        {
+          "id": 100,
+          "name": "entry",
+          "root_id": 429496729617,
+          "reachable_from_entry": true,
+          "instructions": [
+            {
+              "id": 429496729617,
+              "name": "call.17",
+              "opcode": "call",
+              "metadata": {
+                "op_name": "jit(spectral_step)/call.17",
+                "source_file": "spectral.py",
+                "source_line": 88
+              },
+              "direct_source": {
+                "source_file": "spectral.py",
+                "source_line": 88
+              },
+              "operand_ids": [],
+              "control_predecessor_ids": [],
+              "called_computation_ids": [
+                8388625
+              ],
+              "attributes": {},
+              "attribute_defaults": {},
+              "omitted_attributes": {},
+              "custom_call_target": null,
+              "stack_frame_id": 0,
+              "stack_status": "absent",
+              "warnings": []
+            }
+          ]
+        },
+        {
+          "id": 8388625,
+          "name": "spectral_body",
+          "root_id": 36028870033408501,
+          "reachable_from_entry": true,
+          "instructions": [
+            {
+              "id": 36028870033408500,
+              "name": "parameter.0",
+              "opcode": "parameter",
+              "metadata": {
+                "op_name": "jit(spectral_step)/parameter.0"
+              },
+              "direct_source": null,
+              "operand_ids": [],
+              "control_predecessor_ids": [],
+              "called_computation_ids": [],
+              "attributes": {},
+              "attribute_defaults": {},
+              "omitted_attributes": {},
+              "custom_call_target": null,
+              "stack_frame_id": 0,
+              "stack_status": "absent",
+              "warnings": []
+            },
+            {
+              "id": 36028870033408501,
+              "name": "fft.7",
+              "opcode": "fft",
+              "metadata": {
+                "op_name": "jit(spectral_step)/fft.7",
+                "source_file": "other_process.py",
+                "source_line": 12
+              },
+              "direct_source": {
+                "source_file": "other_process.py",
+                "source_line": 12
+              },
+              "operand_ids": [
+                36028870033408500
+              ],
+              "control_predecessor_ids": [],
+              "called_computation_ids": [],
+              "attributes": {
+                "fft_type": "FFT",
+                "fft_length": [
+                  "4096"
+                ],
+                "shape": {
+                  "element_type": "C64",
+                  "dimensions": [
+                    "64",
+                    "4096"
+                  ]
+                }
+              },
+              "attribute_defaults": {},
+              "omitted_attributes": {},
+              "custom_call_target": null,
+              "stack_frame_id": 12,
+              "stack_status": "complete",
+              "warnings": []
+            }
+          ]
+        }
+      ],
+      "call_edges": [
+        {
+          "caller_computation_id": 100,
+          "caller_instruction_id": 429496729617,
+          "callee_computation_id": 8388625,
+          "callee_ordinal": 0,
+          "resolved": true
+        }
+      ],
+      "resolved_stack_frames": [
+        {
+          "id": 12,
+          "parent_frame_id": 13,
+          "file_location_id": 1,
+          "location": {
+            "file_name": "spectral.py",
+            "function_name": "spectral_update",
+            "line": 88
+          },
+          "stack_status": "complete",
+          "warnings": []
+        },
+        {
+          "id": 13,
+          "parent_frame_id": 0,
+          "file_location_id": 2,
+          "location": {
+            "file_name": "training.py",
+            "function_name": "step",
+            "line": 144
+          },
+          "stack_status": "complete",
+          "warnings": []
+        }
+      ],
+      "stack_frame_index": {},
+      "warnings": []
+    }
+  ],
+  "limitations": [
+    "Authored index; raw protobufs, producer build and executable binaries are unavailable."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "provenance": "Authored synthetic evaluation fixture summarizing a warmed Nsight Systems capture of train_loop.py. Not measured on real hardware.",
+  "capture": {
+    "report": "train.nsys-rep",
+    "gpu": "synthetic NVIDIA GPU T",
+    "device": 0,
+    "process_id": 4120,
+    "window": "steps 100-119, captured with cudaProfilerApi after warm-up",
+    "completed_steps": 20
+  },
+  "per_step_mean": {
+    "step_period_ms": 9.80,
+    "gpu_activity_union_ms": 7.70,
+    "gpu_idle_ms": 2.10,
+    "kernels": 412
+  },
+  "main_thread_timeline_per_step_mean": [
+    {"start_ms": 0.00, "end_ms": 0.15, "activity": "Dispatch of train_step (CUDA graph and kernel launch APIs)"},
+    {"start_ms": 0.15, "end_ms": 0.17, "activity": "cuMemcpyDtoHAsync, 4 bytes (loss)"},
+    {"start_ms": 0.17, "end_ms": 7.84, "activity": "cuStreamSynchronize; returns after the step's last kernel ends"},
+    {"start_ms": 7.84, "end_ms": 7.85, "activity": "cuMemcpyDtoHAsync, 4 bytes (grad_norm), completes immediately"},
+    {"start_ms": 7.85, "end_ms": 9.69, "activity": "Python: next batch from batches(), host preprocessing"},
+    {"start_ms": 9.69, "end_ms": 9.79, "activity": "cuMemcpyHtoDAsync, 6.0 MiB (next batch)"},
+    {"start_ms": 9.80, "end_ms": 9.95, "activity": "Dispatch of the next train_step"}
+  ],
+  "gpu_timeline_per_step_mean": [
+    {"start_ms": 0.12, "end_ms": 7.82, "activity": "train_step kernels"},
+    {"start_ms": 7.82, "end_ms": 9.92, "activity": "No GPU activity until the next step's first kernel"}
+  ]
+}
