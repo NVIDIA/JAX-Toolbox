@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "provenance": "Authored synthetic evaluation fixture modeling correlated GPU timeline events.",
+  "fixture_id": "queued-launch-v1",
+  "capture_identity": {"run_id": "queue-run-001", "report": "queued.nsys-rep", "gpu": "synthetic NVIDIA GPU A", "device_ids": [0], "process_id": 1001},
+  "window": {"range": "steady_step", "start_ns": 0, "end_ns": 10000000, "completed_steps": 1, "warmup_excluded": true, "gpu_busy_union_ns": 9500000},
+  "events": [
+    {"event_id": "kernel-previous", "kind": "GPU kernel", "stream": 7, "name": "prior_projection", "start_ns": 0, "end_ns": 6000000},
+    {"event_id": "api-next", "kind": "CUDA API", "name": "cuLaunchKernel", "correlation_id": 42, "start_ns": 1000000, "end_ns": 1015000},
+    {"event_id": "kernel-next", "kind": "GPU kernel", "stream": 7, "name": "next_projection", "correlation_id": 42, "start_ns": 6000000, "end_ns": 9500000}
+  ],
+  "other_observations": {"source_line_metadata": null, "other_process_gpu_work": false}
+}

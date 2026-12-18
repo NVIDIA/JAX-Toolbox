@@ -15,11 +15,13 @@ which users install separately; none of their code is copied into this directory
 | [Python](https://github.com/python/cpython) standard library | PSF-2.0 | Skill scripts and tests. |
 | [JAX and jaxlib](https://github.com/jax-ml/jax) | Apache-2.0 | Imported by skill scripts. jaxlib includes XLA. |
 | [NumPy](https://github.com/numpy/numpy) | BSD-3-Clause; bundled components are under 0BSD, MIT, Zlib and CC0-1.0 | Imported by skill scripts. |
+| [Optax](https://github.com/google-deepmind/optax) | Apache-2.0 | Imported by an evaluation input of jax-profile-nsight (a training script that agents read and do not run). |
 | [pip](https://github.com/pypa/pip) | MIT | Run by skill scripts to report installed packages. |
+| [Protocol Buffers](https://github.com/protocolbuffers/protobuf) (Python package `protobuf`) | BSD-3-Clause | Optionally imported by skill scripts to index HLO dumps. |
 | [MaxText](https://github.com/AI-Hypercomputer/maxtext) | Apache-2.0 | Training framework that skills give instructions for. Users check it out themselves. |
 | [XLA](https://github.com/openxla/xla) | Apache-2.0 | The compiler inside jaxlib. Skills refer to its flags. |
 | [Transformer Engine](https://github.com/NVIDIA/TransformerEngine) | Apache-2.0 | Library that skills give instructions for. |
-| NVIDIA driver (`nvidia-smi`) and [Nsight Systems](https://developer.nvidia.com/nsight-systems) (`nsys`) | NVIDIA proprietary, installed separately | Run as external programs by skill scripts. |
+| NVIDIA driver (`nvidia-smi`), [Nsight Systems](https://developer.nvidia.com/nsight-systems) (`nsys`) and [Nsight Compute](https://developer.nvidia.com/nsight-compute) (`ncu`) | NVIDIA proprietary, installed separately | Run as external programs by skill scripts. |
 
 ## Third-party material in skill files
 

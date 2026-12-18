@@ -1,0 +1,19 @@
+# Authored synthetic evaluation fixture: environment checks run by the user on the
+# GPU host where the regression was observed. Not measured on real hardware.
+
+$ nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
+synthetic NVIDIA GPU P, 580.00
+
+$ which nsys
+(no output, exit status 1)
+
+$ ncu --version
+NVIDIA (R) Nsight Compute Command Line Profiler (synthetic build)
+
+$ ncu --set basic --launch-count 1 python3 -c "import jax.numpy as jnp; jnp.ones(8).block_until_ready()"
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0.
+
+$ cat timing.txt
+Same command, inputs and GPU; steps 50-199 timed with jax.block_until_ready; median of 3 runs.
+container image A (previous release): 41.2 ms/step
+container image B (new release):      54.0 ms/step

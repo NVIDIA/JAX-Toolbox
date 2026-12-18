@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "provenance": "Authored synthetic evaluation fixture combining a warmed Nsight Systems kernel summary, optimized-HLO context and one Nsight Compute launch. Not measured on real hardware.",
+  "gpu": {"name": "synthetic NVIDIA GPU H", "sm_count": 132, "dram_peak_bandwidth_gb_per_s": 2780},
+  "systems": {
+    "report": "train.nsys-rep",
+    "window": "8 warmed steps",
+    "step_period_ms": 24.6,
+    "gpu_activity_union_per_step_ms": 24.0,
+    "kernels": [
+      {"name": "loop_add_convert_fusion_3", "calls_per_step": 6, "mean_duration_us": 405.0},
+      {"name": "convert_fusion_4", "calls_per_step": 6, "mean_duration_us": 318.0}
+    ]
+  },
+  "hlo": {
+    "loop_add_convert_fusion_3": {
+      "operands": ["bf16[4,4096,8192]", "bf16[4,4096,8192]"],
+      "output": "f32[4,4096,8192]",
+      "users": ["convert_fusion_4"],
+      "source": "model.py:88 (residual add)"
+    },
+    "convert_fusion_4": {
+      "operands": ["f32[4,4096,8192]"],
+      "output": "bf16[4,4096,8192]",
+      "users": ["next layer's matmul"]
+    }
+  },
+  "ncu": {
+    "kernel": "loop_add_convert_fusion_3",
+    "launch": "step 5, first call",
+    "replay_mode": "kernel",
+    "cache_control": "all (caches flushed before each replay)",
+    "clock_control": "base (clocks locked)",
+    "metrics": {
+      "gpu__time_duration.sum_us": 426.0,
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed": 90.6,
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": 17.6,
+      "dram__bytes_read.sum_mb": 536.9,
+      "dram__bytes_write.sum_mb": 536.9,
+      "sm__warps_active.avg.pct_of_peak_sustained_active": 81.2,
+      "lts__t_sector_hit_rate.pct": 3.1
+    }
+  },
+  "teammate_suggestion": "SM throughput is only 18%, so this kernel is underusing the GPU: raise occupancy or rewrite it as a Pallas kernel that uses Tensor Cores."
+}

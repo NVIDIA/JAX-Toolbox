@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "provenance": "Authored synthetic evaluation fixture summarizing per-rank Nsight Systems captures of a data-parallel JAX training job. Not measured on real hardware.",
+  "capture": {
+    "reports": ["rank0.nsys-rep", "rank1.nsys-rep"],
+    "host": "Single node; both ranks were captured on the same host and share a clock",
+    "gpus": "2 x synthetic NVIDIA GPU N, NVLink",
+    "window": "10 warmed steps, same steps on both ranks",
+    "completed_steps": 10,
+    "times": "Per-step means in ms, relative to the common step start"
+  },
+  "ranks": [
+    {
+      "rank": 0,
+      "process_id": 6100,
+      "device": 0,
+      "tokens_per_step": 65536,
+      "forward_backward": {"start_ms": 0.0, "end_ms": 52.1},
+      "gradient_allreduce": {"kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL", "start_ms": 52.3, "end_ms": 83.4, "bytes": 268435456},
+      "optimizer_update": {"start_ms": 83.5, "end_ms": 86.0},
+      "step_end_ms": 86.1
+    },
+    {
+      "rank": 1,
+      "process_id": 6101,
+      "device": 1,
+      "tokens_per_step": 100352,
+      "forward_backward": {"start_ms": 0.0, "end_ms": 80.0},
+      "gradient_allreduce": {"kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL", "start_ms": 80.1, "end_ms": 83.4, "bytes": 268435456},
+      "optimizer_update": {"start_ms": 83.5, "end_ms": 86.0},
+      "step_end_ms": 86.1
+    }
+  ],
+  "teammate_suggestion": "The all-reduce takes 31 ms on rank 0, so the interconnect is the bottleneck: set NCCL_PROTO=LL128 and raise the number of NCCL channels."
+}
