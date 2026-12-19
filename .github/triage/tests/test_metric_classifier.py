@@ -55,6 +55,33 @@ def test_default_common_variance(
     assert classifier.common_variance is expected_common_variance
 
 
+@pytest.mark.parametrize(
+    "passing_values,failing_values",
+    [
+        ([1.0], [1.0]),
+        ([1.0, 1.0], [1.0, 1.0]),
+        ([0.0, 2.0], [1.0, 1.0]),
+    ],
+)
+def test_reject_zero_variance_seeds(passing_values, failing_values):
+    with pytest.raises(ValueError, match="seed values.*variance"):
+        MetricClassifier(
+            metric_name=_METRIC_NAME,
+            passing_values=passing_values,
+            failing_values=failing_values,
+        )
+
+
+def test_equal_means_with_positive_shared_variance():
+    classifier = MetricClassifier(
+        metric_name=_METRIC_NAME,
+        passing_values=[1.0],
+        failing_values=[0.0, 2.0],
+    )
+
+    assert classifier([wrap(1.0)]) == ClassifiedTestOutcome.AMBIGUOUS
+
+
 def test_multiple_seed_values_classify_failed_job_midpoint():
     classifier = MetricClassifier(
         metric_name="tflops_per_sec",
