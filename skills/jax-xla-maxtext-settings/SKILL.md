@@ -1,8 +1,11 @@
 ---
 name: jax-xla-maxtext-settings
 description: >-
-  Use when multi-GPU JAX or MaxText training on NVIDIA GPUs is slow, or to judge if an XLA flag, PGLE or a MaxText
-  option makes it faster. Gives the settings that need no code change, and a check that the result stays equal.
+  Use when a multi-GPU JAX or MaxText training job on NVIDIA GPUs is slow and the user wants faster settings that
+  need no code change. Gives instructions: a table of XLA flags, PGLE and MaxText options and when to add each,
+  one at a time. Its one script, compare_runs.py, reads the logs of two runs and prints keep, undo or ask from
+  their step time and loss. Not for: profiling (where the time goes), single-GPU, CPU, TPU or PyTorch jobs, or a
+  wrong result.
 license: CC-BY-4.0 AND Apache-2.0
 metadata:
   tags: "jax xla maxtext performance multi-gpu"
@@ -65,8 +68,9 @@ python3 scripts/compare_runs.py before.log after.log
 
 ## Examples
 
-A MaxText job with FSDP on 4 GPUs and no expert parallelism gets the ragged dot fusion flag, PGLE, the seven
-collective flags and `shard_exp_on_fsdp=true`, one at a time. Each one stays only if `compare_runs.py` prints `keep`.
+A MaxText model with a mixture of experts runs with FSDP on 4 GPUs and no expert parallelism. The job gets the
+ragged dot fusion flag, PGLE, the seven collective flags and `shard_exp_on_fsdp=true`, one at a time. Each one stays
+only if `compare_runs.py` prints `keep`.
 
 ## Limitations
 
